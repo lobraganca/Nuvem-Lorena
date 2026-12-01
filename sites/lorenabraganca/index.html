@@ -912,6 +912,37 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
 .cta-fixo .botao.zap { background: var(--tinta); color: #F3F4F0; border: 1px solid rgba(243, 244, 240, .16); }
 .cta-fixo .botao.zap svg { color: #25D366; }
 @media (max-width: 760px) { .cta-fixo { left: 14px; right: 14px; } .cta-fixo .botao { flex: 1; padding: 15px 14px; } }
+
+/* 01/12, à tarde: "torne o site mais dinâmico". Uma camada de movimento por cima do que
+   já existia: o painel do topo vive de verdade, a palavra do título troca, os títulos
+   sobem palavra por palavra, a barra de leitura no topo e o brilho que segue o mouse
+   nos cartões. Quem pede "menos movimento" vê tudo parado, como antes. */
+.barra-leitura { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; background: var(--limao); transform-origin: left; transform: scaleX(0); pointer-events: none; }
+.heroi h1 .troca-palavra, .troca-palavra { position: relative; display: grid; max-width: 100%; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.troca-palavra { transition: width .6s cubic-bezier(.2, .8, .2, 1); }
+.troca-palavra b { grid-area: 1 / 1; justify-self: start; font: inherit; color: inherit; white-space: nowrap; transform: translateY(105%); opacity: 0; transition: transform .6s cubic-bezier(.2, .8, .2, 1), opacity .4s; }
+.troca-palavra b.ativa { transform: none; opacity: 1; }
+.troca-palavra b.sai { transform: translateY(-105%); opacity: 0; }
+.troca-palavra::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em; height: .07em; border-radius: 1em; background: currentColor; opacity: .35; transform-origin: left; animation: sublinha 2.6s linear infinite; }
+@keyframes sublinha { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.js .palavras .pal { display: inline-block; opacity: 0; transform: translateY(.45em); filter: blur(4px); transition: opacity .6s, transform .7s cubic-bezier(.2, .8, .2, 1), filter .6s; transition-delay: calc(var(--k) * 45ms); }
+.js .palavras.visivel .pal, .js .revela.visivel .palavras .pal { opacity: 1; transform: none; filter: none; }
+.pv-aviso.novo { animation: aviso-chega .6s cubic-bezier(.2, .8, .2, 1) both; border-color: rgba(200, 242, 107, .45); }
+@keyframes aviso-chega { from { opacity: 0; transform: translateY(-14px) scale(.97); } }
+.pv-kpis b.pulo { animation: pulo .5s ease; }
+@keyframes pulo { 40% { color: var(--limao); transform: translateY(-3px); } }
+.pv-grafico i { transition: height .8s cubic-bezier(.2, .8, .2, 1), background .6s; }
+.cartoes > li { position: relative; isolation: isolate; transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .3s; }
+.cartoes > li::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(200, 242, 107, .13), transparent 60%); }
+@media (hover: hover) {
+  .cartoes > li:hover { transform: translateY(-4px); border-color: rgba(200, 242, 107, .35); }
+  .cartoes > li:hover::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .troca-palavra::after { animation: none; display: none; }
+  .js .palavras .pal { opacity: 1; transform: none; filter: none; transition: none; }
+  .barra-leitura { display: none; }
+}
 </style>
 </head>
 <body>
@@ -951,7 +982,7 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
     <div class="miolo">
       <div class="heroi-texto">
         <span class="olho" style="--i:0">Ferramentas e sites sob medida</span>
-        <h1 style="--i:1">Seu negócio roda no improviso. <span>Eu construo a ferramenta que falta.</span></h1>
+        <h1 style="--i:1" aria-label="Seu negócio roda no improviso. Eu construo a ferramenta que falta.">Seu negócio roda no improviso. <span>Eu construo <span class="troca-palavra" aria-hidden="true"><b class="ativa">a ferramenta</b><b>o painel</b><b>o site</b><b>o app</b><b>a automação</b></span> que falta.</span></h1>
         <p class="sub" style="--i:2">Apps de gestão, painéis e sites integrados à gestão, desenhados a partir de como o seu negócio funciona de verdade. Primeiro eu entendo a rotina, depois escrevo a primeira linha de código.</p>
         <div class="acoes" style="--i:3">
           <a class="botao brilha" href="#orcamento">Solicitar proposta <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
@@ -967,12 +998,12 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
         <div class="pv-janela" aria-hidden="true">
           <div class="pv-topo"><span>Painel · Gestão</span><b>Ao vivo</b></div>
           <div class="pv-kpis">
-            <div><small>Pedidos hoje</small><b>23</b><i>▲ 4 na última hora</i></div>
-            <div><small>Faturado</small><b>R$ 4,8 mil</b><i>▲ 18% no mês</i></div>
+            <div><small>Pedidos hoje</small><b id="pv-pedidos">23</b><i>▲ 4 na última hora</i></div>
+            <div><small>Faturado</small><b id="pv-fat">R$ 4,8 mil</b><i>▲ 18% no mês</i></div>
             <div><small>Resp. média</small><b>4 min</b><i>antes: 2 h</i></div>
           </div>
-          <div class="pv-grafico"><i style="--h:34%;--i:0"></i><i style="--h:42%;--i:1"></i><i style="--h:38%;--i:2"></i><i style="--h:51%;--i:3"></i><i style="--h:47%;--i:4"></i><i style="--h:60%;--i:5"></i><i style="--h:58%;--i:6"></i><i style="--h:71%;--i:7"></i><i style="--h:82%;--i:8"></i><i style="--h:96%;--i:9"></i></div>
-          <div class="pv-avisos">
+          <div class="pv-grafico" id="pv-grafico"><i style="--h:34%;--i:0"></i><i style="--h:42%;--i:1"></i><i style="--h:38%;--i:2"></i><i style="--h:51%;--i:3"></i><i style="--h:47%;--i:4"></i><i style="--h:60%;--i:5"></i><i style="--h:58%;--i:6"></i><i style="--h:71%;--i:7"></i><i style="--h:82%;--i:8"></i><i style="--h:96%;--i:9"></i></div>
+          <div class="pv-avisos" id="pv-avisos">
             <div class="pv-aviso" style="--d:1.2s"><i>✓</i>Reserva confirmada pelo site<small>agora</small></div>
             <div class="pv-aviso" style="--d:1.8s"><i>R$</i>Pagamento recebido · Pedido #318<small>2 min</small></div>
             <div class="pv-aviso" style="--d:2.4s"><i>⏰</i>Lembrete enviado ao cliente<small>5 min</small></div>
@@ -2042,5 +2073,96 @@ mostrarContato(false);
 })();
 </script>
 
+<script>
+// 01/12, à tarde: a camada de movimento (ver o comentário no CSS). Nada aqui guarda dado nem
+// muda o que a página faz; se der erro, a página continua igual a antes.
+(() => {
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // títulos das seções: cada palavra vira uma peça, para subirem em sequência
+  document.querySelectorAll("main h2").forEach((h) => {
+    let k = 0;
+    const partir = (no) => [...no.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((w) => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) return frag.append(w);
+          const sp = document.createElement("span"); sp.className = "pal"; sp.style.setProperty("--k", k++); sp.textContent = w; frag.append(sp);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) partir(n);
+    });
+    partir(h);
+    h.classList.add("palavras");
+  });
+  if (!calmo && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
+    document.querySelectorAll(".palavras").forEach((h) => io.observe(h));
+  } else document.querySelectorAll(".palavras").forEach((h) => h.classList.add("visivel"));
+  if (calmo) return;
+
+  // barra de leitura no topo
+  const barra = document.createElement("div"); barra.className = "barra-leitura"; barra.setAttribute("aria-hidden", "true");
+  document.body.append(barra);
+  let pedido = false;
+  addEventListener("scroll", () => {
+    if (pedido) return; pedido = true;
+    requestAnimationFrame(() => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      barra.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; pedido = false;
+    });
+  }, { passive: true });
+
+  // a palavra do título troca sozinha
+  const troca = document.querySelector(".troca-palavra");
+  if (troca) {
+    const ws = [...troca.children]; let n = 0;
+    // a caixa acompanha a largura da palavra da vez, para não sobrar buraco antes do "que falta"
+    const largura = (w) => { troca.style.width = w.getBoundingClientRect().width + "px"; };
+    largura(ws[0]); addEventListener("resize", () => largura(ws[n]));
+    setInterval(() => {
+      if (document.hidden) return;
+      const a = ws[n]; n = (n + 1) % ws.length; const b = ws[n];
+      a.classList.remove("ativa"); a.classList.add("sai");
+      b.classList.remove("sai"); void b.offsetWidth; b.classList.add("ativa");
+      largura(b);
+      setTimeout(() => a.classList.remove("sai"), 650);
+    }, 2600);
+  }
+
+  // o painel do topo, ao vivo: chega um aviso novo, o número sobe, o gráfico anda
+  const avisos = document.getElementById("pv-avisos"), ped = document.getElementById("pv-pedidos"),
+        fat = document.getElementById("pv-fat"), graf = document.getElementById("pv-grafico");
+  if (avisos && ped && fat) {
+    const LISTA = [["✓", "Agendamento feito pelo site", 0], ["R$", "Pagamento recebido · Pedido #", 1], ["⏰", "Lembrete enviado ao cliente", 0],
+                   ["✓", "Reserva confirmada pelo site", 0], ["R$", "Pix recebido · Pedido #", 1], ["★", "Novo contato pelo site", 0], ["✓", "Orçamento aprovado pelo cliente", 0]];
+    let n = 0, pedidos = 23, valor = 4800, numero = 318;
+    const fmt = (v) => "R$ " + (v / 1000).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " mil";
+    const pular = (el) => { el.classList.remove("pulo"); void el.offsetWidth; el.classList.add("pulo"); };
+    const tick = () => {
+      if (document.hidden) return;
+      const [ic, txt, pago] = LISTA[n++ % LISTA.length];
+      if (pago) { numero++; pedidos++; valor += 60 + Math.round(Math.random() * 180); ped.textContent = pedidos; fat.textContent = fmt(valor); pular(ped); pular(fat); }
+      const d = document.createElement("div"); d.className = "pv-aviso novo";
+      d.innerHTML = `<i>${ic}</i>${txt}${pago ? numero : ""}<small>agora</small>`;
+      [...avisos.children].forEach((x, k) => { x.classList.remove("novo"); const s = x.querySelector("small"); if (s) s.textContent = k === 0 ? "1 min" : (k + 1) * 2 + " min"; });
+      avisos.prepend(d);
+      while (avisos.children.length > 3) avisos.lastElementChild.remove();
+      if (graf && graf.children.length > 2) {
+        const bs = [...graf.children], hs = bs.map((b) => b.style.getPropertyValue("--h"));
+        hs.push(Math.min(96, Math.max(30, parseFloat(hs[hs.length - 1]) + (Math.random() * 22 - 8))).toFixed(0) + "%"); hs.shift();
+        bs.forEach((b, k) => { b.style.animation = "none"; b.style.setProperty("--h", hs[k]); });
+      }
+    };
+    setTimeout(() => { tick(); setInterval(tick, 3400); }, 3600);
+  }
+
+  // brilho que segue o mouse nos cartões
+  if (matchMedia("(hover: hover)").matches) document.querySelectorAll(".cartoes > li").forEach((c) => {
+    c.addEventListener("pointermove", (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); });
+  });
+})();
+</script>
 </body>
 </html>
