@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lorena Bragança · Ferramentas e sites integrados à gestão</title>
 <meta name="description" content="Me conta a tarefa que você repete e eu transformo numa ferramenta: apps de gestão, painéis de indicadores e sites integrados à gestão, sob medida. Solicite uma proposta.">
-<meta name="theme-color" content="#FAFAF6">
+<meta name="theme-color" content="#0F1115">
 <link rel="canonical" href="https://www.lorenabraganca.com.br/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -26,7 +26,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap">
 <script>document.documentElement.classList.add("js");</script>
 <style>
 /* layout: o post dela virou página — faixa de título, a lista de serviços ao lado da foto,
@@ -651,6 +651,266 @@ details p { padding: 0 0 22px; color: var(--suave); max-width: 40em; }
 }
 .fecho .miolo { padding-block: 72px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; border-top: 1px solid var(--borda); }
 .fecho h2 { font-size: clamp(30px, 4vw, 48px); max-width: 16ch; }
+
+/* ================= 01/12: no modelo do lamounier.studio =================
+   Ela pediu a página "igual a https://lamounier.studio/, só que com a minha paleta e logo".
+   O que veio de lá: faixas escuras alternando com faixas claras, título enorme em
+   Bricolage Grotesque com a segunda frase na cor de destaque, rótulo em fonte de máquina
+   de escrever (Space Mono) com um ponto aceso, cartões numerados 01–07, o "onde vaza", a
+   linha do método que acende ao rolar, o formulário no fim e os dois botões flutuantes.
+   O que é dela: o grafite #0F1115, o limão #C8F26B, a logo L e todo o texto.
+   Os blocos de cima continuam valendo para a vitrine, o diagnóstico e o orçamento: as
+   seções escuras só trocam as variáveis (.escuro), e as peças se pintam sozinhas. */
+:root {
+  --fundo: #F3F4EE;          /* o "osso" das faixas claras, puxado para o verde dela */
+  --cartao: #FFFFFF;
+  --cartao-forte: #ECEEE5;
+  --borda: rgba(15, 17, 21, .1);
+  --texto: #0F1115;
+  --suave: #4A4F57;
+  --apagado: #7C818A;
+  --verde: #4A6A0B;
+  --tinta: #0F1115;
+  --tinta-funda: #0A0C0F;
+  --f-titulo: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-texto: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "Space Mono", "SF Mono", ui-monospace, monospace;
+  --largura: 1240px;
+  --pad-secao: clamp(80px, 11vw, 160px);
+}
+.escuro {
+  --fundo: #0F1115;
+  --cartao: #161920;
+  --cartao-forte: #1B1F26;
+  --borda: rgba(243, 244, 240, .1);
+  --texto: #F3F4F0;
+  --suave: #A3A7B1;
+  --apagado: #6E737D;
+  --verde: #C8F26B;
+  background: var(--fundo); color: var(--texto);
+}
+body { font-size: 17px; background: var(--tinta); }
+body::before { background: var(--tinta); }
+.faixa { padding-left: max(clamp(20px, 4vw, 64px), env(safe-area-inset-left, 0px)); padding-right: max(clamp(20px, 4vw, 64px), env(safe-area-inset-right, 0px)); }
+.claro { background: var(--fundo); color: var(--texto); }
+h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
+.botao { font: 600 16px/1.2 var(--f-titulo); padding: 17px 28px; }
+.botao.vazado { border-color: var(--borda); color: var(--texto); }
+.escuro .botao.vazado { border-color: rgba(243, 244, 240, .22); }
+.escuro .botao.vazado:hover { border-color: #F3F4F0; }
+.botao.brilha { box-shadow: 0 10px 40px -8px rgba(200, 242, 107, .45); }
+
+/* o rótulo de máquina de escrever, com o ponto aceso */
+.olho { display: inline-flex; align-items: center; gap: 10px; font: 400 12px/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--suave); }
+.olho::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--limao); box-shadow: 0 0 12px rgba(200, 242, 107, .8); flex: none; }
+.claro .olho::before { background: var(--verde); box-shadow: none; }
+.olho.alerta { color: #C2410C; }
+.olho.alerta::before { display: none; }
+
+/* topo: grafite translúcido, a logo, os links com o tracinho e o botão contornado */
+.topo { background: color-mix(in srgb, var(--tinta) 78%, transparent); border-bottom: 1px solid rgba(243, 244, 240, .08); color: #F3F4F0; }
+.topo .miolo { padding-block: 16px; max-width: var(--largura); }
+.marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #F3F4F0; font: 800 15px/1 var(--f-titulo); letter-spacing: .01em; text-transform: uppercase; }
+.marca svg { width: 30px; height: 30px; flex: none; }
+.marca span { color: var(--limao); }
+.nav-topo { gap: 34px; }
+.link-topo { font: 500 15px/1 var(--f-titulo); color: rgba(243, 244, 240, .78); }
+.link-topo::before { content: "—"; margin-right: 8px; color: rgba(243, 244, 240, .3); }
+.link-topo:hover { color: #F3F4F0; }
+.topo .botao { background: transparent; color: #F3F4F0; border: 1px solid rgba(243, 244, 240, .22); font: 700 13px/1 var(--f-titulo); letter-spacing: .04em; text-transform: uppercase; padding: 14px 20px; }
+.topo .botao:hover { border-color: var(--limao); color: var(--limao); box-shadow: none; }
+@media (max-width: 960px) { .link-topo { display: none; } }
+@media (max-width: 420px) { .marca b { display: none; } }
+
+/* ---------- topo da página ---------- */
+.heroi { overflow: hidden; isolation: isolate; }
+.heroi::before { content: ""; position: absolute; z-index: -1; width: 900px; height: 900px; right: -180px; top: 120px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(200, 242, 107, .16), rgba(200, 242, 107, 0)); animation: flutua 16s ease-in-out infinite alternate; }
+.heroi .miolo { max-width: var(--largura); padding-block: clamp(56px, 8vw, 110px) 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.heroi-texto { display: grid; gap: 26px; justify-items: start; }
+.heroi-texto > * { animation: sobe .9s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+.heroi h1 { font-size: clamp(42px, 5.6vw, 82px); line-height: .98; letter-spacing: -.045em; font-weight: 600; }
+.heroi h1 span { display: block; color: var(--limao); }
+.heroi .sub { font-size: clamp(17px, 1.4vw, 19px); color: var(--suave); max-width: 28em; line-height: 1.6; }
+.heroi .acoes { gap: 14px; }
+.rola-aviso { max-width: var(--largura); margin-inline: auto; padding-bottom: 36px; display: flex; align-items: center; gap: 14px; font: 400 11px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--apagado); }
+.rola-aviso::before { content: ""; width: 38px; height: 1px; background: currentColor; }
+@media (max-width: 900px) { .heroi .miolo { grid-template-columns: 1fr; } .heroi .acoes .botao { width: 100%; } }
+
+/* o painel ao vivo do topo: os números do dia e os avisos chegando */
+.painel-vivo { position: relative; container-type: inline-size; animation: sobe 1s .35s cubic-bezier(.2, .7, .2, 1) both; }
+.pv-janela { position: relative; z-index: 1; background: linear-gradient(180deg, #181B22, #12151A); border: 1px solid rgba(243, 244, 240, .1); border-radius: 22px; padding: 20px;
+  display: grid; gap: 14px; box-shadow: 0 60px 120px -50px rgba(0, 0, 0, .8), 0 0 0 1px rgba(200, 242, 107, .04); font-size: clamp(12px, 3.2cqw, 15px); }
+.pv-topo { display: flex; justify-content: space-between; align-items: center; font: 400 .78em/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #A3A7B1; }
+.pv-topo b { display: inline-flex; align-items: center; gap: 8px; color: var(--limao); font-weight: 400; }
+.pv-topo b::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--limao); animation: pulsa 1.8s infinite; }
+.pv-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.pv-kpis div { background: rgba(243, 244, 240, .04); border: 1px solid rgba(243, 244, 240, .07); border-radius: 14px; padding: 14px; }
+.pv-kpis small { display: block; font: 400 .72em/1.3 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: #8E939C; }
+.pv-kpis b { display: block; margin-top: 8px; font: 600 1.75em/1 var(--f-titulo); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.pv-kpis i { display: block; margin-top: 6px; font: 500 .78em/1 var(--f-titulo); font-style: normal; color: var(--limao); }
+.pv-grafico { display: flex; align-items: flex-end; gap: 6px; height: 6.5em; padding: 0 2px; border-bottom: 1px solid rgba(243, 244, 240, .08); }
+.pv-grafico i { flex: 1; height: var(--h); border-radius: 4px 4px 1px 1px; background: #2B313B; transform-origin: bottom; animation: cresce 1s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i) * .08s + .6s); }
+.pv-grafico i:nth-last-child(-n+2) { background: var(--limao); }
+.pv-avisos { display: grid; gap: 8px; }
+.pv-aviso { display: flex; align-items: center; gap: 12px; background: rgba(243, 244, 240, .05); border: 1px solid rgba(243, 244, 240, .07); border-radius: 12px; padding: 11px 13px; font: 500 .95em/1.3 var(--f-titulo); animation: sobe-curto .6s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d); }
+.pv-aviso i { flex: none; width: 2em; height: 2em; border-radius: 50%; display: grid; place-items: center; background: rgba(200, 242, 107, .14); color: var(--limao); font: 700 .8em/1 var(--f-titulo); font-style: normal; }
+.pv-aviso small { margin-left: auto; font: 400 .75em/1 var(--f-mono); color: #8E939C; }
+/* o improviso ao redor: planilha, WhatsApp, caderno, flutuando por trás do painel */
+.pv-solto { position: absolute; z-index: 0; left: var(--l); top: var(--t); font: 400 12px/1 var(--f-mono); color: #8E939C; letter-spacing: .04em;
+  border: 1px solid rgba(243, 244, 240, .12); background: rgba(15, 17, 21, .7); border-radius: 8px; padding: 9px 12px; animation: boia 5s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.pv-solto::before { content: "×"; margin-right: 7px; color: #6E737D; }
+@media (max-width: 900px) { .pv-solto { display: none; } }
+
+/* ---------- seções ---------- */
+.secao .miolo { max-width: var(--largura); padding-block: var(--pad-secao); gap: clamp(40px, 5vw, 64px); }
+.cabeca { gap: 20px; max-width: 760px; }
+.cabeca h2 { font-size: clamp(34px, 4.6vw, 64px); font-weight: 600; line-height: 1.02; letter-spacing: -.04em; }
+.cabeca p { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.6; }
+.cabeca h2 em, .cabeca h2 .acesa { font-family: inherit; font-style: normal; font-weight: inherit; font-size: inherit; letter-spacing: inherit; color: var(--verde); }
+.duas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 96px); align-items: start; }
+@media (max-width: 900px) { .duas { grid-template-columns: 1fr; } }
+
+/* onde vaza */
+.vaza .cabeca { position: sticky; top: 120px; }
+@media (max-width: 900px) { .vaza .cabeca { position: static; } }
+.tampa { display: flex; gap: 12px; align-items: flex-start; font: 500 17px/1.45 var(--f-titulo); color: var(--texto); max-width: 22em; margin-top: 10px; }
+.tampa::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: var(--verde); box-shadow: 0 0 0 5px rgba(74, 106, 11, .14); }
+.extrato { background: #FBFBF7; border: 1px solid var(--borda); border-radius: 20px; overflow: hidden; box-shadow: 0 30px 70px -45px rgba(15, 17, 21, .35); }
+.extrato-topo, .extrato-fim { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 24px; font: 400 11px/1.3 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--apagado); }
+.extrato-topo { border-bottom: 1px solid var(--borda); }
+.extrato-topo b { color: #C2410C; font-weight: 400; }
+.extrato ul { list-style: none; margin: 0; padding: 6px 0; }
+.extrato li { display: flex; gap: 16px; align-items: baseline; padding: 15px 24px; font-size: 16px; color: var(--suave); border-bottom: 1px dashed var(--borda); }
+.extrato li:last-child { border-bottom: 0; }
+.extrato li::before { content: "−"; color: #C2410C; font: 700 16px/1 var(--f-mono); }
+.js .extrato li { opacity: .25; transition: opacity .5s, color .5s; transition-delay: calc(var(--i) * 120ms); }
+.js .extrato.visivel li { opacity: 1; }
+.extrato-fim { border-top: 1px solid var(--borda); background: var(--cartao-forte); }
+.extrato-fim b { font: 600 28px/1 var(--f-titulo); letter-spacing: -.02em; color: #C2410C; text-transform: none; font-variant-numeric: tabular-nums; }
+
+/* o que eu construo: 07 cartões numerados, cada um com um desenhinho */
+.cartoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.cartoes li { position: relative; display: grid; gap: 12px; align-content: start; background: linear-gradient(180deg, #161920, #121419); border: 1px solid var(--borda); border-radius: 20px; padding: 22px; transition: border-color .3s, transform .3s; }
+.cartoes li:hover { border-color: rgba(200, 242, 107, .35); transform: translateY(-3px); }
+.cartoes li.largo { grid-column: span 2; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 28px; }
+.cartoes .n { font: 400 12px/1 var(--f-mono); color: var(--limao); letter-spacing: .1em; }
+.cartoes h3 { font-size: clamp(20px, 1.8vw, 24px); font-weight: 600; letter-spacing: -.02em; }
+.cartoes p { color: var(--suave); font-size: 15.5px; line-height: 1.55; }
+.desenho { height: 150px; border-radius: 14px; background: #0D0F13; border: 1px solid rgba(243, 244, 240, .06); position: relative; overflow: hidden; display: grid; place-items: center; }
+.largo .desenho { height: 230px; }
+@media (min-width: 961px) { .cartoes li:last-child { grid-column: span 2; } }
+@media (max-width: 960px) { .cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .cartoes { grid-template-columns: 1fr; } .cartoes li.largo { grid-column: auto; grid-template-columns: 1fr; } .largo .desenho { height: 170px; } }
+/* os desenhinhos */
+.d-lista { width: 82%; display: grid; gap: 7px; }
+.d-lista span { display: flex; align-items: center; gap: 9px; height: 30px; border-radius: 8px; background: #181B21; padding: 0 10px; }
+.d-lista span::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: #2B313B; }
+.d-lista span::after { content: ""; margin-left: auto; width: 38px; height: 10px; border-radius: 5px; background: #2B313B; }
+.d-lista span.ok::after { background: rgba(200, 242, 107, .5); }
+.d-lista span:nth-child(1) { width: 100%; } .d-lista span:nth-child(2) { width: 92%; } .d-lista span:nth-child(3) { width: 96%; } .d-lista span:nth-child(4) { width: 88%; }
+.d-colunas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 82%; }
+.d-colunas div { display: grid; gap: 6px; align-content: start; }
+.d-colunas div::before { content: ""; height: 6px; width: 60%; border-radius: 3px; background: #3A404B; margin-bottom: 4px; }
+.d-colunas i { height: 28px; border-radius: 7px; background: #181B21; border: 1px solid #262A32; }
+.d-colunas div:last-child i { border-color: rgba(200, 242, 107, .4); }
+.d-barras { display: flex; align-items: flex-end; gap: 7px; width: 70%; height: 90px; }
+.d-barras i { flex: 1; height: var(--h); border-radius: 4px 4px 0 0; background: #2B313B; }
+.d-barras i:last-child { background: var(--limao); }
+.d-site { width: 72%; height: 104px; border-radius: 10px; border: 1px solid #262A32; background: #14171C; display: grid; grid-template-rows: 16px 1fr; overflow: hidden; }
+.d-site::before { content: ""; background: #1D2128; border-bottom: 1px solid #262A32; }
+.d-site i { margin: 12px; border-radius: 6px; background: linear-gradient(90deg, rgba(200, 242, 107, .35) 0 40%, #20242C 40%); }
+.d-agenda { display: grid; grid-template-columns: repeat(5, 18px); gap: 6px; }
+.d-agenda i { height: 18px; border-radius: 5px; background: #1D2128; }
+.d-agenda i.m { background: rgba(200, 242, 107, .45); }
+.d-fluxo { display: flex; align-items: center; gap: 0; }
+.d-fluxo i { width: 44px; height: 28px; border-radius: 8px; border: 1px solid #3A404B; background: #181B21; }
+.d-fluxo i:last-child { border-color: var(--limao); }
+.d-fluxo b { width: 44px; height: 0; border-top: 1.5px dashed #4A505B; }
+.d-trilho { width: 72%; height: 40px; border-radius: 10px; border: 1px solid #262A32; background: #14171C; position: relative; }
+.d-trilho::before { content: ""; position: absolute; left: 14px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--limao); animation: corre 3s ease-in-out infinite; }
+.d-trilho::after { content: ""; position: absolute; right: 14px; top: 10px; bottom: 10px; width: 2px; background: var(--limao); }
+@keyframes corre { 50% { transform: translateX(150px); } }
+
+/* site integrado à gestão: a vitrine animada, agora sobre o claro */
+.integrado2 .construo-grade { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(36px, 6vw, 80px); }
+.integrado2 .construo-lado { order: -1; }
+.integrado2 .servicos button { border: 1px solid var(--borda); border-radius: 14px; font: 600 17px/1.25 var(--f-titulo); }
+.integrado2 .servicos button[aria-selected="true"] { border-color: var(--verde); background: #FBFBF7; }
+.integrado2 .tela-demo { border-radius: 20px; }
+@media (max-width: 860px) { .integrado2 .construo-grade { grid-template-columns: 1fr; } .integrado2 .construo-lado { order: 0; } }
+
+/* método: a linha vertical que acende */
+.metodo .cabeca { position: sticky; top: 120px; }
+@media (max-width: 900px) { .metodo .cabeca { position: static; } }
+.linha-metodo { --progresso: 0; position: relative; list-style: none; margin: 0; padding: 0 0 0 46px; display: grid; gap: 44px; }
+.linha-metodo::before, .linha-metodo::after { content: ""; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 1.5px; background: rgba(243, 244, 240, .12); }
+.linha-metodo::after { background: var(--limao); transform: scaleY(var(--progresso)); transform-origin: top; box-shadow: 0 0 12px rgba(200, 242, 107, .6); }
+.linha-metodo li { position: relative; display: grid; gap: 8px; }
+.linha-metodo li::before { content: ""; position: absolute; left: -46px; top: 2px; width: 19px; height: 19px; border-radius: 50%; background: var(--tinta); border: 1.5px solid #3A404B; z-index: 1; transition: background .3s, border-color .3s, box-shadow .3s; }
+.linha-metodo li.feito::before { border-color: var(--limao); background: radial-gradient(circle, var(--limao) 0 4px, var(--tinta) 5px); box-shadow: 0 0 16px rgba(200, 242, 107, .5); }
+.linha-metodo .n { font: 400 12px/1 var(--f-mono); color: var(--apagado); letter-spacing: .1em; }
+.linha-metodo li.feito .n { color: var(--limao); }
+.linha-metodo h3 { font-size: clamp(21px, 2vw, 26px); font-weight: 600; }
+.linha-metodo p { color: var(--suave); max-width: 30em; }
+.quem-sou { display: flex; align-items: center; gap: 16px; margin-top: 14px; padding: 14px 18px 14px 14px; border: 1px solid var(--borda); border-radius: 18px; background: var(--cartao); width: fit-content; max-width: 100%; }
+.quem-sou img { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; object-position: 50% 25%; filter: grayscale(1); flex: none; }
+.quem-sou b { display: block; font: 600 17px/1.2 var(--f-titulo); }
+.quem-sou span { display: block; font-size: 14.5px; color: var(--suave); line-height: 1.45; margin-top: 3px; }
+.quem-sou a { color: var(--limao); text-decoration: none; font: 400 12px/1 var(--f-mono); letter-spacing: .06em; display: inline-block; margin-top: 8px; }
+
+/* trabalho selecionado */
+.trabalhos .topo-sec { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }
+.projetos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.projetos a { display: grid; gap: 14px; text-decoration: none; color: inherit; }
+.projetos figure { margin: 0; position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: var(--cartao-forte); border: 1px solid var(--borda); }
+.projetos img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.projetos a:hover img { transform: scale(1.04); }
+.projetos .n { position: absolute; left: 14px; top: 14px; font: 400 11px/1 var(--f-mono); background: rgba(15, 17, 21, .85); color: #F3F4F0; padding: 7px 9px; border-radius: 6px; letter-spacing: .08em; }
+.projetos .legenda { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.projetos .legenda b { font: 600 19px/1.2 var(--f-titulo); letter-spacing: -.02em; }
+.projetos .legenda span { font: 400 11px/1.3 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--apagado); text-align: right; }
+@media (max-width: 860px) { .projetos { grid-template-columns: 1fr; } }
+
+/* diagnóstico no escuro: as peças pegam as variáveis do .escuro */
+.escuro .quiz { box-shadow: 0 40px 90px -50px rgba(0, 0, 0, .8); }
+.escuro .opcao[aria-pressed="true"] { border-color: var(--limao); background: rgba(200, 242, 107, .1); }
+.escuro .opcao[aria-pressed="true"]::before { border-color: var(--limao); box-shadow: inset 0 0 0 4px var(--cartao-forte), inset 0 0 0 10px var(--limao); }
+.escuro .campo input { background: var(--fundo); }
+.escuro .diagnostico .cabeca li svg, .diagnostico.escuro .cabeca li svg { color: var(--limao); }
+
+/* o pedido de orçamento: como o "Comece pelo mapa da sua operação" */
+.oferta .miolo { gap: 48px; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.checks li { display: flex; gap: 12px; align-items: flex-start; font-size: 16.5px; line-height: 1.45; }
+.checks li::before { content: "✓"; flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: rgba(74, 106, 11, .12); color: var(--verde); font: 700 12px/1 var(--f-titulo); margin-top: 1px; }
+.checks small { display: block; font: 400 11px/1.4 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--apagado); margin-top: 8px; }
+.oferta .cotador { max-width: 1040px; width: 100%; justify-self: center; border: 1px solid var(--borda); border-radius: 24px; background: #FBFBF7; box-shadow: 0 1px 2px rgba(15, 17, 21, .04), 0 40px 90px -50px rgba(15, 17, 21, .35); }
+.oferta .cotador::before { display: none; }
+.cot-conta { font: 400 11px/1 var(--f-mono); letter-spacing: .14em; }
+.cot-tela h3 em { font-family: inherit; font-style: normal; font-weight: inherit; font-size: inherit; color: var(--verde); }
+
+/* rodapé grafite, como o deles */
+.rodape2 { background: var(--tinta); color: #F3F4F0; }
+.rodape2 .miolo { max-width: var(--largura); padding-block: clamp(64px, 8vw, 110px) 0; }
+.rodape2 .grade { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px; padding-bottom: 64px; }
+.rodape2 .marca svg { width: 36px; height: 36px; }
+.rodape2 .lema { margin-top: 14px; color: #A3A7B1; font-size: 15px; }
+.rodape2 .desc { margin-top: 26px; color: #8E939C; font-size: 15.5px; max-width: 26em; line-height: 1.6; }
+.rodape2 h4 { margin: 0 0 18px; font: 400 11px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: #6E737D; }
+.rodape2 ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.rodape2 a { color: #F3F4F0; text-decoration: none; font-size: 15.5px; }
+.rodape2 a:hover { color: var(--limao); }
+.rodape2 .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 26px calc(26px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid rgba(243, 244, 240, .08); font: 400 11px/1.5 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #6E737D; }
+.rodape2 .base span:first-child::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--limao); margin-right: 10px; vertical-align: 1px; box-shadow: 0 0 10px rgba(200, 242, 107, .8); }
+@media (max-width: 760px) { .rodape2 .grade { grid-template-columns: 1fr 1fr; } .rodape2 .grade > :first-child { grid-column: 1 / -1; } }
+
+/* os dois botões flutuantes, no canto como os deles; no celular, um ao lado do outro */
+.cta-fixo { display: flex; gap: 10px; left: auto; right: max(20px, env(safe-area-inset-right, 0px)); }
+.cta-fixo .botao { width: auto; padding: 15px 22px; font-size: 15px; box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .55); }
+.cta-fixo .botao.zap { background: var(--tinta); color: #F3F4F0; border: 1px solid rgba(243, 244, 240, .16); }
+.cta-fixo .botao.zap svg { color: #25D366; }
+@media (max-width: 760px) { .cta-fixo { left: 14px; right: 14px; } .cta-fixo .botao { flex: 1; padding: 15px 14px; } }
 </style>
 </head>
 <body>
@@ -672,88 +932,108 @@ details p { padding: 0 0 22px; color: var(--suave); max-width: 40em; }
 
 <header class="faixa topo">
   <div class="miolo">
-    <a class="nome" href="#">Lorena Bragança<span>.</span></a>
-    <nav class="nav-topo">
-      <a class="link-topo" href="#integrado">Site + gestão</a>
+    <a class="marca" href="#" aria-label="Lorena Bragança, início"><svg aria-hidden="true"><use href="#logo-l"/></svg><b>Lorena Bragança<span>.</span></b></a>
+    <nav class="nav-topo" aria-label="Seções">
+      <a class="link-topo" href="#servicos">Serviços</a>
+      <a class="link-topo" href="#construo">Site + gestão</a>
+      <a class="link-topo" href="#metodo">Como trabalho</a>
       <a class="link-topo" href="/portifolio/">Portfólio</a>
-      <a class="botao pequeno" href="#orcamento">Solicite uma proposta</a>
+      <a class="botao" href="#orcamento">Solicitar proposta <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
     </nav>
   </div>
 </header>
 
 <main>
-  <!-- 21/11, à tarde: "muito confuso, muita coisa escrita; mais clean e dinâmico".
-       O topo virou a própria pergunta, com o pedido de orçamento logo embaixo. -->
-  <section class="faixa abertura limpa" id="inicio">
+  <!-- 01/12: o topo no modelo do lamounier.studio — a dor numa frase, a resposta na cor
+       de destaque, e o painel ao vivo do lado: o "depois" que ela entrega. -->
+  <section class="faixa heroi escuro" id="inicio">
     <div class="miolo">
-      <div class="abertura-texto">
-        <span class="rotulo" style="--i:0">Ferramentas e sites sob medida</span>
-        <h1 style="--i:1">Qual tarefa você <em>repete?</em></h1>
-        <p class="sub" style="--i:2">Conte em 1 minuto e receba uma proposta de ferramenta feita para o seu negócio.</p>
-      </div>
-      <div id="orcamento" style="--i:3" class="abertura-cotador">
-      <div class="cotador" id="cotador">
-        <div class="cot-topo">
-          <div class="cot-passos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <span class="cot-conta" id="cot-conta">Passo 1 de 4</span>
+      <div class="heroi-texto">
+        <span class="olho" style="--i:0">Ferramentas e sites sob medida</span>
+        <h1 style="--i:1">Seu negócio roda no improviso. <span>Eu construo a ferramenta que falta.</span></h1>
+        <p class="sub" style="--i:2">Apps de gestão, painéis e sites integrados à gestão, desenhados a partir de como o seu negócio funciona de verdade. Primeiro eu entendo a rotina, depois escrevo a primeira linha de código.</p>
+        <div class="acoes" style="--i:3">
+          <a class="botao brilha" href="#orcamento">Solicitar proposta <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+          <a class="botao vazado" href="https://wa.me/5531971473162" target="_blank" rel="noopener">Falar no WhatsApp <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
         </div>
-        <div id="cot-palco" aria-live="polite">
-          <!-- Sem JavaScript, ao menos o caminho para falar com ela continua aqui. -->
-          <div class="cot-tela">
-            <h3>Me conta no WhatsApp qual tarefa você repete.</h3>
-            <a class="botao" href="https://wa.me/5531971473162" target="_blank" rel="noopener">Falar comigo no WhatsApp</a>
+      </div>
+
+      <div class="painel-vivo" aria-label="Exemplo de painel de gestão: os números do dia e os avisos chegando" role="img">
+        <span class="pv-solto" style="--l:-6%;--t:-8%">Planilha</span>
+        <span class="pv-solto" style="--l:78%;--t:-12%;--d:-2s">WhatsApp</span>
+        <span class="pv-solto" style="--l:-10%;--t:88%;--d:-1s">Caderno</span>
+        <span class="pv-solto" style="--l:82%;--t:94%;--d:-3s">Post-it</span>
+        <div class="pv-janela" aria-hidden="true">
+          <div class="pv-topo"><span>Painel · Gestão</span><b>Ao vivo</b></div>
+          <div class="pv-kpis">
+            <div><small>Pedidos hoje</small><b>23</b><i>▲ 4 na última hora</i></div>
+            <div><small>Faturado</small><b>R$ 4,8 mil</b><i>▲ 18% no mês</i></div>
+            <div><small>Resp. média</small><b>4 min</b><i>antes: 2 h</i></div>
+          </div>
+          <div class="pv-grafico"><i style="--h:34%;--i:0"></i><i style="--h:42%;--i:1"></i><i style="--h:38%;--i:2"></i><i style="--h:51%;--i:3"></i><i style="--h:47%;--i:4"></i><i style="--h:60%;--i:5"></i><i style="--h:58%;--i:6"></i><i style="--h:71%;--i:7"></i><i style="--h:82%;--i:8"></i><i style="--h:96%;--i:9"></i></div>
+          <div class="pv-avisos">
+            <div class="pv-aviso" style="--d:1.2s"><i>✓</i>Reserva confirmada pelo site<small>agora</small></div>
+            <div class="pv-aviso" style="--d:1.8s"><i>R$</i>Pagamento recebido · Pedido #318<small>2 min</small></div>
+            <div class="pv-aviso" style="--d:2.4s"><i>⏰</i>Lembrete enviado ao cliente<small>5 min</small></div>
           </div>
         </div>
       </div>
+    </div>
+    <div class="rola-aviso faixa" aria-hidden="true">Role pra ver onde vaza</div>
+  </section>
+
+  <section class="faixa secao vaza claro" id="vaza">
+    <div class="miolo duas">
+      <div class="cabeca revela">
+        <span class="olho alerta">Onde vaza</span>
+        <h2>Seu negócio pode estar perdendo tempo e dinheiro sem perceber.</h2>
+        <p>Quase nunca é a equipe. É o processo. Quando o dia a dia depende de caderno, de mensagem solta e da memória de uma pessoa, o dinheiro não some de uma vez: ele vaza em silêncio, todo dia.</p>
+        <p class="tampa">Eu construo a ferramenta que tampa esse vazamento.</p>
       </div>
-      <ul class="garantias" style="--i:4">
-        <li>Proposta sem compromisso</li><li>Conversa pelo WhatsApp</li><li>Feito sob medida para você</li>
+      <div class="extrato revela" id="extrato">
+        <div class="extrato-topo"><span>Extrato do negócio no improviso</span><b>Todo dia</b></div>
+        <ul>
+          <li style="--i:0">Pedidos anotados no caderno e no WhatsApp.</li>
+          <li style="--i:1">Planilha que ninguém confia mais.</li>
+          <li style="--i:2">Cliente esperando resposta porque a mensagem se perdeu.</li>
+          <li style="--i:3">Agenda marcada em três lugares diferentes.</li>
+          <li style="--i:4">Fechamento do mês montado na mão, toda vez.</li>
+          <li style="--i:5">Você sem saber quanto vendeu na semana.</li>
+          <li style="--i:6">Equipe que só anda se você estiver junto.</li>
+          <li style="--i:7">Site bonito que não conversa com nada.</li>
+        </ul>
+        <div class="extrato-fim"><span>Total vazando</span><b>R$ ?</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa secao escuro" id="servicos">
+    <div class="miolo">
+      <div class="cabeca revela">
+        <span class="olho">O que eu construo</span>
+        <h2>Ferramentas que acompanham o jeito que o seu negócio <em>realmente trabalha.</em></h2>
+      </div>
+      <ul class="cartoes">
+        <li class="largo revela">
+          <div class="desenho" aria-hidden="true"><div class="d-colunas"><div><i></i><i></i><i></i></div><div><i></i><i></i></div><div><i></i><i></i><i></i></div></div></div>
+          <div><span class="n">01</span><h3>Apps de gestão</h3><p>Pedidos, clientes, estoque e agenda num lugar só, no celular e no computador. Sai do caderno, entra num sistema com a cara do seu processo.</p></div>
+        </li>
+        <li class="revela" style="--i:1"><div class="desenho" aria-hidden="true"><div class="d-barras"><i style="--h:35%"></i><i style="--h:50%"></i><i style="--h:44%"></i><i style="--h:66%"></i><i style="--h:90%"></i></div></div><span class="n">02</span><h3>Dashboards e indicadores</h3><p>Os números que importam, atualizados sozinhos, pra decidir com dado e não no achismo.</p></li>
+        <li class="revela" style="--i:2"><div class="desenho" aria-hidden="true"><div class="d-site"><i></i></div></div><span class="n">03</span><h3>Sites integrados à gestão</h3><p>O cliente reserva, agenda ou pede pelo site, e tudo cai pronto no seu painel.</p></li>
+        <li class="revela" style="--i:3"><div class="desenho" aria-hidden="true"><div class="d-agenda"><i class="m"></i><i></i><i class="m"></i><i></i><i></i><i></i><i class="m"></i><i></i><i class="m"></i><i class="m"></i><i class="m"></i><i></i><i></i><i class="m"></i><i></i></div></div><span class="n">04</span><h3>Agendamentos</h3><p>O cliente escolhe o horário pelo celular; você vê a agenda do dia sem trocar mensagem.</p></li>
+        <li class="revela" style="--i:1"><div class="desenho" aria-hidden="true"><div class="d-trilho"></div></div><span class="n">05</span><h3>Automações</h3><p>Lembrete, confirmação, cobrança e aviso: o "alguém precisa lembrar de fazer" passa a acontecer sozinho.</p></li>
+        <li class="revela" style="--i:2"><div class="desenho" aria-hidden="true"><div class="d-fluxo"><i></i><b></b><i></i><b></b><i></i></div></div><span class="n">06</span><h3>Mapeamento de processos</h3><p>O passo a passo da operação desenhado, pra equipe trabalhar sem depender de você.</p></li>
+        <li class="revela" style="--i:3"><div class="desenho" aria-hidden="true"><div class="d-lista"><span class="ok"></span><span></span><span class="ok"></span><span></span></div></div><span class="n">07</span><h3>Lead pages e diagnósticos</h3><p>Uma página que capta o contato, faz as perguntas certas e já te entrega o cliente qualificado.</p></li>
       </ul>
     </div>
   </section>
 
-  <div class="rolante leve" aria-hidden="true">
-    <div class="rolo">
-      <span>Apps de gestão</span><span>Dashboards e indicadores</span><span>Sites profissionais</span><span>Mapeamento de processos</span><span>Agendamentos</span><span>Lead pages</span>
-      <span>Apps de gestão</span><span>Dashboards e indicadores</span><span>Sites profissionais</span><span>Mapeamento de processos</span><span>Agendamentos</span><span>Lead pages</span>
-    </div>
-  </div>
-
-  <section class="faixa secao integrado" id="integrado">
-    <div class="miolo">
-      <div class="cabeca revela">
-        <span class="rotulo">Site integrado à gestão</span>
-        <h2>O cliente usa o site. <em>Tudo cai na sua gestão.</em></h2>
-      </div>
-      <div class="integrado-grade revela">
-        <div class="integrado-lado site">
-          <span class="quem">O que o cliente vê</span>
-          <h3>O seu site</h3>
-          <ul>
-            <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Com a cara da sua marca</li>
-            <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Reserva, agenda ou pedido em poucos toques</li>
-          </ul>
-        </div>
-        <div class="integrado-seta" aria-hidden="true"><svg><use href="#i-seta"/></svg></div>
-        <div class="integrado-lado painel">
-          <span class="quem">O que só você vê</span>
-          <h3>O seu painel de gestão</h3>
-          <ul>
-            <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Cada pedido chega pronto</li>
-            <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Agenda, estoque e vendas num lugar só</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="faixa secao construo" id="construo">
+  <section class="faixa secao construo integrado2 claro" id="construo">
     <div class="miolo">
       <div class="construo-grade">
       <div class="demo" id="demo" role="region" aria-roledescription="vitrine" aria-label="O que eu construo, em animação">
         <div class="tela-demo">
           <div class="demo-barra" aria-hidden="true"><i></i><i></i><i></i><span id="demo-titulo">App de gestão</span></div>
-
           <div class="cena ativa" id="cena-app" data-desc="Pedidos, clientes, estoque e agenda num lugar só, no celular e no computador." data-titulo="App de gestão" role="tabpanel" aria-label="App de gestão: os pedidos do dia chegando e sendo pagos">
             <div class="c-tit">Pedidos de hoje <small>terça, 14:32</small></div>
             <div class="pedido anima" style="--i:0"><span class="av">A</span><span><b>Ana</b><small>Mesa 4</small></span><span class="preco">R$ 86</span><span class="pill ok">Pago</span></div>
@@ -814,7 +1094,7 @@ details p { padding: 0 0 22px; color: var(--suave); max-width: 40em; }
         </div>
       </div>
         <div class="construo-lado">
-          <div class="cabeca revela"><span class="rotulo">O que eu construo</span><h2>Do seu <em>jeito.</em></h2></div>
+          <div class="cabeca revela"><span class="olho">Na prática · site + gestão</span><h2>O cliente usa o site. <em>Tudo cai na sua gestão.</em></h2><p>Não é só um site bonito: cada reserva, pedido ou horário marcado chega pronto no seu painel, sem copiar nada à mão.</p></div>
           <ul class="servicos" role="tablist" aria-label="O que eu construo">
             <li role="presentation"><button type="button" role="tab" aria-selected="true" aria-controls="cena-app"><svg class="icone" aria-hidden="true"><use href="#i-app"/></svg><span>Apps de gestão<small>Pedidos, clientes, estoque e agenda num lugar só, no celular e no computador.</small></span><i class="tempo" aria-hidden="true"></i></button></li>
             <li role="presentation"><button type="button" role="tab" aria-selected="false" aria-controls="cena-painel" tabindex="-1"><svg class="icone" aria-hidden="true"><use href="#i-painel"/></svg><span>Dashboards<small>Os números que importam, atualizados sozinhos, pra decidir com dado e não no achismo.</small></span><i class="tempo" aria-hidden="true"></i></button></li>
@@ -823,18 +1103,50 @@ details p { padding: 0 0 22px; color: var(--suave); max-width: 40em; }
             <li role="presentation"><button type="button" role="tab" aria-selected="false" aria-controls="cena-agenda" tabindex="-1"><svg class="icone" aria-hidden="true"><use href="#i-agenda"/></svg><span>Agendamentos<small>O cliente escolhe o horário pelo celular e você vê a agenda do dia num lugar só.</small></span><i class="tempo" aria-hidden="true"></i></button></li>
           </ul>
           <p class="demo-desc" id="demo-desc" aria-live="polite">Pedidos, clientes, estoque e agenda num lugar só, no celular e no computador.</p>
-          <a class="ver-mais" href="/portifolio/">Ver o portfólio completo <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
         </div>
       </div>
     </div>
   </section>
 
+  <section class="faixa secao metodo escuro" id="metodo">
+    <div class="miolo duas">
+      <div class="cabeca revela">
+        <span class="olho">Como eu trabalho</span>
+        <h2>Não começo pelo código. <em>Começo pelo seu processo.</em></h2>
+        <p>O objetivo não é criar um sistema gigante. É criar a ferramenta certa pra tirar a tarefa repetida do seu dia, com entrega rápida e ajuste contínuo.</p>
+        <div class="quem-sou">
+          <img src="foto.jpg" width="402" height="467" alt="Lorena Bragança" loading="lazy">
+          <div><b>Oi, eu sou a Lorena.</b><span>Entendo como o seu trabalho acontece e construo a ferramenta.</span><a href="https://instagram.com/lo_braganca" target="_blank" rel="noopener">@lo_braganca ↗</a></div>
+        </div>
+      </div>
+      <ol class="linha-metodo" id="passos">
+        <li><span class="n">01</span><h3>Conversa sobre a tarefa</h3><p>Você me conta o que repete e onde trava. Eu entendo como o trabalho acontece hoje, sem formulário chato.</p></li>
+        <li><span class="n">02</span><h3>Desenho da solução</h3><p>Mostro o que construir primeiro, o que fica pra depois e quanto custa, numa proposta clara.</p></li>
+        <li><span class="n">03</span><h3>Construção rápida</h3><p>Você acompanha a ferramenta ganhando forma e dá opinião no caminho, não só no fim.</p></li>
+        <li><span class="n">04</span><h3>Entrega e treinamento</h3><p>Coloco no ar, ensino você e a equipe a usar e ajusto o que aparecer na primeira semana.</p></li>
+        <li><span class="n">05</span><h3>Evolução contínua</h3><p>O negócio muda, a ferramenta acompanha. Novas telas e automações entram conforme a necessidade.</p></li>
+      </ol>
+    </div>
+  </section>
 
+  <section class="faixa secao trabalhos claro" id="trabalhos">
+    <div class="miolo">
+      <div class="topo-sec">
+        <div class="cabeca revela"><span class="olho">Trabalho selecionado</span><h2>Ferramentas que já estão no ar.</h2></div>
+        <a class="botao vazado revela" href="/portifolio/">Ver o portfólio completo <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </div>
+      <ul class="projetos">
+        <li class="revela"><a href="/portifolio/"><figure><span class="n">01</span><img src="/portifolio/lead-resultado.jpg" width="780" height="1560" loading="lazy" alt="Resultado do diagnóstico de uma página de captação: índice de controle e o que construir primeiro"></figure><div class="legenda"><b>Página com diagnóstico</b><span>Lead page + gestão</span></div></a></li>
+        <li class="revela" style="--i:1"><a href="/portifolio/"><figure><span class="n">02</span><img src="/portifolio/lista-de-espera.jpg" width="780" height="1560" loading="lazy" alt="Página de lista de espera de uma mentoria"></figure><div class="legenda"><b>Lista de espera</b><span>Lead page</span></div></a></li>
+        <li class="revela" style="--i:2"><a href="/portifolio/"><figure><span class="n">03</span><img src="/portifolio/post-ferramenta.jpg" width="900" height="1125" loading="lazy" alt="Post de apresentação: Eu construo a ferramenta pro seu negócio"></figure><div class="legenda"><b>Post de apresentação</b><span>Marketing</span></div></a></li>
+      </ul>
+    </div>
+  </section>
 
-  <section class="faixa secao diagnostico" id="diagnostico">
+  <section class="faixa secao diagnostico escuro" id="diagnostico">
     <div class="miolo">
       <div class="cabeca revela">
-        <span class="rotulo">Diagnóstico grátis</span>
+        <span class="olho">Diagnóstico grátis</span>
         <h2>Quanto controle você tem da <em>sua empresa?</em></h2>
         <p>7 perguntas, 1 minuto, resultado na hora.</p>
       </div>
@@ -856,39 +1168,65 @@ details p { padding: 0 0 22px; color: var(--suave); max-width: 40em; }
     </div>
   </section>
 
-  <section class="faixa secao sobre" id="quem">
+  <!-- O pedido de orçamento, agora no fim, como o "Comece pelo mapa da sua operação" do modelo.
+       O id "orcamento" fica na seção: é para ele que apontam os botões e o botão fixo. -->
+  <section class="faixa secao oferta claro" id="orcamento">
     <div class="miolo">
-      <figure class="retrato revela">
-        <img src="foto.jpg" width="402" height="467" alt="Lorena Bragança, de blusa de tricô e braços cruzados, sorrindo" loading="lazy">
-        <figcaption>Lorena Bragança</figcaption>
-      </figure>
-      <div class="cabeca revela">
-        <span class="rotulo">Quem faz</span>
-        <h2>Oi, eu sou a <em>Lorena.</em></h2>
-        <p>Primeiro entendo como o seu trabalho acontece. Depois construo a ferramenta.</p>
-        <a class="arroba" href="https://instagram.com/lo_braganca" target="_blank" rel="noopener">@lo_braganca no Instagram</a>
+      <div class="duas">
+        <div class="cabeca revela">
+          <span class="olho">Próximo passo · sem custo</span>
+          <h2>Comece pela tarefa que você <em>repete.</em></h2>
+          <p>Me conta em 1 minuto. Enquanto você escreve, a página já mostra a ferramenta que faria esse trabalho, e eu volto com uma proposta feita pro seu negócio.</p>
+        </div>
+        <ul class="checks revela">
+          <li>A ferramenta que tira essa tarefa do seu dia</li>
+          <li>Quantas horas por ano você ganha de volta</li>
+          <li>O que construir primeiro, e o que pode esperar</li>
+          <li><span>Proposta sem compromisso, pelo WhatsApp<small>Resposta em até 24h úteis</small></span></li>
+        </ul>
+      </div>
+      <div class="cotador revela" id="cotador">
+        <div class="cot-topo">
+          <div class="cot-passos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <span class="cot-conta" id="cot-conta">Passo 1 de 4</span>
+        </div>
+        <div id="cot-palco" aria-live="polite">
+          <!-- Sem JavaScript, ao menos o caminho para falar com ela continua aqui. -->
+          <div class="cot-tela">
+            <h3>Me conta no WhatsApp qual tarefa você repete.</h3>
+            <a class="botao" href="https://wa.me/5531971473162" target="_blank" rel="noopener">Falar comigo no WhatsApp</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
-
-
 </main>
 
-  <!-- 21/11: um fecho curto, para quem leu até aqui não ter de voltar ao topo -->
-  <section class="faixa fecho">
-    <div class="miolo">
-      <h2>Vamos tirar essa tarefa <em>do seu dia?</em></h2>
-      <a class="botao" href="#orcamento">Solicite uma proposta <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
-    </div>
-  </section>
-<footer class="faixa rodape">
+<footer class="faixa rodape2">
   <div class="miolo">
-    <span>© 2026 Lorena Bragança</span>
-    <span style="display:flex;gap:18px;flex-wrap:wrap"><a href="/portifolio/">Portfólio</a><a href="/privacidade/">Privacidade</a><a href="https://instagram.com/lo_braganca" target="_blank" rel="noopener">@lo_braganca</a></span>
+    <div class="grade">
+      <div>
+        <a class="marca" href="#"><svg aria-hidden="true"><use href="#logo-l"/></svg><b>Lorena Bragança<span>.</span></b></a>
+        <p class="lema">Ferramentas e sites sob medida.</p>
+        <p class="desc">Construo apps de gestão, painéis e sites integrados à gestão para negócios que querem sair do improviso. Processo antes do código.</p>
+      </div>
+      <div>
+        <h4>Páginas</h4>
+        <ul><li><a href="#">Início</a></li><li><a href="#servicos">Serviços</a></li><li><a href="/portifolio/">Portfólio</a></li><li><a href="#diagnostico">Diagnóstico grátis</a></li><li><a href="/privacidade/">Privacidade</a></li></ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul><li><a href="https://wa.me/5531971473162" target="_blank" rel="noopener">WhatsApp ↗</a></li><li><a href="https://instagram.com/lo_braganca" target="_blank" rel="noopener">@lo_braganca ↗</a></li><li><a href="#orcamento">Solicitar proposta</a></li></ul>
+      </div>
+    </div>
+    <div class="base"><span>2026 · Disponível para novos projetos.</span><span>© Lorena Bragança. Todos os direitos reservados.</span></div>
   </div>
 </footer>
 
-<div class="cta-fixo" id="cta-fixo" aria-hidden="true"><a class="botao" href="#orcamento" tabindex="-1">Solicite uma proposta <svg aria-hidden="true"><use href="#i-seta"/></svg></a></div>
+<div class="cta-fixo" id="cta-fixo" aria-hidden="true">
+  <a class="botao zap" href="https://wa.me/5531971473162" target="_blank" rel="noopener" tabindex="-1"><svg aria-hidden="true"><use href="#i-zap"/></svg>WhatsApp</a>
+  <a class="botao" href="#orcamento" tabindex="-1">Solicitar proposta <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+</div>
 
 <script>
 // O diagnóstico: primeiro nome e WhatsApp (gravados na hora, e a Lorena recebe o aviso no
@@ -1417,13 +1755,13 @@ mostrarContato(false);
 (() => {
   const cta = document.getElementById("cta-fixo"), topo = document.getElementById("inicio"), diag = document.getElementById("diagnostico");
   if (!cta || !topo || !diag || !("IntersectionObserver" in window)) return;
-  const link = cta.querySelector("a");
+  const links = cta.querySelectorAll("a"); // 01/12: são dois, o WhatsApp e o orçamento
   let passouDoTopo = false, noDiagnostico = false;
   const atualizar = () => {
     const mostrar = passouDoTopo && !noDiagnostico;
     cta.classList.toggle("mostrar", mostrar);
     cta.setAttribute("aria-hidden", String(!mostrar));
-    link.tabIndex = mostrar ? 0 : -1;
+    links.forEach((l) => { l.tabIndex = mostrar ? 0 : -1; });
   };
   new IntersectionObserver(([e]) => { passouDoTopo = !e.isIntersecting; atualizar(); }).observe(topo);
   // escondido também no cartão do fim, que já tem o mesmo botão (e senão cobria o rodapé)

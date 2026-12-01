@@ -15,6 +15,19 @@ pixel da arte que ela mandou: fundo `#0F1115`, limão `#C8F26B`, cartão
 `#181B21`, borda `#262A32`. A `previa.jpg`, o ícone e o `404.html` seguem
 as mesmas. O Instagram dela nesta página é o **@lo_braganca**.
 
+### 01/12: a página no modelo do lamounier.studio
+
+Ela pediu: "tem que ser igual a https://lamounier.studio/, só que com a minha paleta e logo".
+Veio de lá a estrutura e o jeito: faixas escuras (grafite `#0F1115`) alternando com claras
+(`#F3F4EE`), Bricolage Grotesque nos títulos e Space Mono nos rótulos com ponto aceso, título
+grande com a segunda frase em limão, painel "ao vivo" no topo, "Onde vaza" com o extrato,
+7 cartões numerados, a vitrine (site + gestão), o método numa linha que acende ao rolar
+(`#passos`), trabalho selecionado, o diagnóstico, o pedido de orçamento no fim (`#orcamento`,
+como o "Comece pelo mapa" deles), rodapé grafite e os dois botões flutuantes (WhatsApp +
+proposta). Nada do texto, dos clientes ou dos casos deles foi copiado: o conteúdo é dela.
+As seções escuras só trocam as variáveis (`.escuro`), e o diagnóstico e o orçamento se pintam
+sozinhos — mexeu numa cor, mexa na variável, não na peça.
+
 ### O diagnóstico, que termina no WhatsApp — e agora fica gravado
 
 Sete perguntas, uma por vez. Quatro valem de 0 a 3 pontos (onde ficam as
