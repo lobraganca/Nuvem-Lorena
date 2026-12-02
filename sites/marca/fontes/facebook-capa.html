@@ -6,7 +6,8 @@
      1640x624, a medida que a Meta recomenda. No computador aparece inteira; no celular a
      Meta corta as laterais (fica o miolo em 16:9, uns 1110 px de largura) e a foto de perfil
      cobre o canto de baixo à esquerda. Por isso todo o texto fica no centro, entre x 300 e
-     1340, e as laterais só têm desenho. Sem brilho verde no fundo (ela pediu em 21/11). -->
+     1340. 02/12: ela pediu "mais clean" — saíram os desenhos das laterais, os arcos e os
+     três serviços; ficou a marca, a frase e o site, com bastante respiro. Sem brilho verde no fundo (ela pediu em 21/11). -->
 <meta name="tamanho" content="1640x624">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Figtree:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
@@ -27,29 +28,25 @@ html, body { margin: 0; width: 1640px; height: 624px; overflow: hidden; backgrou
 .agenda { display: grid; grid-template-columns: repeat(4, 34px); gap: 6px; margin-top: 12px; }
 .agenda i { height: 22px; border-radius: 5px; background: #23272F; }
 .agenda i.m { background: #C8F26B; }
-.miolo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); width: 1040px; display: grid; justify-items: center; text-align: center; gap: 26px; }
-.marca { display: flex; align-items: center; gap: 16px; font: 700 26px/1 "Plus Jakarta Sans"; letter-spacing: .14em; text-transform: uppercase; color: #C9CCD3; }
+.miolo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); width: 1040px; display: grid; justify-items: center; text-align: center; gap: 30px; }
+.traco { width: 64px; height: 3px; border-radius: 2px; background: #2E333C; }
+.marca { display: flex; align-items: center; gap: 16px; font: 700 22px/1 "Plus Jakarta Sans"; letter-spacing: .14em; text-transform: uppercase; color: #C9CCD3; }
 .marca svg { width: 52px; height: 52px; }
 h1 { margin: 0; font: 800 68px/1.08 "Plus Jakarta Sans"; letter-spacing: -.04em; position: relative; z-index: 0; }
 h1 em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; font-size: 1.12em; }
 .destaque { position: relative; z-index: -1; background: #C8F26B; color: #0F1115; border-radius: .14em; padding: 0 .14em .02em; }
 .servicos { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 .servicos span { padding: 12px 20px; border-radius: 99px; border: 2px solid #2A2F38; font: 700 20px/1 "Plus Jakarta Sans"; color: #DADDE2; }
-.site { font: 700 22px/1 "Plus Jakarta Sans"; color: #8A8F99; letter-spacing: .02em; }
+.site { font: 600 21px/1 "Plus Jakarta Sans"; color: #8A8F99; letter-spacing: .02em; }
 .site b { color: #C8F26B; }
 </style>
 </head>
 <body>
-  <span class="arco a1"></span><span class="arco a2"></span><span class="arco a3"></span><span class="arco a4"></span>
-  <div class="peca" style="left:34px;top:70px;width:200px;transform:rotate(-4deg)"><small>Vendas do mês</small><b>R$ 48.320</b><span class="sobe">▲ 18%</span></div>
-  <div class="peca" style="left:44px;top:300px;width:190px;transform:rotate(3deg)"><small>Indicadores</small><div class="barras"><i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:92%"></i></div></div>
-  <div class="peca" style="right:40px;top:80px;width:200px;transform:rotate(4deg)"><small>Agenda da semana</small><div class="agenda"><i class="m"></i><i></i><i class="m"></i><i></i><i></i><i class="m"></i><i></i><i class="m"></i></div></div>
-  <div class="peca" style="right:34px;top:300px;width:200px;transform:rotate(-3deg)"><small>Processo</small><b style="font-size:21px;line-height:1.35">Pedido ✓<br>Separado ✓<br>Entregue ✓</b></div>
   <div class="miolo">
     <span class="marca"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#C8F26B"/><g transform="translate(32 32) scale(1.12) translate(-35 -32)" fill="#0F1115"><rect x="18" y="13" width="10" height="38" rx="2"/><rect x="18" y="41" width="22" height="10" rx="2"/><circle cx="47" cy="46" r="5"/></g></svg>Lorena Bragança · Gestão e Processos</span>
     <h1>Eu tiro a sua empresa do caderno<br>e coloco na <span class="destaque"><em>palma da mão.</em></span></h1>
-    <div class="servicos"><span>Gestão por indicadores</span><span>Mapeamento de processos</span><span>Ferramentas sob medida</span></div>
-    <span class="site">Diagnóstico grátis em <b>lorenabraganca.com.br</b></span>
+    <span class="traco"></span>
+    <span class="site"><b>lorenabraganca.com.br</b></span>
   </div>
 </body>
 </html>
