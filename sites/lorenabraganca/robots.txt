@@ -1,12 +1,11 @@
 # lorenabraganca.com.br — 02/12/2026
-# As páginas públicas ficam abertas ao Google. Ficam de fora: a área de gestão (/adm),
-# as funções do servidor (/api) e os diagnósticos feitos para cada cliente, que já levam
-# "noindex" na própria página.
+# As páginas públicas ficam abertas ao Google. Ficam de fora a área de gestão (/adm) e as
+# funções do servidor (/api). Os diagnósticos de cliente (/pousadamare, /sinalverde) NÃO
+# entram aqui de propósito: eles levam "noindex" na própria página, e o Google só lê esse
+# aviso se puder abrir a página. Bloqueados aqui, poderiam aparecer na busca só pelo endereço.
 User-agent: *
 Allow: /
 Disallow: /adm
 Disallow: /api/
-Disallow: /pousadamare
-Disallow: /sinalverde
 
 Sitemap: https://www.lorenabraganca.com.br/sitemap.xml
