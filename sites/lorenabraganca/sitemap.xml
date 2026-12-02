@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- As páginas públicas do site (02/12/2026). Página nova pública entra aqui;
+     /portfolio/ fica de fora porque só redireciona para /portifolio/. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://www.lorenabraganca.com.br/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lorenabraganca.com.br/portifolio/</loc>
+    <lastmod>2026-11-21</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lorenabraganca.com.br/privacidade/</loc>
+    <lastmod>2026-11-19</lastmod>
+  </url>
+</urlset>
