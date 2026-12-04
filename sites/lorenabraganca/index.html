@@ -782,9 +782,18 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
 .extrato-topo { border-bottom: 1px solid var(--borda); }
 .extrato-topo b { color: #C2410C; font-weight: 400; }
 .extrato ul { list-style: none; margin: 0; padding: 6px 0; }
-.extrato li { display: flex; gap: 16px; align-items: baseline; padding: 15px 24px; font-size: 16px; color: var(--suave); border-bottom: 1px dashed var(--borda); }
+.extrato li { border-bottom: 1px dashed var(--borda); }
+/* 04/12: cada linha do extrato é um botão: a pessoa tira o que não acontece no negócio dela
+   e o total de horas vazando no mês se refaz na hora (minutos por dia × 22 dias úteis) */
+.extrato .vaz { width: 100%; display: flex; gap: 16px; align-items: baseline; padding: 15px 24px; font: 400 16px/1.45 var(--f-texto); color: var(--suave); text-align: left; background: none; border: 0; cursor: pointer; transition: color .25s, background .25s; }
+.extrato .vaz:hover { background: rgba(194, 65, 12, .04); }
+.extrato .vaz::before { content: "−"; flex: none; width: 14px; color: #C2410C; font: 700 16px/1 var(--f-mono); transition: transform .25s; }
+.extrato .vaz[aria-pressed="false"] { color: #B4B8BF; text-decoration: line-through; text-decoration-color: #C9CCD2; }
+.extrato .vaz[aria-pressed="false"]::before { content: "+"; color: #B4B8BF; }
+.extrato-fim span small { display: block; margin-top: 4px; font-size: 10px; letter-spacing: .1em; color: #A0A4AC; }
+.vaz-barra { height: 6px; background: var(--cartao-forte); }
+.vaz-barra i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #F59E0B, #C2410C); transition: width .6s cubic-bezier(.2, .7, .2, 1); }
 .extrato li:last-child { border-bottom: 0; }
-.extrato li::before { content: "−"; color: #C2410C; font: 700 16px/1 var(--f-mono); }
 .js .extrato li { opacity: .25; transition: opacity .5s, color .5s; transition-delay: calc(var(--i) * 120ms); }
 .js .extrato.visivel li { opacity: 1; }
 .extrato-fim { border-top: 1px solid var(--borda); background: var(--cartao-forte); }
@@ -867,6 +876,10 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
 .projetos figure { margin: 0; position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: var(--cartao-forte); border: 1px solid var(--borda); }
 .projetos img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
 .projetos a:hover img { transform: scale(1.04); }
+/* 04/12: as telas dos trabalhos rolam sozinhas, devagar, de cima a baixo e de volta */
+.projetos li.visivel img { animation: rola-tela 14s ease-in-out infinite alternate; animation-delay: calc(var(--i, 0) * 1.6s); }
+.projetos a:hover img { animation-play-state: paused; }
+@keyframes rola-tela { 0%, 14% { object-position: 50% 0%; } 86%, 100% { object-position: 50% 100%; } }
 .projetos .n { position: absolute; left: 14px; top: 14px; font: 400 11px/1 var(--f-mono); background: rgba(15, 17, 21, .85); color: #F3F4F0; padding: 7px 9px; border-radius: 6px; letter-spacing: .08em; }
 .projetos .legenda { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .projetos .legenda b { font: 600 19px/1.2 var(--f-titulo); letter-spacing: -.02em; }
@@ -1027,18 +1040,19 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
         <p class="tampa">Eu construo a ferramenta que tampa esse vazamento.</p>
       </div>
       <div class="extrato revela" id="extrato">
-        <div class="extrato-topo"><span>Extrato do negócio no improviso</span><b>Todo dia</b></div>
+        <div class="extrato-topo"><span>Extrato do negócio no improviso</span><b>Toque no que não acontece aí</b></div>
         <ul>
-          <li style="--i:0">Pedidos anotados no caderno e no WhatsApp.</li>
-          <li style="--i:1">Planilha que ninguém confia mais.</li>
-          <li style="--i:2">Cliente esperando resposta porque a mensagem se perdeu.</li>
-          <li style="--i:3">Agenda marcada em três lugares diferentes.</li>
-          <li style="--i:4">Fechamento do mês montado na mão, toda vez.</li>
-          <li style="--i:5">Você sem saber quanto vendeu na semana.</li>
-          <li style="--i:6">Equipe que só anda se você estiver junto.</li>
-          <li style="--i:7">Site bonito que não conversa com nada.</li>
+          <li style="--i:0"><button type="button" class="vaz" data-min="20" aria-pressed="true">Pedidos anotados no caderno e no WhatsApp.</button></li>
+          <li style="--i:1"><button type="button" class="vaz" data-min="10" aria-pressed="true">Planilha que ninguém confia mais.</button></li>
+          <li style="--i:2"><button type="button" class="vaz" data-min="15" aria-pressed="true">Cliente esperando resposta porque a mensagem se perdeu.</button></li>
+          <li style="--i:3"><button type="button" class="vaz" data-min="10" aria-pressed="true">Agenda marcada em três lugares diferentes.</button></li>
+          <li style="--i:4"><button type="button" class="vaz" data-min="12" aria-pressed="true">Fechamento do mês montado na mão, toda vez.</button></li>
+          <li style="--i:5"><button type="button" class="vaz" data-min="5" aria-pressed="true">Você sem saber quanto vendeu na semana.</button></li>
+          <li style="--i:6"><button type="button" class="vaz" data-min="20" aria-pressed="true">Equipe que só anda se você estiver junto.</button></li>
+          <li style="--i:7"><button type="button" class="vaz" data-min="10" aria-pressed="true">Site bonito que não conversa com nada.</button></li>
         </ul>
-        <div class="extrato-fim"><span>Total vazando</span><b>R$ ?</b></div>
+        <div class="extrato-fim"><span>Total vazando<small>estimativa, dias úteis</small></span><b><span id="vaz-horas">0</span> h/mês</b></div>
+        <div class="vaz-barra" aria-hidden="true"><i id="vaz-barra"></i></div>
       </div>
     </div>
   </section>
@@ -2166,6 +2180,31 @@ mostrarContato(false);
   if (matchMedia("(hover: hover)").matches) document.querySelectorAll(".cartoes > li").forEach((c) => {
     c.addEventListener("pointermove", (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); });
   });
+})();
+</script>
+<script>
+// "Onde vaza" (04/12): o total de horas por mês sobe contando quando o extrato aparece, e
+// se refaz quando a pessoa toca numa linha. Conta: minutos por dia de cada linha × 22.
+(() => {
+  const botoes = [...document.querySelectorAll(".extrato .vaz")], alvo = document.getElementById("vaz-horas"), barra = document.getElementById("vaz-barra");
+  if (!botoes.length || !alvo) return;
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const maximo = botoes.reduce((t, b) => t + Number(b.dataset.min), 0) * 22 / 60;
+  let mostrado = 0, anim = null;
+  const total = () => botoes.filter((b) => b.getAttribute("aria-pressed") === "true").reduce((t, b) => t + Number(b.dataset.min), 0) * 22 / 60;
+  function ir(destino) {
+    cancelAnimationFrame(anim);
+    barra.style.width = (destino / maximo * 100).toFixed(1) + "%";
+    if (calmo) { mostrado = destino; alvo.textContent = Math.round(destino); return; }
+    const de = mostrado, t0 = performance.now(), dur = 900;
+    const passo = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); mostrado = de + (destino - de) * e; alvo.textContent = Math.round(mostrado); if (p < 1) anim = requestAnimationFrame(passo); };
+    anim = requestAnimationFrame(passo);
+  }
+  botoes.forEach((b) => b.addEventListener("click", () => { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); ir(total()); }));
+  const extrato = document.getElementById("extrato");
+  if (!("IntersectionObserver" in window) || calmo) return ir(total());
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); setTimeout(() => ir(total()), 700); } }, { threshold: .4 });
+  io.observe(extrato);
 })();
 </script>
 </body>
