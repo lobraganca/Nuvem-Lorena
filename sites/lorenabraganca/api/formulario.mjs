@@ -20,7 +20,8 @@ function whatsappNormalizado(v) {
 /** Chegam como [{ secao, pergunta, resposta }]. Resposta em branco fica: é "não respondeu". */
 function respostasLimpas(r) {
   if (!Array.isArray(r)) return null;
-  const limpas = r.slice(0, 40)
+  // 05/12: a entrevista da Maré tem mais de 80 perguntas (antes o teto era 40)
+  const limpas = r.slice(0, 150)
     .map((x) => ({ secao: linha(x?.secao, 80), pergunta: linha(x?.pergunta, 240), resposta: bloco(x?.resposta, 2000) }))
     .filter((x) => x.pergunta);
   return limpas.some((x) => x.resposta) ? limpas : null;

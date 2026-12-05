@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entrevista · Pousada Maré</title>
+<!-- 05/12: a ferramenta que a LORENA usa na reunião com o dono da Pousada Maré (não é para
+     o cliente responder sozinho: isso é o /pousadamare). Perguntas em blocos, todas na mesma
+     página para ela pular de um assunto para outro conforme a conversa; em cada pergunta um
+     campo de observação e o botão "é uma dor". Salva no aparelho a cada toque e no servidor a
+     cada poucos segundos (aparece no /adm, em Formulários de clientes). No fim, o "Mapa de
+     oportunidades" se monta sozinho a partir das respostas: que ferramentas criar e por quê.
+     Fora do Google. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAFAF6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root { --fundo: #FAFAF6; --cartao: #FFFFFF; --cartao-forte: #F2F4EC; --borda: #E3E5DC; --texto: #121418; --suave: #4E535C; --apagado: #80858E;
+  --limao: #C8F26B; --verde: #4A6A0B; --dor: #C2410C; --dor-fundo: #FFF1E8;
+  --f-titulo: "Plus Jakarta Sans", system-ui, sans-serif; --f-texto: "Figtree", system-ui, sans-serif; color-scheme: light; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 130px; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.5 var(--f-texto); padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+h1, h2, h3 { font-family: var(--f-titulo); margin: 0; letter-spacing: -.02em; line-height: 1.15; }
+p { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; border-radius: 8px; }
+.miolo { max-width: 880px; margin-inline: auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+
+/* topo fixo: andamento, quantas dores marcadas e o atalho para o mapa */
+.topo { position: sticky; top: 0; z-index: 20; background: rgba(250, 250, 246, .95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--borda); }
+.topo-linha { display: flex; align-items: center; gap: 12px; padding-block: 10px; }
+.topo img { height: 38px; width: auto; }
+.topo h1 { font-size: 16px; }
+.topo h1 small { display: block; font: 600 12px/1.2 var(--f-texto); color: var(--apagado); letter-spacing: 0; }
+.topo .dir { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.cont { font: 700 13px/1 var(--f-titulo); color: var(--suave); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cont.dores { color: var(--dor); }
+.salvo { font: 600 12px/1 var(--f-texto); color: var(--apagado); white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer; border-radius: 999px; font: 700 14px/1 var(--f-titulo); padding: 11px 16px; background: var(--texto); color: #fff; text-decoration: none; white-space: nowrap; }
+.btn.limao { background: var(--limao); color: var(--texto); }
+.btn.vazado { background: transparent; color: var(--texto); border: 1.5px solid var(--borda); }
+.barra { height: 4px; background: var(--borda); }
+.barra span { display: block; height: 100%; width: 0; background: var(--verde); transition: width .3s; }
+.blocos-nav { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 10px; scrollbar-width: none; }
+.blocos-nav::-webkit-scrollbar { display: none; }
+.blocos-nav a { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px; border: 1.5px solid var(--borda); background: var(--cartao); font: 700 12.5px/1 var(--f-titulo); color: var(--suave); text-decoration: none; }
+.blocos-nav a b { font-weight: 600; color: var(--apagado); font-variant-numeric: tabular-nums; }
+.blocos-nav a.completo { border-color: #A8D64B; background: color-mix(in srgb, var(--limao) 20%, #fff); color: var(--texto); }
+
+.abertura { padding: 26px 0 8px; display: grid; gap: 10px; }
+.abertura h2 { font-size: clamp(26px, 4vw, 34px); }
+.abertura p { color: var(--suave); max-width: 46em; }
+.dados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
+.dados label { display: grid; gap: 4px; font: 600 12.5px/1 var(--f-titulo); color: var(--suave); }
+.dados input { width: 100%; border: 1.5px solid var(--borda); border-radius: 10px; padding: 10px 12px; background: #fff; font: 500 15px/1.2 var(--f-texto); }
+
+/* um bloco = um assunto */
+.bloco { margin-top: 26px; background: var(--cartao); border: 1px solid var(--borda); border-radius: 20px; overflow: hidden; }
+.bloco-cab { padding: 18px 20px 14px; border-bottom: 1px solid var(--borda); background: linear-gradient(180deg, #fff, #FBFBF7); display: grid; gap: 6px; }
+.bloco-cab .num { font: 700 11.5px/1 var(--f-titulo); letter-spacing: .16em; text-transform: uppercase; color: var(--verde); }
+.bloco-cab h3 { font-size: 22px; }
+.bloco-cab p { color: var(--suave); font-size: 14.5px; }
+.pergunta { padding: 16px 20px; border-bottom: 1px dashed var(--borda); display: grid; gap: 10px; }
+.pergunta.dor { background: var(--dor-fundo); }
+.p-cab { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+.p-cab h4 { margin: 0; font: 700 16px/1.35 var(--f-titulo); letter-spacing: -.01em; }
+.p-cab h4 small { display: block; margin-top: 3px; font: 500 13.5px/1.4 var(--f-texto); color: var(--apagado); letter-spacing: 0; }
+.p-acoes { display: flex; gap: 6px; flex: none; }
+.p-acoes button { border: 1.5px solid var(--borda); background: #fff; border-radius: 999px; padding: 6px 10px; cursor: pointer; font: 700 12px/1 var(--f-titulo); color: var(--suave); white-space: nowrap; }
+.p-acoes button[aria-pressed="true"].b-dor { background: var(--dor); border-color: var(--dor); color: #fff; }
+.p-acoes button[aria-pressed="true"].b-obs { background: var(--texto); border-color: var(--texto); color: #fff; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chips button { border: 1.5px solid var(--borda); background: #fff; border-radius: 999px; padding: 9px 13px; cursor: pointer; font: 600 14px/1.2 var(--f-texto); color: var(--texto); }
+.chips button[aria-pressed="true"] { background: color-mix(in srgb, var(--limao) 35%, #fff); border-color: #A8D64B; font-weight: 700; }
+.escala button { min-width: 46px; text-align: center; }
+textarea, .num-campo input { width: 100%; border: 1.5px solid var(--borda); border-radius: 12px; padding: 10px 12px; background: #fff; font: 500 15px/1.45 var(--f-texto); resize: vertical; }
+textarea { min-height: 46px; }
+textarea:focus, input:focus { outline: none; border-color: var(--verde); }
+.num-campo { display: flex; align-items: center; gap: 10px; max-width: 320px; }
+.num-campo span { color: var(--suave); font-size: 14px; white-space: nowrap; }
+.obs textarea { background: #FFFDF5; border-style: dashed; }
+.bloco-notas { padding: 16px 20px 20px; background: var(--cartao-forte); display: grid; gap: 8px; }
+.bloco-notas b { font: 700 13px/1 var(--f-titulo); color: var(--suave); }
+
+/* o mapa de oportunidades */
+.mapa { margin-top: 34px; background: #0F1115; color: #F3F4F0; border-radius: 24px; padding: 24px 22px; display: grid; gap: 18px; }
+.mapa h2 { font-size: clamp(24px, 3.6vw, 32px); }
+.mapa h2 span { color: var(--limao); }
+.mapa > p { color: #A3A7B1; }
+.opors { display: grid; gap: 12px; }
+.opor { background: #181B21; border: 1px solid #2A2F38; border-radius: 16px; padding: 16px 18px; display: grid; gap: 8px; }
+.opor-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.opor h3 { font-size: 18px; }
+.prio { flex: none; font: 800 11px/1 var(--f-titulo); letter-spacing: .12em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; }
+.prio.alta { background: var(--limao); color: #0F1115; } .prio.media { background: #2E333C; color: #F3F4F0; } .prio.baixa { background: transparent; color: #A3A7B1; border: 1px solid #3A404B; }
+.opor p { color: #C9CCD2; font-size: 15px; }
+.opor ul { margin: 0; padding-left: 18px; color: #A3A7B1; font-size: 13.5px; display: grid; gap: 3px; }
+.dores-lista { display: grid; gap: 8px; }
+.dores-lista div { border-left: 3px solid var(--dor); padding: 6px 12px; background: #181B21; border-radius: 0 10px 10px 0; font-size: 14.5px; color: #E6E8EC; }
+.dores-lista small { display: block; color: #A3A7B1; }
+.mapa-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.mapa .btn.vazado { color: #F3F4F0; border-color: #3A404B; }
+.msg { font: 600 14px/1.4 var(--f-texto); color: var(--limao); }
+.vazio-mapa { color: #A3A7B1; font-size: 15px; }
+@media (max-width: 640px) {
+  .dados { grid-template-columns: 1fr; }
+  .p-cab { flex-direction: column; }
+  .topo .salvo { display: none; }
+  .bloco-cab, .pergunta, .bloco-notas { padding-inline: 16px; }
+}
+@media print {
+  .topo, .bloco, .abertura .dados, .mapa-acoes { display: none !important; }
+  body { background: #fff; }
+  .mapa { background: #fff; color: #121418; border: 1px solid #ccc; }
+  .opor, .dores-lista div { background: #fff; border-color: #ccc; color: #121418; }
+  .opor p, .opor ul, .dores-lista small, .mapa > p { color: #333; }
+  .prio.alta { border: 1px solid #121418; }
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="miolo">
+    <div class="topo-linha">
+      <img src="/pousadamare/logo-mare.png" alt="Pousada Maré" width="540" height="217">
+      <h1>Entrevista<small>Lorena Bragança</small></h1>
+      <div class="dir">
+        <span class="salvo" id="salvo">Salvo no aparelho</span>
+        <span class="cont" id="cont">0/0</span>
+        <span class="cont dores" id="cont-dores" title="dores marcadas">0 dores</span>
+        <a class="btn limao" href="#mapa">Mapa</a>
+      </div>
+    </div>
+    <nav class="blocos-nav" id="nav" aria-label="Blocos da entrevista"></nav>
+  </div>
+  <div class="barra"><span id="barra"></span></div>
+</header>
+
+<main class="miolo">
+  <section class="abertura">
+    <h2>Como a Maré funciona hoje</h2>
+    <p>Pule entre os blocos conforme a conversa. Toque nas opções, escreva o que precisar em <b>+ obs</b> e marque <b>é uma dor</b> sempre que ele reclamar de algo: é o que mais pesa no mapa no fim. Tudo é salvo sozinho.</p>
+    <div class="dados">
+      <label>Com quem<input id="com-quem" placeholder="Nome do dono" autocomplete="off"></label>
+      <label>WhatsApp dele<input id="zap" inputmode="tel" placeholder="(73) 99999-0000" autocomplete="off"></label>
+      <label>Data<input id="data" type="date"></label>
+    </div>
+  </section>
+  <div id="blocos"></div>
+
+  <section class="mapa" id="mapa" aria-live="polite">
+    <h2>Mapa de <span>oportunidades</span></h2>
+    <p>Montado a partir das respostas e das dores marcadas. É um ponto de partida para a proposta, não a proposta.</p>
+    <div class="opors" id="opors"></div>
+    <h3 id="dores-tit">Dores que ele citou</h3>
+    <div class="dores-lista" id="dores"></div>
+    <div class="mapa-acoes">
+      <button class="btn limao" type="button" id="concluir">Concluir e salvar no /adm</button>
+      <button class="btn vazado" type="button" id="copiar">Copiar resumo</button>
+      <button class="btn vazado" type="button" onclick="print()">Imprimir / PDF</button>
+    </div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+  </section>
+</main>
+
+<script>
+// ---------- as perguntas ----------
+// tipo: "um" (marca uma), "varios" (marca várias), "texto", "num" (com unidade), "escala" (1 a 5).
+// Toda pergunta tem observação e "é uma dor". Mudar uma pergunta é mudar uma linha.
+const FORMULARIO = "mareentrevista";
+const E5 = ["1", "2", "3", "4", "5"];
+const BLOCOS = [
+  { t: "O negócio e o dono", d: "Quem decide, para onde ele quer ir e o que mais incomoda.", p: [
+    { id: "tempo_casa", q: "Há quanto tempo a pousada funciona?", tipo: "um", o: ["Menos de 1 ano", "1 a 3 anos", "3 a 10 anos", "Mais de 10 anos"] },
+    { id: "socios", q: "Quem decide as coisas na pousada?", tipo: "um", o: ["Só ele", "Ele e sócio(a)", "Família", "Gerente decide o dia a dia"] },
+    { id: "presenca", q: "Ele está na pousada todo dia?", tipo: "um", o: ["Todo dia", "Alguns dias", "Só na temporada", "Quase nunca"] },
+    { id: "meta12", q: "O que ele quer da pousada nos próximos 12 meses?", tipo: "varios", o: ["Mais ocupação na baixa", "Subir a diária", "Menos comissão de plataforma", "Menos trabalho dele", "Ampliar quartos", "Organizar o financeiro", "Vender a pousada"] },
+    { id: "maior_dor", q: "Se pudesse resolver UMA coisa amanhã, o que seria?", tipo: "texto" },
+    { id: "rotina_dono", q: "Como é um dia normal dele, do acordar ao dormir?", d: "Deixe ele contar. Anote onde aparece celular, papel e repetição.", tipo: "texto" },
+  ]},
+  { t: "Estrutura e números", d: "O tamanho da operação: é o que dimensiona as ferramentas.", p: [
+    { id: "quartos", q: "Quantos quartos/suítes?", tipo: "num", u: "quartos" },
+    { id: "tipos_quarto", q: "Quais tipos de acomodação existem e quantos de cada?", d: "Ex.: 4 suítes casal, 2 família, 1 chalé.", tipo: "texto" },
+    { id: "capacidade", q: "Quantos hóspedes cabem ao todo?", tipo: "num", u: "pessoas" },
+    { id: "ocup_alta", q: "Ocupação na alta temporada", tipo: "um", o: ["Menos de 50%", "50 a 70%", "70 a 90%", "Lotado", "Não sabe"] },
+    { id: "ocup_baixa", q: "Ocupação na baixa temporada", tipo: "um", o: ["Menos de 20%", "20 a 40%", "40 a 60%", "Mais de 60%", "Não sabe"] },
+    { id: "temporadas", q: "Quais meses são alta, média e baixa?", tipo: "texto" },
+    { id: "diaria", q: "Diária média (casal)", tipo: "num", u: "R$" },
+    { id: "estadia", q: "Quantas noites o hóspede costuma ficar?", tipo: "um", o: ["1 noite", "2 a 3", "4 a 6", "7 ou mais"] },
+    { id: "servicos", q: "O que a pousada oferece além da hospedagem?", tipo: "varios", o: ["Café da manhã", "Restaurante", "Bar", "Passeios", "Transfer", "Massagem/spa", "Lavanderia", "Aluguel de equipamento", "Eventos"] },
+  ]},
+  { t: "Reservas e canais", d: "Onde a reserva nasce, quem fecha e como evita vender o mesmo quarto duas vezes.", p: [
+    { id: "canais", q: "Por onde chegam as reservas?", tipo: "varios", o: ["WhatsApp", "Instagram", "Telefone", "Booking", "Airbnb", "Expedia/Decolar", "Site próprio", "Agências", "Hóspede que volta"] },
+    { id: "canal_principal", q: "Qual canal traz MAIS reservas?", tipo: "texto" },
+    { id: "pct_ota", q: "Quanto das reservas vem das plataformas (Booking, Airbnb...)?", tipo: "um", o: ["Quase nada", "Até 30%", "30 a 60%", "Mais de 60%", "Não sabe"] },
+    { id: "comissao", q: "Quanto ele paga de comissão por mês, mais ou menos?", tipo: "num", u: "R$ / mês" },
+    { id: "quem_responde", q: "Quem responde quem quer reservar?", tipo: "varios", o: ["Ele", "Recepção", "Familiar", "Gerente", "Ninguém fixo"] },
+    { id: "horario_atend", q: "Em que horário respondem? E à noite e no fim de semana?", tipo: "texto" },
+    { id: "tempo_resposta", q: "Quanto tempo o interessado espera por resposta?", tipo: "um", o: ["Minutos", "Até 1 hora", "Algumas horas", "Até o dia seguinte", "Às vezes ninguém responde"] },
+    { id: "perde_reserva", q: "Ele sente que perde reserva por demora ou por esquecimento?", tipo: "um", o: ["Sim, sempre", "Às vezes", "Não", "Não sabe"] },
+    { id: "disponibilidade", q: "Onde fica a disponibilidade dos quartos?", tipo: "varios", o: ["Caderno", "Planilha", "Agenda do celular", "Channel manager (Channex etc.)", "Sistema de pousada", "Na cabeça"] },
+    { id: "overbooking", q: "Já aconteceu de vender o mesmo quarto duas vezes?", tipo: "um", o: ["Nunca", "Uma ou duas vezes", "Acontece com frequência"] },
+    { id: "sinal", q: "Como recebe o sinal da reserva?", tipo: "varios", o: ["Pix", "Cartão por link", "Transferência", "Não cobra sinal", "Só no check-in"] },
+    { id: "confirma", q: "Como confirma a reserva para o hóspede?", tipo: "varios", o: ["Mensagem escrita na hora", "Modelo pronto copiado", "E-mail automático da plataforma", "Não confirma"] },
+    { id: "cancelamento", q: "Qual a política de cancelamento? Ela é cumprida?", tipo: "texto" },
+    { id: "tarifas", q: "Como ele define e muda os preços (feriado, temporada, pacote)?", tipo: "texto" },
+  ]},
+  { t: "Antes da chegada", d: "As perguntas que se repetem e as mensagens que alguém digita toda vez.", p: [
+    { id: "perguntas_freq", q: "O que o hóspede mais pergunta antes de vir?", tipo: "varios", o: ["Como chegar", "Horário de check-in", "Estacionamento", "Pet", "Criança", "Café incluído", "Passeios", "Distância da praia", "Wi-Fi"] },
+    { id: "msgs_repetidas", q: "Quantas mensagens iguais alguém escreve por dia?", tipo: "um", o: ["Poucas", "Umas 10", "Umas 30", "Perdeu a conta"] },
+    { id: "envia_info", q: "Envia as informações de chegada antes (endereço, horário, regras)?", tipo: "um", o: ["Sim, sempre", "Só quando perguntam", "Não envia"] },
+    { id: "upsell", q: "Oferece algo antes da chegada (transfer, passeio, jantar, decoração)?", tipo: "um", o: ["Sim, sempre", "Às vezes", "Nunca", "Não tem o que oferecer"] },
+  ]},
+  { t: "Check-in, estadia e check-out", d: "Papel, ficha, consumo anotado e a conta fechada na mão.", p: [
+    { id: "checkin", q: "Como é o check-in?", tipo: "varios", o: ["Ficha de papel", "Ficha digital", "Copia documento", "FNRH pelo governo", "Só pergunta o nome"] },
+    { id: "tempo_checkin", q: "Quanto tempo leva um check-in?", tipo: "um", o: ["Menos de 5 min", "5 a 15 min", "Mais de 15 min"] },
+    { id: "consumo", q: "Como é anotado o consumo durante a estadia (bar, frigobar, restaurante)?", tipo: "varios", o: ["Comanda de papel", "Caderno", "Sistema", "Na memória", "Não tem consumo"] },
+    { id: "esquece_cobrar", q: "Já deixaram de cobrar algo que o hóspede consumiu?", tipo: "um", o: ["Nunca", "Às vezes", "Com frequência", "Não sabe"] },
+    { id: "pagamento", q: "Como o hóspede paga o restante?", tipo: "varios", o: ["Pix", "Cartão na maquininha", "Dinheiro", "Link de pagamento", "Já paga tudo antes"] },
+    { id: "checkout", q: "Como é o check-out e o fechamento da conta?", tipo: "texto" },
+    { id: "pedidos_estadia", q: "Como o hóspede pede algo durante a estadia (toalha, passeio, jantar)?", tipo: "varios", o: ["Vai à recepção", "WhatsApp", "Telefone/interfone", "Não tem canal"] },
+  ]},
+  { t: "Limpeza, enxoval e manutenção", d: "Quem sabe que o quarto está pronto e como um problema chega a quem resolve.", p: [
+    { id: "status_quarto", q: "Como a recepção sabe que o quarto está limpo e pronto?", tipo: "um", o: ["Perguntando à camareira", "Mensagem no WhatsApp", "Quadro/papel", "Sistema", "Não sabe até ver"] },
+    { id: "checklist_limpeza", q: "Existe checklist de limpeza por quarto?", tipo: "um", o: ["Sim, no papel", "Sim, digital", "Não, cada uma faz do seu jeito"] },
+    { id: "enxoval", q: "Como controla enxoval e lavanderia (lençol, toalha)?", tipo: "um", o: ["Contagem anotada", "No olho", "Lavanderia terceirizada controla", "Não controla"] },
+    { id: "manutencao", q: "Como um problema (chuveiro, ar, vazamento) chega a quem conserta?", tipo: "varios", o: ["Avisam ele", "WhatsApp", "Caderno de ocorrências", "Só quando o hóspede reclama"] },
+    { id: "preventiva", q: "Tem manutenção preventiva programada (ar, piscina, gás)?", tipo: "um", o: ["Sim, com datas", "Faz quando lembra", "Só quando quebra"] },
+  ]},
+  { t: "Restaurante e café da manhã", d: "Pule se não tiver. Pedidos, estoque e fornecedores.", p: [
+    { id: "tem_restaurante", q: "Tem restaurante ou bar?", tipo: "um", o: ["Restaurante", "Só bar", "Só café da manhã", "Não"] },
+    { id: "aberto_publico", q: "Atende quem não está hospedado?", tipo: "um", o: ["Sim", "Não"] },
+    { id: "pedidos_rest", q: "Como os pedidos chegam à cozinha?", tipo: "um", o: ["Comanda de papel", "Falado", "Sistema/tablet", "WhatsApp"] },
+    { id: "estoque", q: "Como controla estoque e compras?", tipo: "varios", o: ["Planilha", "Caderno", "No olho", "Sistema", "Fornecedor avisa"] },
+    { id: "desperdicio", q: "Sabe quanto se perde de comida/bebida?", tipo: "um", o: ["Sim, controla", "Mais ou menos", "Não faz ideia"] },
+    { id: "custo_cafe", q: "Sabe quanto custa o café da manhã por hóspede?", tipo: "um", o: ["Sim", "Tem uma ideia", "Não"] },
+  ]},
+  { t: "Financeiro", d: "Ele sabe se teve lucro no mês? Por quarto? Por canal?", p: [
+    { id: "registro_fin", q: "Onde registra o que entra e o que sai?", tipo: "varios", o: ["Caderno", "Planilha", "Sistema", "Só o extrato do banco", "Contador faz", "Não registra"] },
+    { id: "sabe_lucro", q: "Ele sabe quanto lucrou no mês passado?", tipo: "um", o: ["Sabe na hora", "Sabe depois de calcular", "Tem uma ideia", "Não sabe"] },
+    { id: "lucro_quarto", q: "Sabe qual quarto/canal dá mais dinheiro?", tipo: "um", o: ["Sim", "Tem uma ideia", "Não"] },
+    { id: "contas_pagar", q: "Como controla contas a pagar (fornecedor, luz, salário)?", tipo: "um", o: ["Agenda/planilha", "Lembra de cabeça", "Débito automático", "Contador avisa", "Já atrasou conta"] },
+    { id: "conciliacao", q: "Confere se cada reserva/pagamento caiu na conta?", tipo: "um", o: ["Sim, sempre", "Às vezes", "Nunca"] },
+    { id: "separa_conta", q: "As contas da pousada e as pessoais são separadas?", tipo: "um", o: ["Sim", "Mais ou menos", "Não"] },
+    { id: "tempo_fechamento", q: "Quanto tempo ele gasta por mês fechando as contas?", tipo: "um", o: ["Menos de 1 h", "1 a 4 h", "Um dia inteiro", "Não fecha"] },
+  ]},
+  { t: "Equipe", d: "Quem faz o quê, e o quanto tudo depende dele.", p: [
+    { id: "equipe_n", q: "Quantas pessoas trabalham, contando ele?", tipo: "num", u: "pessoas" },
+    { id: "funcoes", q: "Quais funções existem?", tipo: "varios", o: ["Recepção", "Camareira", "Cozinha", "Garçom/bar", "Manutenção", "Jardim/piscina", "Gerente", "Ele faz quase tudo"] },
+    { id: "escala", q: "Como é feita a escala de trabalho?", tipo: "um", o: ["Papel na parede", "WhatsApp", "Planilha", "De cabeça", "Não tem escala"] },
+    { id: "comunicacao", q: "Como a equipe se comunica?", tipo: "varios", o: ["Grupo de WhatsApp", "Falando", "Bilhete", "Sistema"] },
+    { id: "depende_dono", q: "Se ele some uma semana, a pousada funciona?", tipo: "escala", o: E5, d: "1 = para tudo · 5 = funciona sozinha" },
+    { id: "treinamento", q: "Como alguém novo aprende o trabalho?", tipo: "um", o: ["Manual/vídeo", "Acompanhando alguém", "Aprende errando"] },
+  ]},
+  { t: "Hóspede e marketing", d: "Avaliações, quem volta e o que se faz na baixa temporada.", p: [
+    { id: "nota", q: "Nota média nas plataformas", tipo: "num", u: "nota" },
+    { id: "pede_avaliacao", q: "Pede avaliação depois da estadia?", tipo: "um", o: ["Sempre", "Às vezes", "Nunca"] },
+    { id: "base_hospedes", q: "Guarda os contatos de quem já se hospedou?", tipo: "um", o: ["Sim, organizado", "Ficam no WhatsApp", "Ficam nas plataformas", "Não guarda"] },
+    { id: "volta", q: "Quanto dos hóspedes volta?", tipo: "um", o: ["Muitos", "Alguns", "Poucos", "Não sabe"] },
+    { id: "baixa_acao", q: "O que faz para encher a baixa temporada?", tipo: "varios", o: ["Promoção nas plataformas", "Posta no Instagram", "Manda para antigos hóspedes", "Parcerias", "Nada"] },
+    { id: "instagram", q: "Quem cuida do Instagram e com que frequência posta?", tipo: "texto" },
+  ]},
+  { t: "Números que ele acompanha", d: "O que ele olha (ou queria olhar) para decidir.", p: [
+    { id: "indicadores", q: "Quais destes números ele acompanha?", tipo: "varios", o: ["Ocupação", "Diária média", "Faturamento do mês", "Lucro", "Reservas por canal", "Comissão paga", "Gastos por categoria", "Avaliações", "Nenhum"] },
+    { id: "frequencia", q: "Com que frequência olha os números?", tipo: "um", o: ["Todo dia", "Toda semana", "Todo mês", "Quando dá", "Nunca"] },
+    { id: "manha", q: "O que ele queria ver no celular toda manhã, em 10 segundos?", tipo: "texto" },
+    { id: "decisao_dado", q: "Que decisão ele toma hoje no escuro, sem número?", tipo: "texto" },
+  ]},
+  { t: "Tecnologia hoje", d: "O que já usa, quanto paga e o que pode ser aproveitado.", p: [
+    { id: "aparelhos", q: "O que a equipe usa no trabalho?", tipo: "varios", o: ["Celular próprio", "Celular da pousada", "Computador", "Tablet", "Nada"] },
+    { id: "internet", q: "A internet é boa em toda a pousada?", tipo: "um", o: ["Boa", "Oscila", "Ruim em algumas áreas"] },
+    { id: "sistemas", q: "Quais sistemas/apps pagos usa hoje e quanto custam?", tipo: "texto" },
+    { id: "ja_tentou", q: "Já tentou algum sistema de pousada e desistiu? Por quê?", tipo: "texto" },
+    { id: "intimidade", q: "Intimidade dele e da equipe com tecnologia", tipo: "escala", o: E5, d: "1 = só WhatsApp · 5 = usa tudo" },
+  ]},
+  { t: "Prioridades e próximos passos", d: "Para fechar a reunião com um caminho.", p: [
+    { id: "prioridade", q: "Destas, o que resolveria primeiro?", tipo: "varios", o: ["Reservas e disponibilidade", "Atendimento e mensagens", "Check-in e conta do hóspede", "Limpeza e manutenção", "Financeiro", "Equipe e rotinas", "Marketing e hóspedes de volta", "Site"] },
+    { id: "orcamento", q: "Quanto ele pensa em investir?", tipo: "um", o: ["Até R$ 2 mil", "R$ 2 a 5 mil", "R$ 5 a 10 mil", "Mais de R$ 10 mil", "Não disse"] },
+    { id: "prazo", q: "Para quando ele quer?", tipo: "um", o: ["Antes da alta temporada", "Até 1 mês", "Até 3 meses", "Sem pressa"] },
+    { id: "decisor", q: "Quem mais precisa aprovar?", tipo: "texto" },
+    { id: "proximo_passo", q: "Próximo passo combinado (data da proposta, reunião, material a mandar)", tipo: "texto" },
+  ]},
+];
+
+// ---------- o mapa: regras simples que ligam as respostas a uma ferramenta ----------
+// cada regra: ids que contam como sinal; a prioridade sobe com cada sinal e com cada dor marcada
+const tem = (id, ...ops) => { const v = R[id]?.v; return Array.isArray(v) ? v.some((x) => ops.includes(x)) : ops.includes(v); };
+const n = (id) => Number(String(R[id]?.v || "").replace(",", ".")) || 0;
+const IDEIAS = [
+  { t: "Calendário único de disponibilidade + reserva direta", f: "Um só lugar com os quartos livres, que alimenta o site e as plataformas: acaba o caderno/planilha e o risco de vender o mesmo quarto duas vezes.",
+    ids: ["disponibilidade", "overbooking", "canais", "perde_reserva"], s: () => [tem("disponibilidade", "Caderno", "Planilha", "Agenda do celular", "Na cabeça") && "Disponibilidade fora de um sistema", tem("overbooking", "Uma ou duas vezes", "Acontece com frequência") && "Já houve venda dupla", tem("perde_reserva", "Sim, sempre", "Às vezes") && "Perde reserva por demora"] },
+  { t: "Reserva direta pelo site (menos comissão)", f: "Página de reserva própria com pagamento do sinal: cada reserva que sai da plataforma para o site é comissão que fica com a pousada.",
+    ids: ["pct_ota", "comissao", "canais"], s: () => [tem("pct_ota", "30 a 60%", "Mais de 60%") && "Boa parte vem das plataformas", n("comissao") > 0 && `Paga cerca de R$ ${n("comissao").toLocaleString("pt-BR")} de comissão por mês`, !tem("canais", "Site próprio") && "Não tem site com reserva"] },
+  { t: "Atendimento com respostas prontas e informações de chegada automáticas", f: "As perguntas de sempre respondidas em segundos (modelos e uma página de informações) e a mensagem de chegada enviada sozinha.",
+    ids: ["msgs_repetidas", "tempo_resposta", "envia_info", "perguntas_freq"], s: () => [tem("msgs_repetidas", "Umas 30", "Perdeu a conta") && "Muitas mensagens repetidas por dia", tem("tempo_resposta", "Algumas horas", "Até o dia seguinte", "Às vezes ninguém responde") && "Resposta demora", tem("envia_info", "Só quando perguntam", "Não envia") && "Informações de chegada não saem sozinhas"] },
+  { t: "Check-in digital antes da chegada", f: "O hóspede preenche a ficha (e a FNRH) pelo celular antes de chegar; na recepção é só entregar a chave.",
+    ids: ["checkin", "tempo_checkin"], s: () => [tem("checkin", "Ficha de papel", "Copia documento") && "Ficha em papel", tem("tempo_checkin", "5 a 15 min", "Mais de 15 min") && "Check-in demorado"] },
+  { t: "Conta do hóspede digital (consumo e fechamento)", f: "Cada consumo lançado na hora no quarto certo; no check-out a conta está pronta, sem esquecer nada.",
+    ids: ["consumo", "esquece_cobrar", "checkout"], s: () => [tem("consumo", "Comanda de papel", "Caderno", "Na memória") && "Consumo anotado no papel ou na memória", tem("esquece_cobrar", "Às vezes", "Com frequência") && "Já deixaram de cobrar"] },
+  { t: "Painel de governança: status dos quartos e checklist", f: "Camareira marca o quarto como pronto no celular; recepção vê na hora. Checklist por quarto e controle de enxoval.",
+    ids: ["status_quarto", "checklist_limpeza", "enxoval"], s: () => [tem("status_quarto", "Perguntando à camareira", "Mensagem no WhatsApp", "Quadro/papel", "Não sabe até ver") && "Status do quarto não é visível", tem("checklist_limpeza", "Não, cada uma faz do seu jeito") && "Sem checklist de limpeza", tem("enxoval", "No olho", "Não controla") && "Enxoval sem controle"] },
+  { t: "Chamados de manutenção e manutenção preventiva", f: "Problema registrado com foto, responsável e prazo; lembrete automático das revisões (ar, piscina, gás).",
+    ids: ["manutencao", "preventiva"], s: () => [tem("manutencao", "Avisam ele", "WhatsApp", "Só quando o hóspede reclama") && "Problemas chegam de forma solta", tem("preventiva", "Faz quando lembra", "Só quando quebra") && "Sem preventiva"] },
+  { t: "Restaurante: pedidos e estoque", f: "Pedido do salão chega à cozinha sem papel, lançado na conta do hóspede; estoque e compras com alerta de reposição.",
+    ids: ["tem_restaurante", "pedidos_rest", "estoque", "desperdicio"], s: () => [tem("tem_restaurante", "Restaurante", "Só bar") && "Tem restaurante/bar", tem("pedidos_rest", "Comanda de papel", "Falado") && "Pedidos no papel ou falados", tem("estoque", "Planilha", "Caderno", "No olho") && "Estoque sem sistema", tem("desperdicio", "Mais ou menos", "Não faz ideia") && "Não sabe o desperdício"] },
+  { t: "Painel financeiro: lucro do mês, por quarto e por canal", f: "Entradas e saídas num lugar, contas a pagar com lembrete e o lucro do mês sem precisar fechar planilha.",
+    ids: ["registro_fin", "sabe_lucro", "lucro_quarto", "contas_pagar", "conciliacao", "tempo_fechamento"], s: () => [tem("registro_fin", "Caderno", "Planilha", "Só o extrato do banco", "Não registra") && "Registro financeiro manual", tem("sabe_lucro", "Tem uma ideia", "Não sabe") && "Não sabe o lucro do mês", tem("lucro_quarto", "Tem uma ideia", "Não") && "Não sabe o que dá mais dinheiro", tem("contas_pagar", "Lembra de cabeça", "Já atrasou conta") && "Contas a pagar de cabeça", tem("tempo_fechamento", "Um dia inteiro", "Não fecha") && "Fechamento do mês pesado"] },
+  { t: "Painel de indicadores no celular", f: "Ocupação, diária média, faturamento e reservas por canal toda manhã, em 10 segundos.",
+    ids: ["indicadores", "frequencia", "manha", "decisao_dado"], s: () => [tem("indicadores", "Nenhum") && "Não acompanha nenhum número", tem("frequencia", "Quando dá", "Nunca", "Todo mês") && "Olha os números raramente", R.manha?.v && `Quer ver: "${String(R.manha.v).slice(0, 80)}"`] },
+  { t: "Rotinas da equipe: escala, checklists e tarefas", f: "Escala e tarefas do dia no celular de cada um, com o que já foi feito: a pousada anda sem depender dele.",
+    ids: ["depende_dono", "escala", "comunicacao", "treinamento"], s: () => [Number(R.depende_dono?.v) > 0 && Number(R.depende_dono?.v) <= 2 && "A pousada depende muito dele", tem("escala", "Papel na parede", "WhatsApp", "De cabeça", "Não tem escala") && "Escala informal", tem("treinamento", "Aprende errando") && "Sem treinamento organizado"] },
+  { t: "Relacionamento: pós-estadia e hóspedes de volta", f: "Pedido de avaliação automático, base de hóspedes organizada e campanha para quem já veio na baixa temporada.",
+    ids: ["pede_avaliacao", "base_hospedes", "volta", "baixa_acao"], s: () => [tem("pede_avaliacao", "Às vezes", "Nunca") && "Não pede avaliação sempre", tem("base_hospedes", "Ficam no WhatsApp", "Ficam nas plataformas", "Não guarda") && "Sem base de hóspedes", tem("baixa_acao", "Nada", "Promoção nas plataformas") && "Baixa temporada sem ação própria"] },
+];
+
+const CURTOS = ["Dono", "Estrutura", "Reservas", "Pré-chegada", "Estadia", "Limpeza", "Restaurante", "Financeiro", "Equipe", "Hóspede", "Números", "Tecnologia", "Prioridades"];
+// ---------- estado ----------
+const GUARDADO = "entrevista-" + FORMULARIO;
+let R = {}; // { id: { v, obs, dor } }
+let notasBloco = {};
+let idEnvio = null, dados = {};
+try { const g = JSON.parse(localStorage.getItem(GUARDADO) || "{}"); R = g.R || {}; notasBloco = g.notas || {}; idEnvio = g.id || null; dados = g.dados || {}; } catch {}
+if (!idEnvio) idEnvio = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+const $ = (id) => document.getElementById(id);
+const TODAS = BLOCOS.flatMap((b, i) => b.p.map((p) => ({ ...p, bloco: i })));
+function el(tag, attrs = {}, ...f) { const x = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === "class") x.className = v; else if (k === "text") x.textContent = v; else x.setAttribute(k, v); } f.forEach((c) => c && x.append(c)); return x; }
+const respondida = (id) => { const r = R[id]; if (!r) return false; return Array.isArray(r.v) ? r.v.length > 0 : Boolean(r.v) || Boolean(r.obs); };
+
+// ---------- montar a página ----------
+function crescer(t) { t.style.height = "auto"; t.style.height = t.scrollHeight + 3 + "px"; }
+function campoObs(p, area) {
+  const t = el("textarea", { rows: "2", placeholder: "Observação: o que ele contou, números, exemplos…", "aria-label": "Observação: " + p.q });
+  t.value = R[p.id]?.obs || "";
+  t.addEventListener("input", () => { (R[p.id] ||= {}).obs = t.value; crescer(t); mudou(); });
+  area.append(t); requestAnimationFrame(() => crescer(t));
+  return t;
+}
+function montarPergunta(p) {
+  const r = (R[p.id] ||= {});
+  const caixa = el("div", { class: "pergunta" + (r.dor ? " dor" : ""), id: "q-" + p.id });
+  const bDor = el("button", { type: "button", class: "b-dor", "aria-pressed": String(Boolean(r.dor)), text: "⚑ é uma dor" });
+  const bObs = el("button", { type: "button", class: "b-obs", "aria-pressed": String(Boolean(r.obs)), text: "+ obs" });
+  const titulo = el("h4", {}, document.createTextNode(p.q)); if (p.d) titulo.append(el("small", { text: p.d }));
+  caixa.append(el("div", { class: "p-cab" }, titulo, el("div", { class: "p-acoes" }, bObs, bDor)));
+  if (p.tipo === "um" || p.tipo === "varios" || p.tipo === "escala") {
+    const chips = el("div", { class: "chips" + (p.tipo === "escala" ? " escala" : "") });
+    p.o.forEach((o) => {
+      const sel = p.tipo === "varios" ? (r.v || []).includes(o) : r.v === o;
+      const b = el("button", { type: "button", "aria-pressed": String(sel), text: o });
+      b.addEventListener("click", () => {
+        if (p.tipo === "varios") { const v = new Set(r.v || []); v.has(o) ? v.delete(o) : v.add(o); r.v = [...v]; b.setAttribute("aria-pressed", String(v.has(o))); }
+        else { r.v = r.v === o ? "" : o; chips.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x.textContent === r.v))); }
+        mudou();
+      });
+      chips.append(b);
+    });
+    caixa.append(chips);
+  } else if (p.tipo === "num") {
+    const i = el("input", { inputmode: "decimal", "aria-label": p.q }); i.value = r.v || "";
+    i.addEventListener("input", () => { r.v = i.value; mudou(); });
+    caixa.append(el("label", { class: "num-campo" }, i, el("span", { text: p.u || "" })));
+  } else {
+    const t = el("textarea", { rows: "2", "aria-label": p.q, placeholder: "Resposta dele…" }); t.value = r.v || "";
+    t.addEventListener("input", () => { r.v = t.value; crescer(t); mudou(); });
+    caixa.append(t); requestAnimationFrame(() => crescer(t));
+  }
+  const areaObs = el("div", { class: "obs" }); caixa.append(areaObs);
+  if (r.obs) campoObs(p, areaObs);
+  bObs.addEventListener("click", () => { let t = areaObs.querySelector("textarea"); if (!t) t = campoObs(p, areaObs); bObs.setAttribute("aria-pressed", "true"); t.focus(); });
+  bDor.addEventListener("click", () => { r.dor = !r.dor; bDor.setAttribute("aria-pressed", String(r.dor)); caixa.classList.toggle("dor", r.dor); mudou(); });
+  return caixa;
+}
+BLOCOS.forEach((b, i) => {
+  const sec = el("section", { class: "bloco", id: "bloco-" + i });
+  sec.append(el("div", { class: "bloco-cab" }, el("span", { class: "num", text: `Bloco ${i + 1} de ${BLOCOS.length}` }), el("h3", { text: b.t }), el("p", { text: b.d })));
+  b.p.forEach((p) => sec.append(montarPergunta(p)));
+  const t = el("textarea", { rows: "2", placeholder: "Anotações livres deste bloco…", "aria-label": "Anotações do bloco " + b.t }); t.value = notasBloco[i] || "";
+  t.addEventListener("input", () => { notasBloco[i] = t.value; crescer(t); mudou(); });
+  sec.append(el("div", { class: "bloco-notas" }, el("b", { text: "Anotações do bloco" }), t));
+  $("blocos").append(sec); requestAnimationFrame(() => crescer(t));
+});
+for (const [id, k] of [["com-quem", "nome"], ["zap", "zap"], ["data", "data"]]) { $(id).value = dados[k] || (k === "data" ? new Date().toISOString().slice(0, 10) : ""); $(id).addEventListener("input", () => { dados[k] = $(id).value; mudou(); }); }
+dados.data ||= $("data").value;
+
+// ---------- andamento, mapa e salvar ----------
+function andamento() {
+  const feitas = TODAS.filter((p) => respondida(p.id)).length, dores = TODAS.filter((p) => R[p.id]?.dor).length;
+  $("cont").textContent = `${feitas}/${TODAS.length}`;
+  $("cont-dores").textContent = dores + (dores === 1 ? " dor" : " dores");
+  $("barra").style.width = (feitas / TODAS.length * 100).toFixed(1) + "%";
+  $("nav").replaceChildren(...BLOCOS.map((b, i) => { const tot = b.p.length, f = b.p.filter((p) => respondida(p.id)).length;
+    return el("a", { href: "#bloco-" + i, class: f === tot ? "completo" : "" }, document.createTextNode(`${i + 1}. ${CURTOS[i]}`), el("b", { text: `${f}/${tot}` })); }));
+}
+function mapa() {
+  const lista = IDEIAS.map((ideia) => {
+    const sinais = ideia.s().filter(Boolean);
+    const dores = ideia.ids.filter((id) => R[id]?.dor).map((id) => TODAS.find((p) => p.id === id).q);
+    const prioridades = (R.prioridade?.v || []);
+    const pontos = sinais.length + dores.length * 2;
+    return { ...ideia, sinais, dores, pontos };
+  }).filter((x) => x.pontos > 0).sort((a, b) => b.pontos - a.pontos);
+  $("opors").replaceChildren(...(lista.length ? lista.map((x) => {
+    const nivel = x.pontos >= 4 ? "alta" : x.pontos >= 2 ? "media" : "baixa";
+    const ul = el("ul"); [...x.dores.map((d) => "⚑ Dor marcada: " + d), ...x.sinais].forEach((s) => ul.append(el("li", { text: s })));
+    return el("article", { class: "opor" }, el("div", { class: "opor-cab" }, el("h3", { text: x.t }), el("span", { class: "prio " + nivel, text: { alta: "prioridade alta", media: "média", baixa: "baixa" }[nivel] })), el("p", { text: x.f }), ul);
+  }) : [el("p", { class: "vazio-mapa", text: "As oportunidades aparecem aqui conforme você responde e marca as dores." })]));
+  const dores = TODAS.filter((p) => R[p.id]?.dor);
+  $("dores-tit").hidden = !dores.length;
+  $("dores").replaceChildren(...dores.map((p) => el("div", {}, document.createTextNode(p.q), R[p.id].obs ? el("small", { text: R[p.id].obs }) : null)));
+  return lista;
+}
+const texto = (p) => { const r = R[p.id] || {}; const v = Array.isArray(r.v) ? r.v.join(", ") : (r.v || ""); return [v, r.obs ? "Obs: " + r.obs : "", r.dor ? "⚑ É UMA DOR" : ""].filter(Boolean).join(" | "); };
+function corpo(concluido) {
+  const respostas = [{ secao: "Entrevista", pergunta: "Data e contato", resposta: [dados.data, dados.zap].filter(Boolean).join(" · ") || "-" },
+    ...TODAS.filter((p) => texto(p)).map((p) => ({ secao: `${p.bloco + 1}. ${BLOCOS[p.bloco].t}`, pergunta: p.q, resposta: texto(p) })),
+    ...BLOCOS.map((b, i) => notasBloco[i] ? { secao: `${i + 1}. ${b.t}`, pergunta: "Anotações do bloco", resposta: notasBloco[i] } : null).filter(Boolean),
+    { secao: "Mapa", pergunta: "Oportunidades (montadas pela página)", resposta: mapa().map((x, i) => `${i + 1}. ${x.t}`).join("\n") || "-" }];
+  return { id: idEnvio, formulario: FORMULARIO, nome: dados.nome ? "Entrevista com " + dados.nome : "Entrevista com o dono", whatsapp: dados.zap || undefined, respostas, concluido };
+}
+let relogio = null, ultimo = "";
+async function enviar(concluido = false) {
+  const c = corpo(concluido), s = JSON.stringify(c);
+  if (!concluido && s === ultimo) return true;
+  try {
+    const r = await fetch("/api/formulario", { method: "POST", headers: { "Content-Type": "application/json" }, body: s, keepalive: s.length < 60000 });
+    if (r.status === 400 && c.whatsapp) { c.whatsapp = undefined; return enviarCorpo(c); } // WhatsApp incompleto não trava o salvamento
+    if (!r.ok) throw new Error(r.status);
+    ultimo = s; $("salvo").textContent = "Salvo no /adm às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); return true;
+  } catch { $("salvo").textContent = "Salvo no aparelho (sem internet)"; return false; }
+}
+async function enviarCorpo(c) { try { const r = await fetch("/api/formulario", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(c) }); return r.ok; } catch { return false; } }
+function mudou() {
+  try { localStorage.setItem(GUARDADO, JSON.stringify({ R, notas: notasBloco, id: idEnvio, dados })); } catch {}
+  $("salvo").textContent = "Salvo no aparelho";
+  andamento(); mapa();
+  clearTimeout(relogio); relogio = setTimeout(() => enviar(false), 4000); // no servidor, a cada pausa de 4 s
+}
+addEventListener("online", () => enviar(false));
+document.addEventListener("visibilitychange", () => { if (document.hidden) enviar(false); });
+
+$("concluir").addEventListener("click", async () => {
+  $("msg").textContent = "Salvando…";
+  $("msg").textContent = (await enviar(true)) ? "Pronto: a entrevista está no /adm, em Formulários de clientes. Pode continuar editando: salvar de novo atualiza a mesma." : "Sem internet agora. Está tudo guardado neste aparelho: toque de novo quando a conexão voltar.";
+});
+$("copiar").addEventListener("click", async () => {
+  const linhas = [`ENTREVISTA · POUSADA MARÉ${dados.nome ? " · " + dados.nome : ""} · ${dados.data || ""}`, ""];
+  BLOCOS.forEach((b, i) => { const ps = b.p.filter((p) => texto(p)); if (!ps.length && !notasBloco[i]) return; linhas.push(`## ${i + 1}. ${b.t}`); ps.forEach((p) => linhas.push(`- ${p.q}\n  ${texto(p)}`)); if (notasBloco[i]) linhas.push(`  Notas: ${notasBloco[i]}`); linhas.push(""); });
+  linhas.push("## Mapa de oportunidades"); mapa().forEach((x, i) => linhas.push(`${i + 1}. ${x.t} — ${[...x.dores.map((d) => "dor: " + d), ...x.sinais].join("; ")}`));
+  try { await navigator.clipboard.writeText(linhas.join("\n")); $("msg").textContent = "Resumo copiado. Cole no WhatsApp, no e-mail ou nas suas notas."; }
+  catch { $("msg").textContent = "Não consegui copiar neste aparelho. Use Imprimir / PDF."; }
+});
+andamento(); mapa();
+</script>
+</body>
+</html>

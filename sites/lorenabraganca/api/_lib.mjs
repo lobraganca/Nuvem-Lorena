@@ -120,7 +120,9 @@ async function marcarContatado(id, feito) {
 // Enviar de novo do mesmo aparelho (mesmo id) atualiza a resposta, em vez de criar outra.
 // Cliente novo = uma linha aqui e uma página com o mesmo nome.
 // "orcamento" (21/11) não é de um cliente: é o pedido de orçamento da página inicial
-const FORMULARIOS = { pousadamare: "Pousada Maré", sinalverde: "Sinal Verde Veículos", orcamento: "Pedido de proposta" };
+const FORMULARIOS = { pousadamare: "Pousada Maré", sinalverde: "Sinal Verde Veículos", orcamento: "Pedido de proposta",
+  // 05/12: a entrevista que ELA faz com o dono da Maré na reunião (/pousadamare/entrevista/)
+  mareentrevista: "Pousada Maré · Entrevista" };
 const chaveDoFormulario = (id) => "form:" + id;
 
 async function gravarFormulario(f) {
