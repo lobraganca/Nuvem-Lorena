@@ -83,7 +83,17 @@ textarea { min-height: 46px; }
 textarea:focus, input:focus { outline: none; border-color: var(--verde); }
 .num-campo { display: flex; align-items: center; gap: 10px; max-width: 320px; }
 .num-campo span { color: var(--suave); font-size: 14px; white-space: nowrap; }
-.obs textarea { background: #FFFDF5; border-style: dashed; }
+/* 05/12: toda pergunta tem observação. Vazia, é só uma linha fina "Observação +";
+   tocou, abre o campo; saiu dele sem escrever nada, recolhe de novo; com texto, fica aberta. */
+.obs { display: grid; gap: 6px; }
+.obs-abrir { justify-self: start; display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; border-top: 1px solid transparent; padding: 4px 0; cursor: pointer; font: 600 13.5px/1 var(--f-titulo); color: var(--apagado); }
+.obs-abrir::before { content: "+"; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px dashed #C9CCC2; font: 700 14px/1 var(--f-titulo); color: var(--apagado); }
+.obs-abrir:hover { color: var(--texto); }
+.obs.aberta .obs-abrir { display: none; }
+.obs label { display: none; font: 600 12.5px/1 var(--f-titulo); color: var(--suave); }
+.obs.aberta label { display: block; }
+.obs textarea { display: none; background: #FFFDF5; border-style: dashed; }
+.obs.aberta textarea { display: block; }
 .bloco-notas { padding: 16px 20px 20px; background: var(--cartao-forte); display: grid; gap: 8px; }
 .bloco-notas b { font: 700 13px/1 var(--f-titulo); color: var(--suave); }
 
@@ -144,7 +154,7 @@ textarea:focus, input:focus { outline: none; border-color: var(--verde); }
 <main class="miolo">
   <section class="abertura">
     <h2>Como a Maré funciona hoje</h2>
-    <p>Pule entre os blocos conforme a conversa. Toque nas opções, escreva o que precisar em <b>+ obs</b> e marque <b>é uma dor</b> sempre que ele reclamar de algo: é o que mais pesa no mapa no fim. Tudo é salvo sozinho.</p>
+    <p>Pule entre os blocos conforme a conversa. Toque nas opções, escreva o que precisar em <b>Observação</b>, embaixo de cada pergunta, e marque <b>é uma dor</b> sempre que ele reclamar de algo: é o que mais pesa no mapa no fim. Tudo é salvo sozinho.</p>
     <div class="dados">
       <label>Com quem<input id="com-quem" placeholder="Nome do dono" autocomplete="off"></label>
       <label>WhatsApp dele<input id="zap" inputmode="tel" placeholder="(73) 99999-0000" autocomplete="off"></label>
@@ -333,20 +343,27 @@ const respondida = (id) => { const r = R[id]; if (!r) return false; return Array
 
 // ---------- montar a página ----------
 function crescer(t) { t.style.height = "auto"; t.style.height = t.scrollHeight + 3 + "px"; }
-function campoObs(p, area) {
-  const t = el("textarea", { rows: "2", placeholder: "Observação: o que ele contou, números, exemplos…", "aria-label": "Observação: " + p.q });
+function campoObs(p) {
+  const area = el("div", { class: "obs" });
+  const abrir = el("button", { type: "button", class: "obs-abrir", "aria-expanded": "false", text: "Observação" });
+  const idT = "obs-" + p.id;
+  const t = el("textarea", { id: idT, rows: "2", placeholder: "O que ele contou, números, exemplos…" });
+  const rot = el("label", { for: idT, text: "Observação" });
   t.value = R[p.id]?.obs || "";
+  const abre = (sim) => { area.classList.toggle("aberta", sim); abrir.setAttribute("aria-expanded", String(sim)); if (sim) requestAnimationFrame(() => crescer(t)); };
+  abrir.addEventListener("click", () => { abre(true); t.focus(); });
   t.addEventListener("input", () => { (R[p.id] ||= {}).obs = t.value; crescer(t); mudou(); });
-  area.append(t); requestAnimationFrame(() => crescer(t));
-  return t;
+  t.addEventListener("blur", () => { if (!t.value.trim()) abre(false); }); // vazia: recolhe
+  area.append(abrir, rot, t);
+  abre(Boolean(t.value.trim()));
+  return area;
 }
 function montarPergunta(p) {
   const r = (R[p.id] ||= {});
   const caixa = el("div", { class: "pergunta" + (r.dor ? " dor" : ""), id: "q-" + p.id });
   const bDor = el("button", { type: "button", class: "b-dor", "aria-pressed": String(Boolean(r.dor)), text: "⚑ é uma dor" });
-  const bObs = el("button", { type: "button", class: "b-obs", "aria-pressed": String(Boolean(r.obs)), text: "+ obs" });
   const titulo = el("h4", {}, document.createTextNode(p.q)); if (p.d) titulo.append(el("small", { text: p.d }));
-  caixa.append(el("div", { class: "p-cab" }, titulo, el("div", { class: "p-acoes" }, bObs, bDor)));
+  caixa.append(el("div", { class: "p-cab" }, titulo, el("div", { class: "p-acoes" }, bDor)));
   if (p.tipo === "um" || p.tipo === "varios" || p.tipo === "escala") {
     const chips = el("div", { class: "chips" + (p.tipo === "escala" ? " escala" : "") });
     p.o.forEach((o) => {
@@ -369,9 +386,7 @@ function montarPergunta(p) {
     t.addEventListener("input", () => { r.v = t.value; crescer(t); mudou(); });
     caixa.append(t); requestAnimationFrame(() => crescer(t));
   }
-  const areaObs = el("div", { class: "obs" }); caixa.append(areaObs);
-  if (r.obs) campoObs(p, areaObs);
-  bObs.addEventListener("click", () => { let t = areaObs.querySelector("textarea"); if (!t) t = campoObs(p, areaObs); bObs.setAttribute("aria-pressed", "true"); t.focus(); });
+  caixa.append(campoObs(p));
   bDor.addEventListener("click", () => { r.dor = !r.dor; bDor.setAttribute("aria-pressed", String(r.dor)); caixa.classList.toggle("dor", r.dor); mudou(); });
   return caixa;
 }
