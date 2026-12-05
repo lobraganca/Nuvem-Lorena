@@ -274,6 +274,13 @@ const BLOCOS = [
     { id: "treinamento", q: "Como alguém novo aprende o trabalho?", tipo: "um", o: ["Manual/vídeo", "Acompanhando alguém", "Aprende errando"] },
   ]},
   { t: "Hóspede e marketing", d: "Avaliações, quem volta e o que se faz na baixa temporada.", p: [
+    // 05/12: ela pediu para perguntar do Google (Perfil da Empresa: o que aparece na busca e no Maps)
+    { id: "google", q: "A pousada está no Google (aparece na busca e no Google Maps)?", d: "É o Perfil da Empresa no Google, antigo Google Meu Negócio.", tipo: "um", o: ["Sim, e está atualizado", "Sim, mas desatualizado", "Sim, mas não sabe quem cuida", "Não está", "Não sabe"] },
+    { id: "google_quem", q: "Quem tem acesso e cuida do perfil no Google?", tipo: "um", o: ["Ele", "Alguém da equipe", "Agência/terceiro", "Ninguém", "Perdeu o acesso"] },
+    { id: "google_nota", q: "Nota e número de avaliações no Google", d: "Ex.: 4,7 com 120 avaliações. Se puder, abra o Google com ele e confira.", tipo: "texto" },
+    { id: "google_resp", q: "As avaliações do Google são respondidas?", tipo: "um", o: ["Todas", "Algumas", "Nunca"] },
+    { id: "google_busca", q: "Quando alguém busca \"pousada\" na cidade, a Maré aparece?", tipo: "um", o: ["Entre as primeiras", "Aparece mais embaixo", "Não aparece", "Não sabe"] },
+    { id: "google_info", q: "O que está no Google está certo (telefone, WhatsApp, site, horário, fotos)?", tipo: "varios", o: ["Telefone", "WhatsApp", "Link do site/reserva", "Fotos recentes", "Tudo certo", "Tem coisa errada"] },
     { id: "nota", q: "Nota média nas plataformas", tipo: "num", u: "nota" },
     { id: "pede_avaliacao", q: "Pede avaliação depois da estadia?", tipo: "um", o: ["Sempre", "Às vezes", "Nunca"] },
     { id: "base_hospedes", q: "Guarda os contatos de quem já se hospedou?", tipo: "um", o: ["Sim, organizado", "Ficam no WhatsApp", "Ficam nas plataformas", "Não guarda"] },
@@ -330,6 +337,8 @@ const IDEIAS = [
     ids: ["indicadores", "frequencia", "manha", "decisao_dado"], s: () => [tem("indicadores", "Nenhum") && "Não acompanha nenhum número", tem("frequencia", "Quando dá", "Nunca", "Todo mês") && "Olha os números raramente", R.manha?.v && `Quer ver: "${String(R.manha.v).slice(0, 80)}"`] },
   { t: "Rotinas da equipe: escala, checklists e tarefas", f: "Escala e tarefas do dia no celular de cada um, com o que já foi feito: a pousada anda sem depender dele.",
     ids: ["depende_dono", "escala", "comunicacao", "treinamento"], s: () => [Number(R.depende_dono?.v) > 0 && Number(R.depende_dono?.v) <= 2 && "A pousada depende muito dele", tem("escala", "Papel na parede", "WhatsApp", "De cabeça", "Não tem escala") && "Escala informal", tem("treinamento", "Aprende errando") && "Sem treinamento organizado"] },
+  { t: "Perfil no Google em dia (busca e Maps)", f: "Perfil da Empresa no Google completo e com acesso garantido: fotos, link de reserva direta, WhatsApp e avaliações respondidas. É de graça e é onde muito hóspede encontra a pousada.",
+    ids: ["google", "google_quem", "google_resp", "google_busca", "google_info"], s: () => [tem("google", "Sim, mas desatualizado", "Sim, mas não sabe quem cuida", "Não está", "Não sabe") && "Perfil no Google ausente ou desatualizado", tem("google_quem", "Ninguém", "Perdeu o acesso") && "Ninguém cuida / perdeu o acesso", tem("google_resp", "Algumas", "Nunca") && "Avaliações sem resposta", tem("google_busca", "Aparece mais embaixo", "Não aparece", "Não sabe") && "Não aparece bem na busca", tem("google_info", "Tem coisa errada") && "Informação errada no Google"] },
   { t: "Relacionamento: pós-estadia e hóspedes de volta", f: "Pedido de avaliação automático, base de hóspedes organizada e campanha para quem já veio na baixa temporada.",
     ids: ["pede_avaliacao", "base_hospedes", "volta", "baixa_acao"], s: () => [tem("pede_avaliacao", "Às vezes", "Nunca") && "Não pede avaliação sempre", tem("base_hospedes", "Ficam no WhatsApp", "Ficam nas plataformas", "Não guarda") && "Sem base de hóspedes", tem("baixa_acao", "Nada", "Promoção nas plataformas") && "Baixa temporada sem ação própria"] },
 ];
