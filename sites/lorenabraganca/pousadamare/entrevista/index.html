@@ -286,7 +286,15 @@ const BLOCOS = [
     { id: "base_hospedes", q: "Guarda os contatos de quem já se hospedou?", tipo: "um", o: ["Sim, organizado", "Ficam no WhatsApp", "Ficam nas plataformas", "Não guarda"] },
     { id: "volta", q: "Quanto dos hóspedes volta?", tipo: "um", o: ["Muitos", "Alguns", "Poucos", "Não sabe"] },
     { id: "baixa_acao", q: "O que faz para encher a baixa temporada?", tipo: "varios", o: ["Promoção nas plataformas", "Posta no Instagram", "Manda para antigos hóspedes", "Parcerias", "Nada"] },
-    { id: "instagram", q: "Quem cuida do Instagram e com que frequência posta?", tipo: "texto" },
+    // 05/12: ela pediu para perguntar quem faz as postagens e se investe em tráfego pago
+    { id: "quem_posta", q: "Quem faz as postagens (Instagram, Facebook)?", tipo: "varios", o: ["Ele", "Alguém da equipe", "Familiar", "Agência / social media", "Freelancer", "Ninguém posta"] },
+    { id: "freq_posta", q: "Com que frequência posta?", tipo: "um", o: ["Todo dia", "Algumas vezes por semana", "Uma vez por semana", "De vez em quando", "Parou de postar"] },
+    { id: "instagram", q: "O que costuma postar e de onde vêm as fotos e vídeos?", tipo: "texto" },
+    { id: "trafego", q: "Hoje investe em marketing pago (tráfego pago, anúncios)?", tipo: "um", o: ["Sim, todo mês", "Às vezes / na temporada", "Já investiu e parou", "Nunca investiu"] },
+    { id: "trafego_onde", q: "Onde anuncia?", tipo: "varios", o: ["Instagram / Facebook (Meta)", "Google", "Destaque no Booking / Airbnb", "Impulsiona post", "Outro"] },
+    { id: "trafego_valor", q: "Quanto investe por mês em anúncios?", tipo: "num", u: "R$ / mês" },
+    { id: "trafego_quem", q: "Quem faz os anúncios?", tipo: "um", o: ["Ele", "Alguém da equipe", "Agência / gestor de tráfego", "Freelancer", "Ninguém"] },
+    { id: "trafego_retorno", q: "Sabe quantas reservas os anúncios trazem?", tipo: "um", o: ["Sim, mede", "Tem uma ideia", "Não sabe"] },
   ]},
   { t: "Números que ele acompanha", d: "O que ele olha (ou queria olhar) para decidir.", p: [
     { id: "indicadores", q: "Quais destes números ele acompanha?", tipo: "varios", o: ["Ocupação", "Diária média", "Faturamento do mês", "Lucro", "Reservas por canal", "Comissão paga", "Gastos por categoria", "Avaliações", "Nenhum"] },
@@ -339,6 +347,10 @@ const IDEIAS = [
     ids: ["depende_dono", "escala", "comunicacao", "treinamento"], s: () => [Number(R.depende_dono?.v) > 0 && Number(R.depende_dono?.v) <= 2 && "A pousada depende muito dele", tem("escala", "Papel na parede", "WhatsApp", "De cabeça", "Não tem escala") && "Escala informal", tem("treinamento", "Aprende errando") && "Sem treinamento organizado"] },
   { t: "Perfil no Google em dia (busca e Maps)", f: "Perfil da Empresa no Google completo e com acesso garantido: fotos, link de reserva direta, WhatsApp e avaliações respondidas. É de graça e é onde muito hóspede encontra a pousada.",
     ids: ["google", "google_quem", "google_resp", "google_busca", "google_info"], s: () => [tem("google", "Sim, mas desatualizado", "Sim, mas não sabe quem cuida", "Não está", "Não sabe") && "Perfil no Google ausente ou desatualizado", tem("google_quem", "Ninguém", "Perdeu o acesso") && "Ninguém cuida / perdeu o acesso", tem("google_resp", "Algumas", "Nunca") && "Avaliações sem resposta", tem("google_busca", "Aparece mais embaixo", "Não aparece", "Não sabe") && "Não aparece bem na busca", tem("google_info", "Tem coisa errada") && "Informação errada no Google"] },
+  { t: "Anúncios medidos até a reserva", f: "Cada anúncio com link próprio para a reserva direta e o painel mostrando quanto foi investido e quantas reservas e reais voltaram: investir só no que traz hóspede.",
+    ids: ["trafego", "trafego_retorno", "trafego_valor"], s: () => [tem("trafego", "Sim, todo mês", "Às vezes / na temporada") && tem("trafego_retorno", "Tem uma ideia", "Não sabe") && "Investe em anúncio sem saber o retorno", n("trafego_valor") > 0 && `Investe cerca de R$ ${n("trafego_valor").toLocaleString("pt-BR")} por mês`, tem("trafego", "Já investiu e parou") && "Parou de anunciar (vale entender por quê)"] },
+  { t: "Calendário de conteúdo e postagens", f: "Um calendário simples de postagens com banco de fotos e textos prontos da pousada, para quem posta não depender de inspiração nem do dono.",
+    ids: ["quem_posta", "freq_posta"], s: () => [tem("quem_posta", "Ele") && "O próprio dono faz as postagens", tem("quem_posta", "Ninguém posta") && "Ninguém posta", tem("freq_posta", "De vez em quando", "Parou de postar") && "Postagens irregulares"] },
   { t: "Relacionamento: pós-estadia e hóspedes de volta", f: "Pedido de avaliação automático, base de hóspedes organizada e campanha para quem já veio na baixa temporada.",
     ids: ["pede_avaliacao", "base_hospedes", "volta", "baixa_acao"], s: () => [tem("pede_avaliacao", "Às vezes", "Nunca") && "Não pede avaliação sempre", tem("base_hospedes", "Ficam no WhatsApp", "Ficam nas plataformas", "Não guarda") && "Sem base de hóspedes", tem("baixa_acao", "Nada", "Promoção nas plataformas") && "Baixa temporada sem ação própria"] },
 ];
