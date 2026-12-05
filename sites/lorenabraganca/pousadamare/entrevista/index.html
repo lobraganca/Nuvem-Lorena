@@ -240,6 +240,11 @@ const BLOCOS = [
     { id: "pagamento", q: "Como o hóspede paga o restante?", tipo: "varios", o: ["Pix", "Cartão na maquininha", "Dinheiro", "Link de pagamento", "Já paga tudo antes"] },
     { id: "checkout", q: "Como é o check-out e o fechamento da conta?", tipo: "texto" },
     { id: "pedidos_estadia", q: "Como o hóspede pede algo durante a estadia (toalha, passeio, jantar)?", tipo: "varios", o: ["Vai à recepção", "WhatsApp", "Telefone/interfone", "Não tem canal"] },
+    // 05/12: ela pediu para perguntar do interesse num app de pedidos e de quem acompanharia em tempo real
+    { id: "app_interesse", q: "Teria interesse num app para os hóspedes fazerem pedidos pelo celular?", d: "Ex.: o hóspede lê um QR code no quarto e pede toalha, comida, bebida ou passeio; o pedido chega na hora para a equipe.", tipo: "um", o: ["Sim, muito", "Talvez, quer ver funcionando", "Não por agora"] },
+    { id: "app_pedidos", q: "O que o hóspede poderia pedir por ele?", tipo: "varios", o: ["Comida e bebida", "Café da manhã no quarto", "Toalha e enxoval", "Limpeza do quarto", "Manutenção (algo quebrado)", "Passeios e transfer", "Late check-out", "Falar com a recepção"] },
+    { id: "app_quem", q: "Quem acompanharia os pedidos em tempo real?", tipo: "varios", o: ["Recepção", "Ele", "Cozinha/bar", "Camareira", "Ainda não tem quem"] },
+    { id: "app_horario", q: "Em que horário teria alguém acompanhando? E fora dele, o que acontece com o pedido?", tipo: "texto" },
   ]},
   { t: "Limpeza, enxoval e manutenção", d: "Quem sabe que o quarto está pronto e como um problema chega a quem resolve.", p: [
     { id: "status_quarto", q: "Como a recepção sabe que o quarto está limpo e pronto?", tipo: "um", o: ["Perguntando à camareira", "Mensagem no WhatsApp", "Quadro/papel", "Sistema", "Não sabe até ver"] },
@@ -333,6 +338,8 @@ const IDEIAS = [
     ids: ["checkin", "tempo_checkin"], s: () => [tem("checkin", "Ficha de papel", "Copia documento") && "Ficha em papel", tem("tempo_checkin", "5 a 15 min", "Mais de 15 min") && "Check-in demorado"] },
   { t: "Conta do hóspede digital (consumo e fechamento)", f: "Cada consumo lançado na hora no quarto certo; no check-out a conta está pronta, sem esquecer nada.",
     ids: ["consumo", "esquece_cobrar", "checkout"], s: () => [tem("consumo", "Comanda de papel", "Caderno", "Na memória") && "Consumo anotado no papel ou na memória", tem("esquece_cobrar", "Às vezes", "Com frequência") && "Já deixaram de cobrar"] },
+  { t: "App de pedidos do hóspede (QR code no quarto)", f: "O hóspede pede pelo celular (comida, toalha, passeio, manutenção); o pedido aparece na hora num painel da equipe, com aviso sonoro, quem pegou e quando foi entregue, e cai na conta do quarto.",
+    ids: ["app_interesse", "app_pedidos", "app_quem", "pedidos_estadia"], s: () => [tem("app_interesse", "Sim, muito") && "Ele quer o app", tem("app_interesse", "Talvez, quer ver funcionando") && "Tem interesse em ver funcionando", (R.app_pedidos?.v || []).length && `Pedidos: ${(R.app_pedidos.v).join(", ")}`, (R.app_quem?.v || []).length && !tem("app_quem", "Ainda não tem quem") && `Quem acompanha: ${(R.app_quem.v).join(", ")}`, tem("app_quem", "Ainda não tem quem") && "Falta definir quem acompanha (precisa resolver antes)", tem("pedidos_estadia", "Vai à recepção", "Telefone/interfone", "Não tem canal") && "Hoje o pedido depende de ir ou ligar"] },
   { t: "Painel de governança: status dos quartos e checklist", f: "Camareira marca o quarto como pronto no celular; recepção vê na hora. Checklist por quarto e controle de enxoval.",
     ids: ["status_quarto", "checklist_limpeza", "enxoval"], s: () => [tem("status_quarto", "Perguntando à camareira", "Mensagem no WhatsApp", "Quadro/papel", "Não sabe até ver") && "Status do quarto não é visível", tem("checklist_limpeza", "Não, cada uma faz do seu jeito") && "Sem checklist de limpeza", tem("enxoval", "No olho", "Não controla") && "Enxoval sem controle"] },
   { t: "Chamados de manutenção e manutenção preventiva", f: "Problema registrado com foto, responsável e prazo; lembrete automático das revisões (ar, piscina, gás).",
