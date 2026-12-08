@@ -956,6 +956,80 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
   .js .palavras .pal { opacity: 1; transform: none; filter: none; transition: none; }
   .barra-leitura { display: none; }
 }
+
+/* ===== 08/12: "o que eu faço, em 10 segundos" ===== */
+.transforma { background: #EEF1E6; }
+.transforma .miolo { justify-items: center; }
+.tf-cabeca { text-align: center; justify-items: center; margin-inline: auto; }
+.tf-palco { width: 100%; display: grid; grid-template-columns: 1fr 120px 1fr; align-items: center; gap: 18px; }
+.tf-lado { position: relative; min-height: 380px; }
+.tf-rotulo { position: absolute; top: -6px; left: 0; z-index: 3; font: 400 11px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: #C2410C; }
+.tf-rotulo.verde { color: var(--verde); left: auto; right: 0; }
+.tf-peca { position: absolute; background: #fff; border-radius: 12px; box-shadow: 0 18px 40px -22px rgba(18, 20, 24, .45), 0 0 0 1px rgba(18, 20, 24, .06); transform: rotate(var(--r)); animation: balanca 3.4s ease-in-out infinite alternate; transition: transform .9s cubic-bezier(.6, 0, .3, 1), opacity .7s ease; font-size: 13px; }
+.tf-peca:nth-child(3) { animation-delay: -1s; } .tf-peca:nth-child(4) { animation-delay: -2s; } .tf-peca:nth-child(5) { animation-delay: -.5s; }
+@keyframes balanca { from { translate: 0 -4px; } to { translate: 0 5px; } }
+.tf-palco.voando .tf-peca { transform: translate(var(--dx, 0), var(--dy, 0)) rotate(0) scale(.08); opacity: 0; }
+.tf-planilha { top: 26px; left: 0; width: 230px; overflow: hidden; }
+.tf-pl-topo { display: flex; gap: 5px; padding: 8px 10px; background: #1D6F42; }
+.tf-pl-topo i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .55); }
+.tf-pl-grade { display: grid; grid-template-columns: 1.3fr 1fr; font: 400 11.5px/1 var(--f-mono); }
+.tf-pl-grade span { padding: 7px 9px; border-right: 1px solid #E5E7EB; border-bottom: 1px solid #E5E7EB; color: #374151; }
+.tf-pl-grade span:nth-child(-n+2) { background: #F3F4F6; font-weight: 700; }
+.tf-pl-grade .erro { color: #DC2626; background: #FEF2F2; font-weight: 700; }
+.tf-caderno { top: 6px; right: 0; width: 190px; padding: 14px 16px 12px 30px; display: grid; gap: 4px; background: #FFFDF5 repeating-linear-gradient(transparent 0 23px, #DCE6F5 23px 24px); font: italic 400 17px/24px "Instrument Serif", Georgia, serif; color: #1E3A8A; }
+.tf-caderno::before { content: ""; position: absolute; left: 20px; top: 0; bottom: 0; width: 1.5px; background: #F4A7A7; }
+.tf-caderno b { font: 700 11px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: #9CA3AF; font-style: normal; }
+.tf-caderno .riscado { text-decoration: line-through; color: #94A3B8; }
+.tf-zap { bottom: 30px; left: 30px; width: 220px; padding: 12px; display: grid; gap: 6px; background: #EFEAE2; }
+.tf-zap span { justify-self: start; max-width: 90%; padding: 7px 10px; border-radius: 4px 10px 10px 10px; background: #fff; color: #111; font-size: 12.5px; line-height: 1.3; }
+.tf-zap .eu { justify-self: end; border-radius: 10px 4px 10px 10px; background: #D9FDD3; }
+.tf-postit { bottom: 70px; right: 6px; width: 132px; height: 112px; padding: 16px 14px; border-radius: 3px; background: #FDE68A; box-shadow: 0 18px 30px -18px rgba(120, 80, 0, .55); font: italic 400 22px/1.1 "Instrument Serif", Georgia, serif; color: #7C2D12; }
+.tf-motor { position: relative; width: 120px; height: 120px; display: grid; place-items: center; }
+.tf-anel { position: absolute; inset: 0; border-radius: 50%; border: 2px dashed rgba(74, 106, 11, .35); animation: gira 14s linear infinite; }
+@keyframes gira { to { rotate: 360deg; } }
+.tf-logo { width: 76px; height: 76px; border-radius: 22px; background: #121418; color: var(--limao); display: grid; place-items: center; font: 800 34px/1 var(--f-titulo); letter-spacing: -.04em; box-shadow: 0 20px 40px -18px rgba(18, 20, 24, .6), 0 0 0 0 rgba(200, 242, 107, .7); transition: transform .4s; }
+.tf-palco.voando .tf-logo { animation: engole 1.4s ease .5s; }
+@keyframes engole { 30% { transform: scale(1.14) rotate(-4deg); box-shadow: 0 20px 40px -18px rgba(18, 20, 24, .6), 0 0 0 18px rgba(200, 242, 107, .0); } 0% { box-shadow: 0 20px 40px -18px rgba(18, 20, 24, .6), 0 0 0 0 rgba(200, 242, 107, .7); } }
+.tf-fluxo { position: absolute; left: 100%; top: 50%; width: 60px; height: 2px; translate: 0 -50%; }
+.tf-fluxo i { position: absolute; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--verde); opacity: 0; }
+.tf-palco.voando .tf-fluxo i { animation: corre 1.1s ease-in infinite; } .tf-fluxo i:nth-child(2) { animation-delay: .35s !important; } .tf-fluxo i:nth-child(3) { animation-delay: .7s !important; }
+@keyframes corre { from { left: -40px; opacity: 0; } 30% { opacity: 1; } to { left: 50px; opacity: 0; } }
+.tf-app { position: absolute; inset: 20px 0 0 auto; width: min(100%, 330px); padding: 16px; border-radius: 22px; background: #121418; color: #F3F4F0; box-shadow: 0 40px 80px -40px rgba(18, 20, 24, .7); display: grid; gap: 9px; align-content: start; }
+.tf-app-topo { display: flex; justify-content: space-between; align-items: baseline; } .tf-app-topo b { font: 800 18px/1 var(--f-titulo); } .tf-app-topo span { font-size: 12px; color: #8A8F99; }
+.tf-kpi { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tf-kpi div { padding: 9px 11px; border-radius: 12px; background: #1B1F26; } .tf-kpi small { display: block; font: 400 10px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: #8A8F99; } .tf-kpi b { display: block; margin-top: 5px; font: 800 19px/1 var(--f-titulo); color: var(--limao); }
+.tf-linha { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; background: #1B1F26; transition: opacity .5s, transform .6s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--k) * 180ms + 1.2s); }
+.tf-linha i { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #262B33; color: var(--limao); font: 800 12px/1 var(--f-titulo); font-style: normal; }
+.tf-linha span { flex: 1; min-width: 0; display: grid; } .tf-linha b { font-size: 13px; } .tf-linha small { font-size: 11px; color: #8A8F99; }
+.tf-linha em { font-style: normal; font-size: 10.5px; font-weight: 800; padding: 4px 8px; border-radius: 999px; background: #2A2F37; color: #C9CCD2; } .tf-linha em.ok { background: rgba(200, 242, 107, .16); color: var(--limao); }
+.js .tf-palco:not(.pronto) .tf-linha, .js .tf-palco.voltando .tf-linha { opacity: .16; filter: blur(3px); transform: translateX(14px); transition-delay: 0s; }
+.tf-linha { transition-property: opacity, transform, filter; }
+.tf-passos { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.tf-passos li { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border-radius: var(--raio); background: #fff; border: 1px solid var(--borda); }
+.tf-passos li > span { width: 38px; height: 38px; flex: none; border-radius: 12px; background: var(--limao); color: #121418; display: grid; place-items: center; font: 800 17px/1 var(--f-titulo); }
+.tf-passos b { font: 700 17px/1.2 var(--f-titulo); } .tf-passos p { margin: 3px 0 0; font-size: 15px; line-height: 1.45; color: var(--suave); }
+.tf-ramos { overflow: hidden; border-top: 1px solid var(--borda); padding-block: 18px; margin-inline: calc(-1 * max(clamp(20px, 4vw, 64px), env(safe-area-inset-left, 0px))); -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.tf-rolo { display: flex; width: max-content; gap: 12px; animation: ramos 40s linear infinite; }
+.tf-rolo span { padding: 9px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--borda); font: 600 15px/1 var(--f-titulo); white-space: nowrap; }
+.tf-rolo span:nth-child(9n+1) { background: #121418; color: var(--limao); border-color: #121418; }
+@keyframes ramos { to { transform: translateX(-50%); } }
+@media (max-width: 860px) {
+  .tf-palco { grid-template-columns: 1fr; gap: 6px; justify-items: center; }
+  .tf-lado { width: 100%; max-width: 420px; min-height: 330px; }
+  .tf-motor { width: 96px; height: 96px; } .tf-logo { width: 62px; height: 62px; font-size: 28px; border-radius: 18px; }
+  .tf-fluxo { left: 50%; top: 100%; width: 2px; height: 50px; translate: -50% 0; }
+  @keyframes corre { from { top: -30px; left: -3px; opacity: 0; } 30% { opacity: 1; } to { top: 40px; left: -3px; opacity: 0; } }
+  .tf-app { position: relative; inset: auto; margin: 26px auto 0; }
+  .tf-depois { min-height: 0; }
+  .tf-rotulo.verde { right: auto; left: 0; }
+  .tf-planilha { width: 200px; } .tf-caderno { width: 170px; top: 40px; } .tf-zap { width: 200px; left: 0; bottom: 14px; } .tf-postit { width: 116px; height: 96px; font-size: 19px; bottom: 34px; }
+  .tf-passos { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tf-peca, .tf-anel, .tf-rolo { animation: none; }
+  .tf-rolo { flex-wrap: wrap; width: auto; justify-content: center; } .tf-rolo span:nth-child(n+10) { display: none; }
+  .tf-ramos { -webkit-mask: none; mask: none; }
+}
 </style>
 <!-- 02/12: dados para o Google entender quem é e o que oferece. Não aparecem na página. -->
 <script type="application/ld+json">
@@ -1028,7 +1102,63 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
         </div>
       </div>
     </div>
-    <div class="rola-aviso faixa" aria-hidden="true">Role pra ver onde vaza</div>
+    <div class="rola-aviso faixa" aria-hidden="true">Role pra ver o que eu faço</div>
+  </section>
+
+  <!-- 08/12: "mais elementos gráficos, mais dinâmico, e que a pessoa entenda o que é meu
+       serviço". Logo depois do topo, o serviço em 10 segundos: a bagunça de hoje (planilha
+       com erro, caderno, WhatsApp, post-it) entra na Lorena e sai organizada num app. -->
+  <section class="faixa secao transforma claro" id="o-que-faco">
+    <div class="miolo">
+      <div class="cabeca tf-cabeca revela">
+        <span class="olho">O que eu faço, em 10 segundos</span>
+        <h2>Sua planilha, seu caderno e seu WhatsApp viram <em>um app só.</em></h2>
+        <p>Eu pego o jeito que o seu negócio já trabalha e transformo num aplicativo feito para ele. Tudo organizado, no celular e no computador.</p>
+      </div>
+
+      <div class="tf-palco revela" id="tf-palco" aria-hidden="true">
+        <div class="tf-lado tf-antes">
+          <span class="tf-rotulo">Hoje</span>
+          <div class="tf-peca tf-planilha" style="--r:-6deg">
+            <div class="tf-pl-topo"><i></i><i></i><i></i></div>
+            <div class="tf-pl-grade"><span>Cliente</span><span>Valor</span><span>Ana</span><span>86</span><span>Bruno</span><span class="erro">#REF!</span><span>Carla</span><span class="erro">#DIV/0!</span></div>
+          </div>
+          <div class="tf-peca tf-caderno" style="--r:5deg"><b>Pedidos</b><span>Ana – 2 bolos sex??</span><span class="riscado">Dani 14h</span><span>ligar p/ Carla</span></div>
+          <div class="tf-peca tf-zap" style="--r:-3deg"><span>Tem horário amanhã?</span><span>Já pagou o pedido?</span><span class="eu">Vou ver e te falo 🙏</span></div>
+          <div class="tf-peca tf-postit" style="--r:8deg">cobrar o Bruno!!</div>
+        </div>
+
+        <div class="tf-motor">
+          <div class="tf-anel"></div>
+          <div class="tf-logo">L.</div>
+          <div class="tf-fluxo"><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="tf-lado tf-depois">
+          <span class="tf-rotulo verde">Com a ferramenta</span>
+          <div class="tf-app">
+            <div class="tf-app-topo"><b>Hoje</b><span>terça</span></div>
+            <div class="tf-kpi"><div><small>Recebido</small><b>R$ 1.240</b></div><div><small>Pedidos</small><b>12</b></div></div>
+            <div class="tf-linha" style="--k:0"><i>A</i><span><b>Ana · 2 bolos</b><small>Entrega sexta</small></span><em class="ok">Pago</em></div>
+            <div class="tf-linha" style="--k:1"><i>C</i><span><b>Carla · 14h</b><small>Agenda de amanhã</small></span><em class="ok">Confirmou</em></div>
+            <div class="tf-linha" style="--k:2"><i>B</i><span><b>Bruno · R$ 142</b><small>Lembrete enviado</small></span><em>Cobrado</em></div>
+            <div class="tf-linha" style="--k:3"><i>D</i><span><b>Dani · horário</b><small>Respondido sozinho</small></span><em class="ok">Feito</em></div>
+          </div>
+        </div>
+      </div>
+
+      <ol class="tf-passos">
+        <li class="revela" style="--i:0"><span>1</span><div><b>Você me conta</b><p>a tarefa que repete e onde ela trava.</p></div></li>
+        <li class="revela" style="--i:1"><span>2</span><div><b>Eu construo</b><p>a ferramenta com o jeito do seu negócio.</p></div></li>
+        <li class="revela" style="--i:2"><span>3</span><div><b>Você usa</b><p>no celular e no computador, todo dia.</p></div></li>
+      </ol>
+    </div>
+    <div class="tf-ramos" aria-label="Para quem eu faço: pousadas, clínicas e consultórios, nutricionistas, lojas de carros, escolas de dança, confeitarias, restaurantes e prestadores de serviço">
+      <div class="tf-rolo" aria-hidden="true">
+        <span>Para quem eu faço</span><span>Pousadas</span><span>Clínicas e consultórios</span><span>Nutricionistas</span><span>Lojas de carros</span><span>Escolas de dança</span><span>Confeitarias</span><span>Restaurantes</span><span>Prestadores de serviço</span>
+        <span>Para quem eu faço</span><span>Pousadas</span><span>Clínicas e consultórios</span><span>Nutricionistas</span><span>Lojas de carros</span><span>Escolas de dança</span><span>Confeitarias</span><span>Restaurantes</span><span>Prestadores de serviço</span>
+      </div>
+    </div>
   </section>
 
   <section class="faixa secao vaza claro" id="vaza">
@@ -2205,6 +2335,41 @@ mostrarContato(false);
   if (!("IntersectionObserver" in window) || calmo) return ir(total());
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); setTimeout(() => ir(total()), 700); } }, { threshold: .4 });
   io.observe(extrato);
+})();
+</script>
+<script>
+// 08/12: o ciclo do "o que eu faço": a bagunça balança, voa para dentro do "L." e o app
+// se enche; depois volta tudo e recomeça. Só roda com a seção na tela.
+(() => {
+  const palco = document.getElementById("tf-palco");
+  if (!palco) return;
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calmo || !("IntersectionObserver" in window)) { palco.classList.add("pronto"); return; }
+  const logo = palco.querySelector(".tf-logo"), pecas = [...palco.querySelectorAll(".tf-peca")];
+  const mirar = () => {
+    const c = logo.getBoundingClientRect(), cx = c.left + c.width / 2, cy = c.top + c.height / 2;
+    pecas.forEach((p) => {
+      const r = p.getBoundingClientRect();
+      p.style.setProperty("--dx", cx - (r.left + r.width / 2) + "px");
+      p.style.setProperty("--dy", cy - (r.top + r.height / 2) + "px");
+    });
+  };
+  let visivel = false, rodando = false;
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function ciclo() {
+    if (rodando) return; rodando = true;
+    while (visivel) {
+      palco.classList.remove("voando", "pronto", "voltando");
+      await espera(2200); if (!visivel) break;
+      palco.classList.remove("voando"); mirar();
+      palco.classList.add("voando", "pronto");
+      await espera(5200); if (!visivel) break;
+      palco.classList.add("voltando"); palco.classList.remove("voando");
+      await espera(900);
+    }
+    rodando = false;
+  }
+  new IntersectionObserver((es) => { visivel = es[0].isIntersecting; if (visivel) ciclo(); }, { threshold: .35 }).observe(palco);
 })();
 </script>
 </body>
