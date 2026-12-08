@@ -721,7 +721,8 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
 .topo .botao:hover { border-color: var(--limao); color: var(--limao); box-shadow: none; }
 .marca, .link-topo, .topo .botao { white-space: nowrap; }
 @media (max-width: 1100px) { .link-topo { display: none; } }
-@media (max-width: 420px) { .marca b { display: none; } }
+/* 08/12: entre 421 e ~460px o nome por extenso empurrava o botão para fora da tela */
+@media (max-width: 480px) { .marca b { display: none; } }
 
 /* ---------- topo da página ---------- */
 .heroi { overflow: hidden; isolation: isolate; }
@@ -1030,6 +1031,32 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
   .tf-rolo { flex-wrap: wrap; width: auto; justify-content: center; } .tf-rolo span:nth-child(n+10) { display: none; }
   .tf-ramos { -webkit-mask: none; mask: none; }
 }
+
+/* 08/12, celular: letras do painel do topo e toques do rodapé no tamanho mínimo confortável */
+@media (max-width: 600px) {
+  .pv-janela { font-size: 15px; padding: 16px; }
+  .pv-topo, .pv-kpis small, .pv-aviso small { font-size: 10.5px; }
+  .pv-kpis small { letter-spacing: .03em; }
+  .rodape2 ul { gap: 2px; }
+  .rodape2 ul a { display: inline-block; padding-block: 11px; }
+  .tf-kpi small { font-size: 10.5px; }
+}
+
+/* 08/12, celular estreito: no painel do topo, 3 números lado a lado não cabiam
+   ("R$ 5,0 mil" quebrava em 3 linhas). Ficam 2, e o tempo de resposta sai. */
+@media (max-width: 480px) {
+  .pv-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pv-kpis > div:nth-child(3) { display: none; }
+  .pv-kpis b { font-size: 26px; white-space: nowrap; }
+  .pv-kpis em, .pv-kpis span { white-space: nowrap; }
+}
+/* a fileira de abas do "Na prática" encostava na borda da tela */
+@media (max-width: 860px) {
+  .construo .servicos, .servicos { margin-inline: calc(-1 * max(clamp(20px, 4vw, 64px), env(safe-area-inset-left, 0px))) !important; padding-inline: max(clamp(20px, 4vw, 64px), env(safe-area-inset-left, 0px)) !important; scroll-padding-inline: 20px; }
+}
+
+/* os dois botões que ficam fixos embaixo quebravam "Solicitar proposta" em duas linhas */
+@media (max-width: 400px) { .cta-fixo .botao { white-space: nowrap; font-size: 14.5px; padding-inline: 16px; gap: 8px; } }
 </style>
 <!-- 02/12: dados para o Google entender quem é e o que oferece. Não aparecem na página. -->
 <script type="application/ld+json">
