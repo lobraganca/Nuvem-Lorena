@@ -1057,6 +1057,9 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
 
 /* os dois botões que ficam fixos embaixo quebravam "Solicitar proposta" em duas linhas */
 @media (max-width: 400px) { .cta-fixo .botao { white-space: nowrap; font-size: 14.5px; padding-inline: 16px; gap: 8px; } }
+
+/* sem a seção clara dos trabalhos, "Como eu trabalho" e o diagnóstico (os dois escuros) ficaram colados: um fio separa */
+.metodo + .diagnostico { border-top: 1px solid rgba(243, 244, 240, .08); }
 </style>
 <!-- 02/12: dados para o Google entender quem é e o que oferece. Não aparecem na página. -->
 <script type="application/ld+json">
@@ -1336,19 +1339,7 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
     </div>
   </section>
 
-  <section class="faixa secao trabalhos claro" id="trabalhos">
-    <div class="miolo">
-      <div class="topo-sec">
-        <div class="cabeca revela"><span class="olho">Trabalho selecionado</span><h2>Ferramentas que já estão no ar.</h2></div>
-        <a class="botao vazado revela" href="/portifolio/">Ver o portfólio completo <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
-      </div>
-      <ul class="projetos">
-        <li class="revela"><a href="/portifolio/"><figure><span class="n">01</span><img src="/portifolio/lead-resultado.jpg" width="780" height="1560" loading="lazy" alt="Resultado do diagnóstico de uma página de captação: índice de controle e o que construir primeiro"></figure><div class="legenda"><b>Página com diagnóstico</b><span>Lead page + gestão</span></div></a></li>
-        <li class="revela" style="--i:1"><a href="/portifolio/"><figure><span class="n">02</span><img src="/portifolio/lista-de-espera.jpg" width="780" height="1560" loading="lazy" alt="Página de lista de espera de uma mentoria"></figure><div class="legenda"><b>Lista de espera</b><span>Lead page</span></div></a></li>
-        <li class="revela" style="--i:2"><a href="/portifolio/"><figure><span class="n">03</span><img src="/portifolio/post-ferramenta.jpg" width="900" height="1125" loading="lazy" alt="Post de apresentação: Eu construo a ferramenta pro seu negócio"></figure><div class="legenda"><b>Post de apresentação</b><span>Marketing</span></div></a></li>
-      </ul>
-    </div>
-  </section>
+  <!-- 08/12: a seção "Ferramentas que já estão no ar" saiu a pedido dela. -->
 
   <section class="faixa secao diagnostico escuro" id="diagnostico">
     <div class="miolo">
