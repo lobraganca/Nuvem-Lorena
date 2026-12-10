@@ -87,6 +87,13 @@ WhatsApp (31) 97147-3162".
 - A seção "Quem vai criar o seu sistema" usa a `/foto.jpg` da raiz.
 - Rodapé com a assinatura padrão dela (L. limão, "Site criado por Lorena Bragança",
   botões redondos de WhatsApp e Instagram).
+- **Mesmo dia, à noite: "o site ficou muito simples".** Refeita na linguagem da inicial
+  (Plus Jakarta + Figtree + Instrument Serif itálico + Space Mono, limão `#C8F26B`, faixas
+  grafite alternadas). Ganhou partes interativas: a demonstração do topo com abas que trocam
+  sozinhas (agenda, estoque, equipe, vendas), o "antes e depois" de arrastar (caderno x
+  sistema), o bento escuro com gráfico vivo e avisos que trocam, e o **"Monte o seu
+  sistema"**: a pessoa liga as partes (lista `MODS` no script) e a tela se monta; o botão
+  leva ao WhatsApp com a lista escolhida. Não volte para o visual simples.
 
 ### Formulários de clientes: o `/pousadamare` (19/11)
 
