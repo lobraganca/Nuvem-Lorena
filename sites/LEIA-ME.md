@@ -71,6 +71,23 @@ orçamento contando a tarefa que repete (o mesmo assunto do carrossel e do Reel 
 - **02 · Site integrado à gestão** (`#integrado`).
 - O diagnóstico continua, agora como 05. O botão fixo do celular leva ao orçamento.
 
+### `/planilhas` — sistemas e planilhas sob medida (10/12)
+
+Página própria, em `planilhas/index.html`, versão CLARA (fundo `#FAFAF6`, verde `#1D7A4C`
+e limão `#C6F432`). Pedidos dela, em ordem: vender planilhas; depois "não quero preços nem
+modelos, quero que a pessoa entre em contato e me fale o que precisa"; depois "ênfase nos
+sistemas", "muitas animações", "para me conhecer, acessar o @lo_braganca" e "botão para o
+WhatsApp (31) 97147-3162".
+
+- **Sem preço e sem catálogo.** Não volte a pôr lista de planilhas com valor.
+- Diagnóstico de 7 perguntas (sistema online / Google Sheets / Excel) que só recomenda o
+  caminho e abre o WhatsApp com o resumo. Este NÃO grava em `/api/diagnostico`: é outro
+  diagnóstico, só no navegador.
+- "Me conte a sua ideia" (texto livre) também vai direto para o WhatsApp.
+- A seção "Quem vai criar o seu sistema" usa a `/foto.jpg` da raiz.
+- Rodapé com a assinatura padrão dela (L. limão, "Site criado por Lorena Bragança",
+  botões redondos de WhatsApp e Instagram).
+
 ### Formulários de clientes: o `/pousadamare` (19/11)
 
 Um formulário de diagnóstico feito para um cliente só, numa página dele, fora do
