@@ -1231,6 +1231,71 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
   .heroi .sub { display: block; -webkit-line-clamp: unset; }
   .so-grande { display: none; }
 }
+
+/* ===== 13/12: "relevante e não só mais um" — diferenciais, pilares e casos ===== */
+.difs { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; color: var(--suave); animation: sobe .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+.difs li { display: block; }
+.difs li::before { content: "✓"; width: 20px; height: 20px; margin-right: 8px; vertical-align: -5px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11px; font-weight: 800; background: rgba(200, 242, 107, .14); color: var(--limao); }
+.difs b { color: var(--texto); font-weight: 600; }
+
+.pilares { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pilares li { position: relative; display: grid; gap: 10px; align-content: start; padding: 22px; border-radius: var(--raio, 20px); background: linear-gradient(180deg, #161920, #121419); border: 1px solid var(--borda); overflow: hidden; }
+.pilares li::after { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 100%; background: linear-gradient(90deg, transparent, var(--limao), transparent); transform: translateX(-100%); animation: pl-risco 4s ease-in-out infinite; animation-delay: calc(var(--i) * 1.2s); }
+@keyframes pl-risco { 60%, 100% { transform: translateX(100%); } }
+.pilares .n { font: 400 12px/1 var(--f-mono); color: var(--limao); letter-spacing: .1em; }
+.pilares h3 { font-size: clamp(20px, 1.8vw, 24px); font-weight: 600; letter-spacing: -.02em; }
+.pilares p { color: var(--suave); font-size: 15px; line-height: 1.55; }
+.pl-desenho { height: 92px; border-radius: 14px; background: #0D0F13; border: 1px solid rgba(243, 244, 240, .06); position: relative; overflow: hidden; display: grid; place-items: center; margin-bottom: 4px; }
+.pl-mapa { display: flex; align-items: center; justify-content: center; }
+.pl-mapa i { width: 34px; height: 24px; border-radius: 7px; border: 1px solid #3A404B; background: #181B21; animation: pl-acende 3s ease-in-out infinite; }
+.pl-mapa i:nth-of-type(2) { animation-delay: .6s; } .pl-mapa i.ok { animation-delay: 1.2s; }
+@keyframes pl-acende { 0%, 100% { border-color: #3A404B; box-shadow: none; } 30%, 60% { border-color: var(--limao); box-shadow: 0 0 14px rgba(200, 242, 107, .45); } }
+.pl-mapa b { width: 30px; height: 2px; background: repeating-linear-gradient(90deg, #6B7280 0 5px, transparent 5px 10px); background-size: 20px 2px; animation: fluxo-vive .8s linear infinite; }
+.pl-toque .cel { width: 52px; height: 74px; border-radius: 10px; border: 1.5px solid #3A404B; background: #14171C; display: grid; gap: 5px; align-content: center; padding: 8px; }
+.pl-toque .cel i { height: 10px; border-radius: 4px; background: #262A32; }
+.pl-toque .cel i.alvo { height: 16px; background: rgba(200, 242, 107, .35); animation: pl-aperta 2.4s ease-in-out infinite; }
+@keyframes pl-aperta { 40% { background: rgba(200, 242, 107, .35); transform: none; } 50% { background: var(--limao); transform: scale(.94); } 70% { background: var(--limao); } }
+.pl-toque .dedo { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: rgba(243, 244, 240, .85); box-shadow: 0 0 0 6px rgba(243, 244, 240, .15); left: 58%; top: 70%; animation: pl-dedo 2.4s ease-in-out infinite; }
+@keyframes pl-dedo { 0% { transform: translate(30px, 26px); opacity: 0; } 30% { opacity: 1; } 45%, 55% { transform: translate(-6px, -4px) scale(.85); } 80%, 100% { transform: translate(30px, 26px); opacity: 0; } }
+.pl-numero { grid-template-columns: auto auto; gap: 14px; }
+.pl-numero b { font: 800 34px/1 var(--f-titulo); color: var(--limao); animation: pl-pisca 2.2s ease-in-out infinite; }
+@keyframes pl-pisca { 50% { opacity: .45; transform: translateY(-3px); } }
+.pl-barras { display: flex; align-items: flex-end; gap: 5px; height: 56px; }
+.pl-barras i { width: 10px; height: var(--h); border-radius: 3px 3px 0 0; background: #2B313B; transform-origin: bottom; animation: barra-vive 2.2s ease-in-out infinite alternate; }
+.pl-barras i:last-child { background: var(--limao); } .pl-barras i:nth-child(2) { animation-delay: -.5s; } .pl-barras i:nth-child(4) { animation-delay: -1.1s; }
+
+.casos-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.caso { display: grid; gap: 16px; padding: 24px; border-radius: 22px; background: #fff; border: 1px solid var(--borda); }
+.caso header { display: grid; gap: 6px; }
+.caso .tag { font: 400 11.5px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--verde); }
+.caso h3 { font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; letter-spacing: -.025em; }
+.trilha { list-style: none; margin: 0; padding: 0 0 0 22px; display: grid; gap: 12px; position: relative; }
+.trilha::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: var(--borda); }
+.trilha::after { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: var(--verde); transform-origin: top; transform: scaleY(0); transition: transform 1.4s cubic-bezier(.2, .7, .2, 1) .4s; }
+.caso.visivel .trilha::after { transform: scaleY(1); }
+.trilha li { position: relative; font-size: 15px; line-height: 1.5; color: var(--suave); }
+.trilha li::before { content: ""; position: absolute; left: -22px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--borda); transition: all .4s; transition-delay: calc(.5s + var(--k, 0) * .45s); }
+.trilha li:nth-child(2) { --k: 1; } .trilha li:nth-child(3) { --k: 2; }
+.caso.visivel .trilha li::before { border-color: var(--verde); }
+.caso.visivel .trilha li.fim::before { background: var(--limao); border-color: var(--verde); box-shadow: 0 0 0 5px rgba(200, 242, 107, .3); }
+.trilha small { display: block; font: 400 11px/1.2 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--apagado); margin-bottom: 3px; }
+.trilha li.fim { color: var(--texto); font-weight: 500; }
+.caso > a { justify-self: start; font: 600 15px/1 var(--f-titulo); color: var(--verde); text-decoration: none; padding-block: 6px; }
+.casos .link-seta { justify-self: start; }
+@media (max-width: 860px) {
+  .pilares { grid-template-columns: 1fr; gap: 10px; }
+  .casos-grade { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; scrollbar-width: none;
+    margin-inline: calc(-1 * max(clamp(20px, 4vw, 64px), env(safe-area-inset-left, 0px))); padding: 2px max(clamp(20px, 4vw, 64px), env(safe-area-inset-left, 0px)) 6px; }
+  .casos-grade::-webkit-scrollbar { display: none; }
+  .caso { flex: 0 0 88%; scroll-snap-align: center; }
+  .pilares li { grid-template-columns: 64px 1fr; column-gap: 14px; padding: 16px; gap: 6px; }
+  .pilares li .pl-desenho { grid-row: span 3; height: 64px; margin: 0; } .pl-desenho > * { scale: .7; }
+  .pilares p { font-size: 14px; }
+  .caso { padding: 18px; gap: 12px; } .trilha li { font-size: 14px; }
+  .difs { font-size: 13.5px; gap: 6px 14px; }
+  .pilar .cabeca > p { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pilares li::after, .pl-desenho *, .pl-desenho { animation: none !important; } .trilha::after { transform: none; } }
 </style>
 <!-- 02/12: dados para o Google entender quem é e o que oferece. Não aparecem na página. -->
 <script type="application/ld+json">
@@ -1280,6 +1345,11 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
           <a class="botao brilha" href="#orcamento">Solicitar proposta <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
           <a class="botao vazado" href="https://wa.me/5531971473162" target="_blank" rel="noopener">Falar no WhatsApp <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
         </div>
+        <ul class="difs" style="--i:4" aria-label="Diferenciais">
+          <li><b>Você fala comigo</b>, não com uma agência</li>
+          <li><b>Sem mensalidade</b> de sistema</li>
+          <li><b>20 dias de ajustes</b> depois da entrega</li>
+        </ul>
       </div>
 
       <div class="painel-vivo" aria-label="Exemplo de painel de gestão: os números do dia e os avisos chegando" role="img">
@@ -1359,6 +1429,35 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
         <span>Para quem eu faço</span><span>Pousadas</span><span>Clínicas e consultórios</span><span>Nutricionistas</span><span>Lojas de carros</span><span>Escolas de dança</span><span>Confeitarias</span><span>Restaurantes</span><span>Prestadores de serviço</span>
         <span>Para quem eu faço</span><span>Pousadas</span><span>Clínicas e consultórios</span><span>Nutricionistas</span><span>Lojas de carros</span><span>Escolas de dança</span><span>Confeitarias</span><span>Restaurantes</span><span>Prestadores de serviço</span>
       </div>
+    </div>
+  </section>
+
+  <!-- 13/12: "faça adaptações para que meu site seja relevante e não só mais um" (referência:
+       bauhaustech.com). O que a diferencia, dito em três pilares, com desenhos que se mexem. -->
+  <section class="faixa secao pilar escuro" id="pilar">
+    <div class="miolo">
+      <div class="cabeca revela">
+        <span class="olho">O que me faz diferente</span>
+        <h2>Ferramenta bonita que ninguém usa <em>não resolve nada.</em></h2>
+        <p>Eu não vendo tecnologia. Eu tiro trabalho repetido do seu dia, e só considero pronto quando a sua equipe usa sem precisar de mim.</p>
+      </div>
+      <ol class="pilares">
+        <li class="revela" style="--i:0">
+          <div class="pl-desenho pl-mapa" aria-hidden="true"><i></i><b></b><i></i><b></b><i class="ok"></i></div>
+          <span class="n">01</span><h3>Processo antes do código</h3>
+          <p>Primeiro eu entendo como o trabalho acontece de verdade, quem faz o quê e onde trava. Só depois desenho a solução.</p>
+        </li>
+        <li class="revela" style="--i:1">
+          <div class="pl-desenho pl-toque" aria-hidden="true"><span class="cel"><i></i><i></i><i class="alvo"></i></span><span class="dedo"></span></div>
+          <span class="n">02</span><h3>Feito para quem usa</h3>
+          <p>Telas simples, botões grandes, poucas palavras. Pensadas para quem tem pressa ou pouca prática com o celular.</p>
+        </li>
+        <li class="revela" style="--i:2">
+          <div class="pl-desenho pl-numero" aria-hidden="true"><b>+</b><span class="pl-barras"><i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:72%"></i><i style="--h:90%"></i></span></div>
+          <span class="n">03</span><h3>Número que ajuda a decidir</h3>
+          <p>Cada ferramenta mostra o que importa para o seu negócio: quanto entrou, o que está parado, o que precisa de atenção hoje.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -1511,6 +1610,38 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
   </section>
 
   <!-- 08/12: a seção "Ferramentas que já estão no ar" saiu a pedido dela. -->
+
+  <!-- 13/12: casos no formato desafio → solução → o que mudou (a ideia boa do bauhaustech).
+       Só o que é verdade sobre os projetos no ar; números entram quando ela tiver os dela. -->
+  <section class="faixa secao casos claro" id="casos">
+    <div class="miolo">
+      <div class="cabeca revela">
+        <span class="olho">Casos reais</span>
+        <h2>Desafios de verdade. <em>Soluções sob medida.</em></h2>
+      </div>
+      <div class="casos-grade">
+        <article class="caso revela" style="--i:0">
+          <header><span class="tag">Pousada · Cumuruxatiba, BA</span><h3>Pousada Ingá</h3></header>
+          <ol class="trilha">
+            <li><small>Desafio</small>Receber hóspedes do Brasil e de fora e organizar as reservas num lugar só.</li>
+            <li><small>Solução</small>Site em português, inglês e espanhol que monta a reserva e leva ao WhatsApp, com painel de gestão e ficha de hospedagem online.</li>
+            <li class="fim"><small>O que mudou</small>A reserva chega pronta, com datas e hóspedes, e a ficha é preenchida antes da chegada.</li>
+          </ol>
+          <a href="https://pousadaingacumuru.com.br" target="_blank" rel="noopener">Ver no ar ↗</a>
+        </article>
+        <article class="caso revela" style="--i:1">
+          <header><span class="tag">Ecoturismo · trilhas e cachoeiras</span><h3>Leopardos das Montanhas</h3></header>
+          <ol class="trilha">
+            <li><small>Desafio</small>Organizar grupos, datas e vagas de várias trilhas, sem perder ninguém na conversa.</li>
+            <li><small>Solução</small>Mapa da serra interativo, vagas por data e trilha, fila de espera e uma área do guia que funciona como app.</li>
+            <li class="fim"><small>O que mudou</small>O visitante escolhe a trilha e pede a vaga sozinho; o guia acompanha tudo pelo celular.</li>
+          </ol>
+          <a href="https://leopardosdasmontanhas.com.br" target="_blank" rel="noopener">Ver no ar ↗</a>
+        </article>
+      </div>
+      <a class="link-seta revela" href="/portifolio/">Ver todos os trabalhos →</a>
+    </div>
+  </section>
 
   <section class="faixa secao diagnostico escuro" id="diagnostico">
     <div class="miolo">
