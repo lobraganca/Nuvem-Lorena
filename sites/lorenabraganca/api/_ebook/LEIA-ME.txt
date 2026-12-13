@@ -1,0 +1,3 @@
+O PDF do ebook entra aqui com o nome "ebook.pdf" (ver EBOOK.arquivo em api/ebook.mjs).
+Esta pasta não vira endereço público: só a função api/ebook.mjs lê o arquivo, e só entrega
+para quem tem um pedido pago confirmado no Mercado Pago.

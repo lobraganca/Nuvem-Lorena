@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/ebook.mjs": { "includeFiles": "api/_ebook/**" }
+  }
+}

@@ -435,7 +435,7 @@ async function avisar(mensagem) {
 }
 
 export {
-  SENHA, faltando, responder, lerCorpo,
+  SENHA, faltando, responder, lerCorpo, redis,
   gravarInicio, gravarResultado, gravarContato, listarDiagnosticos, apagarDiagnostico, origemLimpa, marcarContatado, guardarInscricao,
   zerarHistorico,
   ETAPAS, NOME_DA_ETAPA, listarNegocios, lerNegocio, gravarNegocio, apagarNegocio, negocioDoDiagnostico, lerDiagnosticos,

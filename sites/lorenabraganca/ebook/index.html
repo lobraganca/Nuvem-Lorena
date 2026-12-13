@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ebook · Lorena Bragança</title>
+<!-- 13/12: fora do Google até ela mandar o conteúdo de verdade (nome, capítulos, capa). -->
+<meta name="robots" content="noindex">
+<meta name="description" content="O ebook da Lorena Bragança. Pagamento seguro pelo Mercado Pago e download na hora.">
+<meta name="theme-color" content="#05060A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* /ebook (13/12): "uma página super futurista" para vender o ebook, com checkout do Mercado Pago
+   e download na hora. Paleta dela (grafite e limão) num clima de painel do futuro: chão de grade
+   em perspectiva, partículas, livro em 3D girando, títulos que "carregam", bordas de neon que
+   correm. Quem pede menos movimento vê tudo parado.
+   >>> Os textos marcados com data-trocar são provisórios: trocar quando ela mandar. <<< */
+:root {
+  --fundo: #05060A; --painel: rgba(18, 21, 28, .62); --borda: rgba(200, 242, 107, .16); --linha: rgba(243, 244, 240, .08);
+  --texto: #F3F4F0; --suave: #9CA1AB; --limao: #C8F26B; --ciano: #7CF3E5;
+  --f-titulo: "Bricolage Grotesque", system-ui, sans-serif; --f-mono: "Space Mono", ui-monospace, monospace; --f-serif: "Instrument Serif", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.55 var(--f-titulo); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--limao); }
+:focus-visible { outline: 2px solid var(--limao); outline-offset: 3px; border-radius: 6px; }
+.miolo { width: min(1160px, 100% - 2 * max(20px, 4vw)); margin-inline: auto; }
+
+/* fundo: grade em perspectiva que anda + partículas + brilho */
+.cenario { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.cenario::before { content: ""; position: absolute; inset: -20% -10% 0; background: radial-gradient(60% 50% at 70% 20%, rgba(200, 242, 107, .14), transparent 70%), radial-gradient(40% 40% at 10% 60%, rgba(124, 243, 229, .08), transparent 70%); }
+.chao { position: absolute; left: -50%; right: -50%; bottom: -10%; height: 60%; transform: perspective(500px) rotateX(62deg); transform-origin: bottom; background-image: linear-gradient(rgba(200, 242, 107, .22) 1px, transparent 1px), linear-gradient(90deg, rgba(200, 242, 107, .22) 1px, transparent 1px); background-size: 60px 60px; animation: chao 3s linear infinite; -webkit-mask: linear-gradient(transparent, #000 60%); mask: linear-gradient(transparent, #000 60%); }
+@keyframes chao { to { background-position: 0 60px; } }
+#particulas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.varredura { position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 3px, rgba(0, 0, 0, .18) 3px 4px); opacity: .35; }
+
+/* topo */
+.topo { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(5, 6, 10, .55); border-bottom: 1px solid var(--linha); }
+.topo .miolo { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 14px; }
+.marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; letter-spacing: -.02em; }
+.marca i { width: 30px; height: 30px; border-radius: 8px; background: var(--limao); color: #0F1115; display: grid; place-items: center; font: 800 16px/1 var(--f-titulo); font-style: normal; }
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: .55em; padding: 16px 26px; border-radius: 999px; border: 0; cursor: pointer; text-decoration: none; font: 700 16px/1.1 var(--f-titulo); color: #05060A; background: var(--limao); position: relative; isolation: isolate; transition: transform .2s, box-shadow .3s; box-shadow: 0 0 0 1px rgba(200, 242, 107, .4), 0 12px 40px -10px rgba(200, 242, 107, .6); }
+.botao::after { content: ""; position: absolute; inset: -3px; z-index: -1; border-radius: inherit; background: conic-gradient(from var(--a, 0deg), transparent 0 70%, var(--ciano), var(--limao), transparent); filter: blur(6px); opacity: .8; animation: gira-borda 3s linear infinite; }
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes gira-borda { to { --a: 360deg; } }
+.botao:hover { transform: translateY(-2px); }
+.botao.pequeno { padding: 11px 18px; font-size: 14px; }
+.botao.vazado { background: transparent; color: var(--texto); box-shadow: 0 0 0 1px var(--linha); } .botao.vazado::after { display: none; }
+.chip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--borda); background: rgba(200, 242, 107, .06); font: 400 12px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--limao); }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--limao); box-shadow: 0 0 10px var(--limao); animation: pisca 1.4s ease-in-out infinite; }
+@keyframes pisca { 50% { opacity: .25; } }
+
+/* seções */
+section { min-height: calc(100svh - 64px); display: grid; align-content: center; padding-block: clamp(48px, 9vh, 96px); }
+.cab { display: grid; gap: 14px; max-width: 760px; margin-bottom: clamp(24px, 4vh, 44px); justify-items: start; }
+.cab h2 { font-size: clamp(32px, min(4.6vw, 7vh), 60px); }
+.cab p { color: var(--suave); font-size: clamp(16px, 1.5vw, 19px); }
+.revela { opacity: 0; transform: translateY(24px); filter: blur(6px); transition: opacity .8s, transform .9s cubic-bezier(.2, .8, .2, 1), filter .8s; transition-delay: calc(var(--i, 0) * 90ms); }
+.revela.ver { opacity: 1; transform: none; filter: none; }
+
+/* 1. abertura */
+.abre .miolo { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 5vw, 70px); align-items: center; }
+.abre h1 { font-size: clamp(44px, min(6.4vw, 10vh), 92px); margin-top: 22px; }
+.abre h1 .carrega { display: inline-block; background: linear-gradient(90deg, var(--texto) 0 var(--c, 100%), rgba(243, 244, 240, .15) var(--c, 100%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.abre .sub { margin-top: 20px; color: var(--suave); font-size: clamp(17px, 1.7vw, 20px); max-width: 30em; }
+.compra { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; }
+.preco { display: grid; gap: 4px; }
+.preco small { font: 400 11px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--suave); }
+.preco b { font: 800 clamp(38px, 4vw, 52px)/1 var(--f-titulo); letter-spacing: -.04em; text-shadow: 0 0 30px rgba(200, 242, 107, .35); }
+.preco b span { font-size: .45em; color: var(--suave); margin-right: 6px; letter-spacing: 0; }
+.selos { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 18px; font: 400 12px/1 var(--f-mono); color: var(--suave); letter-spacing: .06em; }
+.selos span::before { content: "◆ "; color: var(--limao); }
+
+/* livro 3D */
+.palco-livro { position: relative; height: clamp(380px, 60vh, 560px); perspective: 1600px; display: grid; overflow: hidden; place-items: center; }
+.anel { position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(200, 242, 107, .22); transform: rotateX(72deg); animation: orbita 9s linear infinite; }
+.anel.dois { width: 96%; border-color: rgba(124, 243, 229, .15); animation-duration: 14s; animation-direction: reverse; }
+.anel::after { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--limao); box-shadow: 0 0 16px var(--limao); }
+@keyframes orbita { to { transform: rotateX(72deg) rotateZ(360deg); } }
+.livro { --l: clamp(220px, 26vw, 300px); position: relative; width: var(--l); aspect-ratio: 2 / 3; transform-style: preserve-3d; animation: flutua-livro 8s ease-in-out infinite; }
+@keyframes flutua-livro { 0%, 100% { transform: rotateY(-28deg) rotateX(8deg) translateY(0); } 50% { transform: rotateY(-12deg) rotateX(4deg) translateY(-14px); } }
+.livro > div { position: absolute; }
+.capa { inset: 0; border-radius: 4px 12px 12px 4px; overflow: hidden; transform: translateZ(18px); background: radial-gradient(120% 80% at 80% 0%, rgba(200, 242, 107, .35), transparent 60%), linear-gradient(160deg, #1A1E26, #07080C 70%); box-shadow: 0 0 0 1px rgba(200, 242, 107, .35), 0 40px 90px -30px rgba(0, 0, 0, .9), 0 0 60px -10px rgba(200, 242, 107, .35); padding: 22px; display: grid; align-content: space-between; }
+.capa::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .16) 45%, transparent 55%); transform: translateX(-100%); animation: reflexo 4.5s ease-in-out infinite; }
+@keyframes reflexo { 60%, 100% { transform: translateX(100%); } }
+.capa .grade { position: absolute; inset: 0; background-image: linear-gradient(rgba(200, 242, 107, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(200, 242, 107, .08) 1px, transparent 1px); background-size: 22px 22px; -webkit-mask: linear-gradient(transparent, #000); mask: linear-gradient(transparent, #000); }
+.capa small { position: relative; font: 400 10px/1.3 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--limao); }
+.capa h3 { position: relative; font-size: calc(var(--l) * .13); line-height: .98; }
+.capa h3 em { display: block; }
+.capa .autora { position: relative; display: flex; align-items: center; gap: 8px; font: 600 12px/1 var(--f-titulo); }
+.capa .autora i { width: 22px; height: 22px; border-radius: 6px; background: var(--limao); color: #05060A; display: grid; place-items: center; font: 800 12px/1 var(--f-titulo); font-style: normal; }
+.lombada { top: 0; bottom: 0; left: 0; width: 36px; transform: rotateY(-90deg) translateZ(18px) translateX(-18px); transform-origin: left; background: linear-gradient(90deg, #0B0D12, #1C2029); border-radius: 4px 0 0 4px; }
+.miolo-papel { top: 6px; bottom: 6px; right: 0; width: 34px; transform: rotateY(90deg) translateZ(calc(var(--l) - 20px)); transform-origin: left; background: repeating-linear-gradient(90deg, #E9EBE3 0 1px, #D7DACF 1px 2px); }
+.costas { inset: 0; transform: translateZ(-18px) rotateY(180deg); background: #0B0D12; border-radius: 12px 4px 4px 12px; }
+.chao-livro { position: absolute; bottom: 8%; width: 60%; height: 30px; border-radius: 50%; background: radial-gradient(rgba(200, 242, 107, .45), transparent 70%); filter: blur(12px); animation: sombra 8s ease-in-out infinite; }
+@keyframes sombra { 50% { transform: scale(.85); opacity: .7; } }
+.dado { position: absolute; z-index: 2; padding: 10px 14px; border-radius: 14px; background: var(--painel); border: 1px solid var(--borda); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font: 400 12px/1.3 var(--f-mono); color: var(--suave); animation: boia 5s ease-in-out infinite alternate; }
+.dado b { display: block; font: 800 20px/1.1 var(--f-titulo); color: var(--texto); }
+@keyframes boia { to { translate: 0 -12px; } }
+
+/* 2. dentro do ebook */
+.capitulos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; counter-reset: cap; }
+.capitulos li { position: relative; padding: 22px; border-radius: 20px; background: var(--painel); border: 1px solid var(--linha); overflow: hidden; counter-increment: cap; display: grid; gap: 10px; align-content: start; }
+.capitulos li::before { content: "0" counter(cap); font: 700 13px/1 var(--f-mono); color: var(--limao); letter-spacing: .1em; }
+.capitulos li::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: conic-gradient(from var(--a, 0deg), transparent 0 75%, var(--limao), transparent); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: gira-borda 5s linear infinite; animation-delay: calc(var(--i) * -.8s); pointer-events: none; }
+.capitulos b { font-size: 20px; letter-spacing: -.02em; }
+.capitulos p { color: var(--suave); font-size: 15px; }
+
+/* 3. para quem é + autora */
+.duas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: center; }
+.para { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.para li { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 16px; background: var(--painel); border: 1px solid var(--linha); }
+.para li::before { content: "→"; flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(200, 242, 107, .12); color: var(--limao); font-weight: 800; }
+.autora-card { position: relative; padding: 26px; border-radius: 24px; background: var(--painel); border: 1px solid var(--borda); display: grid; gap: 16px; }
+.autora-card img { width: 84px; height: 84px; border-radius: 20px; object-fit: cover; object-position: 50% 25%; filter: grayscale(1) contrast(1.05); box-shadow: 0 0 0 2px var(--limao), 0 0 30px -6px var(--limao); }
+.autora-card b { font-size: 22px; } .autora-card p { color: var(--suave); font-size: 15.5px; }
+.autora-card a { font: 400 12px/1 var(--f-mono); color: var(--limao); text-decoration: none; letter-spacing: .08em; }
+
+/* 4. dúvidas + fim */
+.duvidas { display: grid; gap: 10px; max-width: 820px; }
+.duvidas details { border-radius: 16px; background: var(--painel); border: 1px solid var(--linha); padding: 0 20px; }
+.duvidas summary { cursor: pointer; list-style: none; padding: 18px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 12px; }
+.duvidas summary::-webkit-details-marker { display: none; }
+.duvidas summary::after { content: "+"; color: var(--limao); font: 700 20px/1 var(--f-mono); transition: transform .3s; }
+.duvidas details[open] summary::after { transform: rotate(45deg); }
+.duvidas details p { color: var(--suave); padding-bottom: 18px; font-size: 15.5px; }
+.fim { text-align: center; justify-items: center; }
+.fim .miolo { display: grid; justify-items: center; gap: 22px; }
+.fim h2 { font-size: clamp(36px, min(5.6vw, 8vh), 76px); max-width: 14ch; }
+.fim .compra { justify-content: center; margin-top: 0; }
+.rodape { border-top: 1px solid var(--linha); color: var(--suave); font-size: 14px; }
+.rodape .miolo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-block: 22px; }
+.rodape nav { display: flex; flex-wrap: wrap; gap: 4px 18px; } .rodape a { text-decoration: none; padding-block: 8px; } .rodape a:hover { color: var(--texto); }
+
+/* janela da compra e do resultado */
+.janela { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(3, 4, 7, .72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.janela.aberta { opacity: 1; pointer-events: auto; }
+.cx { position: relative; width: min(100%, 440px); padding: 28px; border-radius: 26px; background: linear-gradient(180deg, #11141B, #0A0C11); border: 1px solid var(--borda); box-shadow: 0 0 80px -20px rgba(200, 242, 107, .4); display: grid; gap: 16px; transform: translateY(16px) scale(.97); transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+.janela.aberta .cx { transform: none; }
+.cx h3 { font-size: 26px; } .cx p { color: var(--suave); font-size: 15px; }
+.cx label { display: grid; gap: 6px; font: 400 12px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--suave); }
+.cx input { font: 500 17px/1.2 var(--f-titulo); color: var(--texto); padding: 15px 16px; border-radius: 14px; border: 1px solid var(--linha); background: rgba(255, 255, 255, .03); outline: none; transition: border-color .2s, box-shadow .2s; }
+.cx input:focus { border-color: var(--limao); box-shadow: 0 0 0 4px rgba(200, 242, 107, .15); }
+.cx .botao { width: 100%; }
+.fechar { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--linha); background: transparent; color: var(--suave); cursor: pointer; font-size: 18px; }
+.erro { color: #FCA5A5; font-size: 14px; min-height: 1em; }
+.seguro { display: flex; align-items: center; gap: 8px; justify-content: center; font: 400 11.5px/1.3 var(--f-mono); color: var(--suave); }
+.radar { width: 74px; height: 74px; margin: 4px auto; border-radius: 50%; border: 1px solid var(--borda); position: relative; overflow: hidden; }
+.radar::before { content: ""; position: absolute; inset: 0; background: conic-gradient(from 0deg, transparent 0 75%, rgba(200, 242, 107, .7)); animation: gira 1.6s linear infinite; }
+.radar::after { content: ""; position: absolute; inset: 30px; border-radius: 50%; background: var(--limao); box-shadow: 0 0 14px var(--limao); }
+@keyframes gira { to { transform: rotate(360deg); } }
+.ok-grande { width: 74px; height: 74px; margin: 4px auto; border-radius: 50%; display: grid; place-items: center; background: var(--limao); color: #05060A; font: 800 36px/1 var(--f-titulo); box-shadow: 0 0 40px rgba(200, 242, 107, .6); animation: estoura .6s cubic-bezier(.2, .9, .3, 1.5); }
+@keyframes estoura { from { transform: scale(.3); opacity: 0; } }
+.centro { text-align: center; }
+
+@media (max-width: 860px) {
+  section { min-height: 0; padding-block: 44px; }
+  .abre { padding-top: 24px; }
+  .abre .miolo, .duas { grid-template-columns: 1fr; }
+  .palco-livro { height: 340px; order: -1; margin-bottom: -10px; }
+  .abre h1 { font-size: clamp(38px, 10.5vw, 52px); margin-top: 14px; }
+  .compra { margin-top: 22px; } .compra .botao { flex: 1 1 100%; }
+  .capitulos { grid-template-columns: 1fr 1fr; gap: 10px; } .capitulos li { padding: 16px; } .capitulos p { display: none; } .capitulos b { font-size: 16px; }
+  .dado { display: none; }
+  .topo .botao span.longo { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .revela { opacity: 1; transform: none; filter: none; }
+}
+</style>
+</head>
+<body>
+<div class="cenario" aria-hidden="true"><canvas id="particulas"></canvas><div class="chao"></div><div class="varredura"></div></div>
+
+<header class="topo">
+  <div class="miolo">
+    <a class="marca" href="/"><i>L.</i>Lorena Bragança</a>
+    <button class="botao pequeno" type="button" data-comprar><span class="longo">Comprar o ebook</span><span>→</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="abre">
+    <div class="miolo">
+      <div>
+        <span class="chip revela">Ebook · acesso imediato</span>
+        <h1 class="revela" style="--i:1"><span class="carrega" id="titulo" data-trocar>Título do ebook</span> <em data-trocar>com a promessa aqui.</em></h1>
+        <p class="sub revela" style="--i:2" data-trocar>Uma frase que diga para quem é e o que a pessoa vai conseguir fazer depois de ler. Eu troco quando você me mandar o conteúdo.</p>
+        <div class="compra revela" style="--i:3">
+          <div class="preco"><small>Investimento</small><b><span>R$</span><span id="preco" style="font-size:inherit;color:inherit;margin:0;letter-spacing:inherit">47</span></b></div>
+          <button class="botao" type="button" data-comprar>Quero o ebook agora →</button>
+        </div>
+        <div class="selos revela" style="--i:4"><span>Pix, cartão ou boleto</span><span>Pagamento pelo Mercado Pago</span><span>Download na hora</span></div>
+      </div>
+      <div class="palco-livro" aria-hidden="true">
+        <div class="anel"></div><div class="anel dois"></div>
+        <div class="livro">
+          <div class="costas"></div><div class="lombada"></div><div class="miolo-papel"></div>
+          <div class="capa"><div class="grade"></div><small>Ebook · 2026</small><h3 data-trocar>Título do <em>ebook</em></h3><span class="autora"><i>L.</i>Lorena Bragança</span></div>
+        </div>
+        <div class="chao-livro"></div>
+        <div class="dado" style="top:12%;left:0"><b data-trocar>00</b>capítulos</div>
+        <div class="dado" style="bottom:18%;right:0;animation-delay:-2.5s"><b>PDF</b>no seu aparelho</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dentro">
+    <div class="miolo">
+      <div class="cab revela"><span class="chip">Dentro do ebook</span><h2>O que você vai <em>aprender.</em></h2></div>
+      <ul class="capitulos">
+        <li class="revela" style="--i:0"><b data-trocar>Capítulo um</b><p data-trocar>O que este capítulo ensina, em uma frase.</p></li>
+        <li class="revela" style="--i:1"><b data-trocar>Capítulo dois</b><p data-trocar>O que este capítulo ensina, em uma frase.</p></li>
+        <li class="revela" style="--i:2"><b data-trocar>Capítulo três</b><p data-trocar>O que este capítulo ensina, em uma frase.</p></li>
+        <li class="revela" style="--i:3"><b data-trocar>Capítulo quatro</b><p data-trocar>O que este capítulo ensina, em uma frase.</p></li>
+        <li class="revela" style="--i:4"><b data-trocar>Capítulo cinco</b><p data-trocar>O que este capítulo ensina, em uma frase.</p></li>
+        <li class="revela" style="--i:5"><b data-trocar>Capítulo seis</b><p data-trocar>O que este capítulo ensina, em uma frase.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="miolo duas">
+      <div>
+        <div class="cab revela"><span class="chip">Para quem é</span><h2>Feito para <em>você que…</em></h2></div>
+        <ul class="para">
+          <li class="revela" style="--i:0" data-trocar>Primeiro tipo de pessoa para quem o ebook foi feito.</li>
+          <li class="revela" style="--i:1" data-trocar>Segundo tipo de pessoa para quem o ebook foi feito.</li>
+          <li class="revela" style="--i:2" data-trocar>Terceiro tipo de pessoa para quem o ebook foi feito.</li>
+        </ul>
+      </div>
+      <div class="autora-card revela" style="--i:2">
+        <img src="/foto.jpg" width="402" height="467" alt="Lorena Bragança" loading="lazy">
+        <b>Oi, eu sou a Lorena.</b>
+        <p>Eu construo ferramentas, sites e sistemas de gestão para pequenos negócios. Neste ebook eu reuni o que aprendi na prática.</p>
+        <a href="https://instagram.com/lo_braganca" target="_blank" rel="noopener">@lo_braganca ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="miolo">
+      <div class="cab revela"><span class="chip">Dúvidas</span><h2>Antes de <em>comprar.</em></h2></div>
+      <div class="duvidas">
+        <details class="revela" style="--i:0"><summary>Como eu recebo o ebook?</summary><p>Assim que o pagamento é aprovado, esta página mostra o botão para baixar o PDF. Pelo Pix isso leva poucos segundos.</p></details>
+        <details class="revela" style="--i:1"><summary>O pagamento é seguro?</summary><p>Sim. Você paga no ambiente do Mercado Pago, e os dados do seu cartão não passam por este site.</p></details>
+        <details class="revela" style="--i:2"><summary>Quais formas de pagamento?</summary><p>Pix, cartão de crédito ou boleto, conforme o Mercado Pago oferecer na hora da compra. O boleto só libera o ebook depois de compensado.</p></details>
+        <details class="revela" style="--i:3"><summary>Posso ler no celular?</summary><p>Pode. É um PDF: abre no celular, no tablet e no computador.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="fim">
+    <div class="miolo">
+      <span class="chip revela">Acesso imediato</span>
+      <h2 class="revela" style="--i:1">Comece <em>hoje.</em></h2>
+      <div class="compra revela" style="--i:2">
+        <div class="preco"><small>Investimento</small><b><span>R$</span><span class="preco-2" style="font-size:inherit;color:inherit;margin:0;letter-spacing:inherit">47</span></b></div>
+        <button class="botao" type="button" data-comprar>Quero o ebook agora →</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape"><div class="miolo"><span>© 2026 Lorena Bragança</span><nav><a href="/">Início</a><a href="/privacidade/">Privacidade</a><a href="https://wa.me/5531971473162" target="_blank" rel="noopener">WhatsApp</a></nav></div></footer>
+
+<!-- janela: compra -->
+<div class="janela" id="j-compra" role="dialog" aria-modal="true" aria-labelledby="j-compra-t">
+  <form class="cx" id="f-compra" novalidate>
+    <button class="fechar" type="button" data-fechar aria-label="Fechar">✕</button>
+    <h3 id="j-compra-t">Quase lá.</h3>
+    <p>Para onde eu mando o ebook se você precisar baixar de novo?</p>
+    <label>Seu nome<input name="nome" autocomplete="name" required maxlength="80"></label>
+    <label>Seu e-mail<input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120"></label>
+    <div class="erro" id="f-erro" role="alert"></div>
+    <button class="botao" type="submit" id="f-ir">Ir para o pagamento →</button>
+    <div class="seguro">🔒 Você paga no ambiente seguro do Mercado Pago</div>
+  </form>
+</div>
+<!-- janela: volta do Mercado Pago -->
+<div class="janela" id="j-volta" role="dialog" aria-modal="true" aria-live="polite"><div class="cx centro" id="volta-cx"></div></div>
+
+<script>
+(() => {
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s) => document.querySelector(s);
+  const brl = (v) => Number(v).toLocaleString("pt-BR", { minimumFractionDigits: Number(v) % 1 ? 2 : 0, maximumFractionDigits: 2 });
+
+  // aparece ao rolar
+  if ("IntersectionObserver" in window && !calmo) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("ver"); io.unobserve(e.target); } }), { threshold: .12 });
+    document.querySelectorAll(".revela").forEach((e) => io.observe(e));
+  } else document.querySelectorAll(".revela").forEach((e) => e.classList.add("ver"));
+
+  // o título "carrega" da esquerda para a direita
+  const t = $("#titulo");
+  if (t && !calmo) { let c = 0; const passo = () => { c = Math.min(100, c + 2.2); t.style.setProperty("--c", c + "%"); if (c < 100) requestAnimationFrame(passo); }; t.style.setProperty("--c", "0%"); setTimeout(passo, 500); }
+
+  // partículas
+  const cv = $("#particulas");
+  if (cv && !calmo) {
+    const ctx = cv.getContext("2d"); let w, h, ps = [];
+    const tamanho = () => { w = cv.width = innerWidth; h = cv.height = innerHeight; ps = Array.from({ length: Math.min(70, Math.round(w / 18)) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.6 + .4, v: Math.random() * .35 + .1, a: Math.random() * .6 + .2 })); };
+    tamanho(); addEventListener("resize", tamanho);
+    const quadro = () => { if (!document.hidden) { ctx.clearRect(0, 0, w, h); for (const p of ps) { p.y -= p.v; if (p.y < -5) { p.y = h + 5; p.x = Math.random() * w; } ctx.globalAlpha = p.a; ctx.fillStyle = "#C8F26B"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); } } requestAnimationFrame(quadro); };
+    quadro();
+  }
+
+  // preço e título vêm da função (um lugar só)
+  fetch("/api/ebook?acao=info").then((r) => r.ok ? r.json() : null).then((d) => {
+    if (!d) return;
+    document.querySelectorAll("#preco, .preco-2").forEach((e) => e.textContent = brl(d.preco));
+  }).catch(() => {});
+
+  // compra
+  const jc = $("#j-compra"), f = $("#f-compra"), erro = $("#f-erro"), ir = $("#f-ir");
+  const abrir = (j) => { j.classList.add("aberta"); setTimeout(() => j.querySelector("input,button:not(.fechar)")?.focus(), 50); };
+  const fechar = (j) => j.classList.remove("aberta");
+  document.querySelectorAll("[data-comprar]").forEach((b) => b.addEventListener("click", () => abrir(jc)));
+  jc.addEventListener("click", (e) => { if (e.target === jc || e.target.closest("[data-fechar]")) fechar(jc); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".janela.aberta").forEach(fechar); });
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault(); erro.textContent = "";
+    const nome = f.nome.value.trim(), email = f.email.value.trim();
+    if (nome.length < 2) { erro.textContent = "Escreva o seu nome."; return f.nome.focus(); }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { erro.textContent = "Confira o seu e-mail."; return f.email.focus(); }
+    ir.disabled = true; ir.textContent = "Abrindo o pagamento…";
+    try {
+      const r = await fetch("/api/ebook?acao=comprar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nome, email }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.checkout) throw new Error(d.erro || "Não consegui abrir o pagamento agora.");
+      try { localStorage.setItem("ebook-pedido", d.pedido); } catch {}
+      location.href = d.checkout;
+    } catch (x) { erro.textContent = x.message; ir.disabled = false; ir.textContent = "Ir para o pagamento →"; }
+  });
+
+  // volta do Mercado Pago: ?pedido=…  (e &falhou=1 quando não pagou)
+  const q = new URLSearchParams(location.search);
+  const pedido = q.get("pedido");
+  if (!pedido) return;
+  const jv = $("#j-volta"), cx = $("#volta-cx");
+  const tela = (html) => { cx.innerHTML = html; jv.classList.add("aberta"); };
+  const fecharVolta = `<button class="fechar" type="button" aria-label="Fechar" onclick="document.getElementById('j-volta').classList.remove('aberta')">✕</button>`;
+  if (q.get("falhou")) {
+    tela(`${fecharVolta}<h3>O pagamento não foi concluído.</h3><p>Nada foi cobrado. Pode tentar de novo quando quiser.</p><button class="botao" type="button" onclick="document.getElementById('j-volta').classList.remove('aberta');document.querySelector('[data-comprar]').click()">Tentar de novo</button>`);
+    return;
+  }
+  const baixar = `/api/ebook?acao=baixar&pedido=${encodeURIComponent(pedido)}`;
+  let tentativas = 0;
+  const conferir = async () => {
+    tentativas++;
+    try {
+      const r = await fetch(`/api/ebook?acao=situacao&pedido=${encodeURIComponent(pedido)}`, { cache: "no-store" });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.pago) {
+        tela(`${fecharVolta}<div class="ok-grande">✓</div><h3>Pagamento confirmado${d.nome ? ", " + d.nome.replace(/[<>&"]/g, "") : ""}!</h3><p>O seu ebook está pronto. Guarde esta página: o botão funciona de novo se precisar.</p><a class="botao" href="${baixar}">Baixar o ebook ↓</a>`);
+        return;
+      }
+      if (r.status === 404) { tela(`${fecharVolta}<h3>Não achei esse pedido.</h3><p>Se você pagou, me chama no WhatsApp que eu resolvo.</p><a class="botao" href="https://wa.me/5531971473162" target="_blank" rel="noopener">Falar no WhatsApp</a>`); return; }
+      const pendente = d.status === "pending" || d.status === "in_process";
+      tela(`<div class="radar"></div><h3>Confirmando o pagamento…</h3><p>${pendente ? "O Mercado Pago ainda está processando. Boleto pode levar até 2 dias úteis; você pode fechar esta página e voltar por este mesmo endereço." : "Isso leva alguns segundos."}</p>`);
+    } catch { tela(`<div class="radar"></div><h3>Confirmando o pagamento…</h3><p>A conexão oscilou. Tentando de novo.</p>`); }
+    setTimeout(conferir, tentativas < 20 ? 3000 : 15000);
+  };
+  tela(`<div class="radar"></div><h3>Confirmando o pagamento…</h3><p>Isso leva alguns segundos.</p>`);
+  conferir();
+})();
+</script>
+</body>
+</html>
