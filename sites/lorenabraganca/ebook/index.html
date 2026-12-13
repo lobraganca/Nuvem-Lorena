@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ebook · Lorena Bragança</title>
+<title>Muse da Meta na prática · Ebook · Lorena Bragança</title>
 <!-- 13/12: fora do Google até ela mandar o conteúdo de verdade (nome, capítulos, capa). -->
 <meta name="robots" content="noindex">
-<meta name="description" content="O ebook da Lorena Bragança. Pagamento seguro pelo Mercado Pago e download na hora.">
+<!-- 13/12: continua fora do Google até a venda ser ligada (chave do Mercado Pago) e o PDF entrar. -->
+<meta name="description" content="O guia prático, em português, para colocar o Muse, o agente de IA da Meta, para trabalhar por você. R$ 12,90, download na hora.">
 <meta name="theme-color" content="#05060A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icone-180.png">
@@ -176,10 +177,127 @@ section { min-height: calc(100svh - 64px); display: grid; align-content: center;
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .revela { opacity: 1; transform: none; filter: none; }
 }
+
+/* ===== 13/12, segunda volta: "mais futurista" e o robozinho por toda a página ===== */
+.sol { position: absolute; left: 50%; bottom: 34%; width: min(70vw, 720px); aspect-ratio: 1; translate: -50% 50%; border-radius: 50%;
+  background: linear-gradient(180deg, rgba(200, 242, 107, .55), rgba(124, 243, 229, .12) 60%, transparent 70%);
+  -webkit-mask: repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 20px), linear-gradient(#000 0 50%, transparent 50%); -webkit-mask-composite: source-in; mask: repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 20px); filter: blur(.5px); opacity: .5; }
+.feixe { position: absolute; left: 0; right: 0; height: 120px; top: -120px; background: linear-gradient(transparent, rgba(200, 242, 107, .07), transparent); animation: feixe 7s linear infinite; }
+@keyframes feixe { to { top: 110%; } }
+.voa { position: absolute; width: 46px; height: 58px; opacity: .55; filter: drop-shadow(0 0 10px rgba(200, 242, 107, .5)); }
+.voa.v1 { top: 18%; left: -60px; animation: voa 26s linear infinite; }
+.voa.v2 { top: 62%; left: -60px; width: 30px; height: 38px; opacity: .35; animation: voa 38s linear infinite -14s; }
+.voa.v3 { top: 40%; left: -60px; width: 36px; height: 45px; opacity: .45; animation: voa 31s linear infinite -24s reverse; }
+@keyframes voa { 0% { transform: translateX(0) translateY(0) rotate(-6deg); } 25% { transform: translateX(28vw) translateY(-30px) rotate(6deg); } 50% { transform: translateX(56vw) translateY(10px) rotate(-4deg); } 75% { transform: translateX(84vw) translateY(-24px) rotate(5deg); } 100% { transform: translateX(calc(100vw + 120px)) translateY(0) rotate(-6deg); } }
+.luz-cursor { position: fixed; z-index: 0; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%; pointer-events: none; background: radial-gradient(rgba(200, 242, 107, .09), transparent 65%); transition: opacity .4s; opacity: 0; }
+main, .rodape, .topo { position: relative; z-index: 1; }
+
+/* título holográfico com falha (glitch) de vez em quando */
+.holo { position: relative; display: inline-block; background: linear-gradient(100deg, #C8F26B, #7CF3E5 40%, #F3F4F0 55%, #C8F26B 80%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: holo 4s linear infinite; }
+@keyframes holo { to { background-position: -220% 0; } }
+.holo::before, .holo::after { content: attr(data-glitch); position: absolute; inset: 0; color: var(--limao); -webkit-text-fill-color: currentColor; opacity: 0; }
+.holo::before { color: #7CF3E5; animation: glitch 5s steps(1) infinite; }
+.holo::after { color: #FF5FA2; animation: glitch 5s steps(1) infinite .08s; }
+@keyframes glitch { 0%, 92%, 100% { opacity: 0; transform: none; clip-path: none; } 93% { opacity: .9; transform: translate(-4px, 1px); clip-path: inset(10% 0 55% 0); } 95% { opacity: .9; transform: translate(4px, -2px); clip-path: inset(55% 0 12% 0); } 97% { opacity: .7; transform: translate(-2px, 0); clip-path: inset(30% 0 40% 0); } }
+.abre h1 .carrega { background: none; color: var(--texto); }
+.capa-muse { display: block; font: 800 calc(var(--l) * .2)/1 var(--f-titulo); letter-spacing: -.02em; background: linear-gradient(100deg, #C8F26B, #7CF3E5, #C8F26B); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: holo 4s linear infinite; }
+
+/* terminal que digita */
+.terminal { margin-top: 18px; display: flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; padding: 11px 16px; border-radius: 12px; border: 1px solid var(--borda); background: rgba(5, 6, 10, .7); font: 400 14px/1.3 var(--f-mono); color: #D9F99D; box-shadow: inset 0 0 20px rgba(200, 242, 107, .06); }
+.terminal .prompt { color: var(--ciano); }
+.terminal .cursor { width: 8px; height: 17px; background: var(--limao); animation: pisca 1s steps(1) infinite; }
+
+/* moldura de painel (cantos) nas seções */
+section > .miolo { position: relative; }
+section:not(.abre) > .miolo::before, section:not(.abre) > .miolo::after { content: ""; position: absolute; width: 34px; height: 34px; border: 2px solid rgba(200, 242, 107, .45); pointer-events: none; }
+section:not(.abre) > .miolo::before { top: -14px; left: -14px; border-right: 0; border-bottom: 0; border-radius: 10px 0 0 0; }
+section:not(.abre) > .miolo::after { bottom: -14px; right: -14px; border-left: 0; border-top: 0; border-radius: 0 0 10px 0; }
+
+/* cartões que inclinam com o mouse */
+.tilt { transform-style: preserve-3d; transition: transform .25s ease, opacity .8s, filter .8s; }
+.tilt.ver { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.tilt:hover { border-color: rgba(200, 242, 107, .4); }
+
+/* os robôs */
+.robo-heroi { position: absolute; z-index: 3; right: 2%; bottom: 10%; width: clamp(90px, 10vw, 130px); filter: drop-shadow(0 0 18px rgba(200, 242, 107, .45)); animation: robo-boia 3.2s ease-in-out infinite alternate; }
+@keyframes robo-boia { to { translate: 0 -16px; } }
+.balao-robo { position: absolute; z-index: 3; right: clamp(84px, 11vw, 140px); bottom: calc(10% + clamp(80px, 9vw, 118px)); max-width: 190px; padding: 10px 13px; border-radius: 14px 14px 4px 14px; background: var(--limao); color: #05060A; font: 700 13px/1.3 var(--f-titulo); box-shadow: 0 10px 30px -10px rgba(200, 242, 107, .7); animation: balao-entra 1s cubic-bezier(.2, .9, .3, 1.4) 1.4s both, robo-boia 3.2s ease-in-out 2.4s infinite alternate; }
+@keyframes balao-entra { from { opacity: 0; transform: scale(.4) translateY(20px); } }
+.robo-solto { position: absolute; width: 74px; height: 92px; filter: drop-shadow(0 0 14px rgba(200, 242, 107, .4)); pointer-events: none; }
+.espia-dir { right: -8px; top: -10px; animation: espia-d 5s ease-in-out infinite; }
+@keyframes espia-d { 0%, 100% { transform: translateX(60px) rotate(18deg); opacity: 0; } 20%, 70% { transform: translateX(0) rotate(-8deg); opacity: 1; } }
+.espia-esq { left: auto; right: 4%; top: 0; animation: robo-boia 2.8s ease-in-out infinite alternate; }
+.no-cartao { top: -54px; right: 18px; width: 64px; height: 80px; animation: robo-boia 2.6s ease-in-out infinite alternate; }
+.robo-sentado { position: absolute; top: -34px; right: 14px; width: 44px; height: 55px; filter: drop-shadow(0 0 10px rgba(200, 242, 107, .5)); }
+.capitulos li { overflow: visible; }
+.trio { display: flex; gap: 14px; align-items: flex-end; }
+.trio svg { width: 58px; height: 72px; filter: drop-shadow(0 0 14px rgba(200, 242, 107, .45)); animation: pula 1.6s ease-in-out infinite; }
+.trio svg:nth-child(2) { width: 76px; height: 94px; animation-delay: -.5s; } .trio svg:nth-child(3) { animation-delay: -1s; }
+@keyframes pula { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-18px); } }
+.robo-janela { position: absolute; top: -52px; left: 50%; margin-left: -32px; width: 64px; height: 80px; filter: drop-shadow(0 0 14px rgba(200, 242, 107, .5)); animation: robo-boia 2.4s ease-in-out infinite alternate; }
+.robo-festa { width: 80px; height: 100px; margin: -6px auto -14px; filter: drop-shadow(0 0 16px rgba(200, 242, 107, .6)); animation: pula 1s ease-in-out infinite; }
+.robo-rodape { width: 26px; height: 32px; vertical-align: middle; margin-right: 10px; }
+.rodape .miolo > span { display: flex; align-items: center; max-width: 760px; }
+@media (max-width: 860px) {
+  .robo-heroi { width: 84px; right: 4%; bottom: 4%; }
+  .balao-robo { right: 90px; bottom: calc(4% + 70px); font-size: 12px; max-width: 160px; }
+  .espia-dir { width: 56px; height: 70px; }
+  .terminal { font-size: 12.5px; }
+  .sol { bottom: 30%; width: 120vw; }
+  section:not(.abre) > .miolo::before, section:not(.abre) > .miolo::after { display: none; }
+  .voa.v1 { width: 34px; height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) { .holo::before, .holo::after, .feixe, .voa, .luz-cursor { display: none; } }
+
+/* o robô do topo fica do lado esquerdo do livro, com o balão por cima, sem cobrir a capa */
+@media (min-width: 861px) {
+  .robo-heroi { right: auto; left: 0; bottom: 6%; }
+  .balao-robo { right: auto; left: 0; bottom: calc(6% + clamp(110px, 12vw, 150px)); border-radius: 14px 14px 14px 4px; }
+}
+@media (max-width: 860px) {
+  .robo-heroi { right: auto; left: 2%; bottom: 2%; width: 74px; }
+  .balao-robo { right: auto; left: 2%; bottom: calc(2% + 96px); border-radius: 14px 14px 14px 4px; }
+}
+@media (min-width: 861px) { .palco-livro .livro { margin-left: 34%; } .balao-robo { max-width: 160px; } .palco-livro .dado[style*="right"] { right: -2%; } }
 </style>
 </head>
 <body>
-<div class="cenario" aria-hidden="true"><canvas id="particulas"></canvas><div class="chao"></div><div class="varredura"></div></div>
+<!-- 13/12: "quero que tenha o boneco espalhado por toda a página". O boneco é um robozinho
+     ORIGINAL da página (não é o mascote da Meta, que é personagem deles e não pode ser copiado). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="robo" viewBox="0 0 100 124">
+    <ellipse cx="50" cy="118" rx="22" ry="4.5" fill="#C8F26B" opacity=".35"><animate attributeName="rx" values="22;15;22" dur="2.6s" repeatCount="indefinite"/></ellipse>
+    <line x1="50" y1="15" x2="50" y2="5" stroke="#C8F26B" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="50" cy="5" r="4.5" fill="#C8F26B"><animate attributeName="opacity" values="1;.25;1" dur="1.4s" repeatCount="indefinite"/></circle>
+    <circle cx="14" cy="42" r="6" fill="#232835" stroke="#C8F26B" stroke-opacity=".5" stroke-width="1.5"/><circle cx="86" cy="42" r="6" fill="#232835" stroke="#C8F26B" stroke-opacity=".5" stroke-width="1.5"/>
+    <rect x="14" y="15" width="72" height="54" rx="20" fill="#161A22" stroke="#C8F26B" stroke-width="2"/>
+    <rect x="22" y="26" width="56" height="30" rx="15" fill="#05060A"/>
+    <rect x="31" y="33" width="11" height="14" rx="5.5" fill="#C8F26B"><animate attributeName="height" values="14;14;2;14" keyTimes="0;.9;.95;1" dur="3.8s" repeatCount="indefinite"/><animate attributeName="y" values="33;33;39;33" keyTimes="0;.9;.95;1" dur="3.8s" repeatCount="indefinite"/></rect>
+    <rect x="58" y="33" width="11" height="14" rx="5.5" fill="#C8F26B"><animate attributeName="height" values="14;14;2;14" keyTimes="0;.9;.95;1" dur="3.8s" repeatCount="indefinite"/><animate attributeName="y" values="33;33;39;33" keyTimes="0;.9;.95;1" dur="3.8s" repeatCount="indefinite"/></rect>
+    <path d="M44 51q6 3.5 12 0" fill="none" stroke="#7CF3E5" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    <rect x="16" y="76" width="10" height="22" rx="5" fill="#232835" stroke="#C8F26B" stroke-opacity=".5" stroke-width="1.5" transform="rotate(12 21 78)"/>
+    <rect x="74" y="76" width="10" height="22" rx="5" fill="#232835" stroke="#C8F26B" stroke-opacity=".5" stroke-width="1.5" transform="rotate(-12 79 78)"/>
+    <rect x="28" y="72" width="44" height="34" rx="15" fill="#161A22" stroke="#C8F26B" stroke-opacity=".7" stroke-width="2"/>
+    <circle cx="50" cy="88" r="6" fill="#C8F26B"><animate attributeName="r" values="5;7;5" dur="1.8s" repeatCount="indefinite"/></circle>
+  </symbol>
+  <symbol id="robo-acena" viewBox="0 0 100 124">
+    <ellipse cx="50" cy="118" rx="22" ry="4.5" fill="#C8F26B" opacity=".35"><animate attributeName="rx" values="22;15;22" dur="2.6s" repeatCount="indefinite"/></ellipse>
+    <line x1="50" y1="15" x2="50" y2="5" stroke="#C8F26B" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="50" cy="5" r="4.5" fill="#C8F26B"><animate attributeName="opacity" values="1;.25;1" dur="1.4s" repeatCount="indefinite"/></circle>
+    <circle cx="14" cy="42" r="6" fill="#232835" stroke="#C8F26B" stroke-opacity=".5" stroke-width="1.5"/><circle cx="86" cy="42" r="6" fill="#232835" stroke="#C8F26B" stroke-opacity=".5" stroke-width="1.5"/>
+    <rect x="14" y="15" width="72" height="54" rx="20" fill="#161A22" stroke="#C8F26B" stroke-width="2"/>
+    <rect x="22" y="26" width="56" height="30" rx="15" fill="#05060A"/>
+    <rect x="31" y="33" width="11" height="14" rx="5.5" fill="#C8F26B"><animate attributeName="height" values="14;14;2;14" keyTimes="0;.9;.95;1" dur="3.8s" repeatCount="indefinite"/><animate attributeName="y" values="33;33;39;33" keyTimes="0;.9;.95;1" dur="3.8s" repeatCount="indefinite"/></rect>
+    <rect x="58" y="33" width="11" height="14" rx="5.5" fill="#C8F26B"><animate attributeName="height" values="14;14;2;14" keyTimes="0;.9;.95;1" dur="3.8s" repeatCount="indefinite"/><animate attributeName="y" values="33;33;39;33" keyTimes="0;.9;.95;1" dur="3.8s" repeatCount="indefinite"/></rect>
+    <path d="M44 51q6 3.5 12 0" fill="none" stroke="#7CF3E5" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    <rect x="16" y="76" width="10" height="22" rx="5" fill="#232835" stroke="#C8F26B" stroke-opacity=".5" stroke-width="1.5" transform="rotate(12 21 78)"/>
+    <g><rect x="74" y="60" width="10" height="22" rx="5" fill="#232835" stroke="#C8F26B" stroke-opacity=".5" stroke-width="1.5"/><animateTransform attributeName="transform" type="rotate" values="-10 79 80;-50 79 80;-10 79 80" dur="1.1s" repeatCount="indefinite"/></g>
+    <rect x="28" y="72" width="44" height="34" rx="15" fill="#161A22" stroke="#C8F26B" stroke-opacity=".7" stroke-width="2"/>
+    <circle cx="50" cy="88" r="6" fill="#C8F26B"><animate attributeName="r" values="5;7;5" dur="1.8s" repeatCount="indefinite"/></circle>
+  </symbol>
+</svg>
+<div class="cenario" aria-hidden="true"><canvas id="particulas"></canvas><div class="sol"></div><div class="chao"></div><svg class="voa v1"><use href="#robo"/></svg><svg class="voa v2"><use href="#robo"/></svg><svg class="voa v3"><use href="#robo-acena"/></svg><div class="varredura"></div><div class="feixe"></div></div>
+<div class="luz-cursor" id="luz" aria-hidden="true"></div>
 
 <header class="topo">
   <div class="miolo">
@@ -192,24 +310,40 @@ section { min-height: calc(100svh - 64px); display: grid; align-content: center;
   <section class="abre">
     <div class="miolo">
       <div>
-        <span class="chip revela">Ebook · acesso imediato</span>
-        <h1 class="revela" style="--i:1"><span class="carrega" id="titulo" data-trocar>Título do ebook</span> <em data-trocar>com a promessa aqui.</em></h1>
-        <p class="sub revela" style="--i:2" data-trocar>Uma frase que diga para quem é e o que a pessoa vai conseguir fazer depois de ler. Eu troco quando você me mandar o conteúdo.</p>
-        <div class="compra revela" style="--i:3">
-          <div class="preco"><small>Investimento</small><b><span>R$</span><span id="preco" style="font-size:inherit;color:inherit;margin:0;letter-spacing:inherit">47</span></b></div>
+        <span class="chip revela">Ebook · Muse da Meta</span>
+        <h1 class="revela" style="--i:1"><span class="carrega" id="titulo">Coloque o <span class="holo" data-glitch="Muse">Muse</span></span> <em>para trabalhar por você.</em></h1>
+        <p class="sub revela" style="--i:2">O guia prático, em português, para usar o agente de IA da Meta no dia a dia e no seu negócio: o que ele faz, como ligar os seus apps e os comandos prontos para começar.</p>
+        <div class="terminal revela" style="--i:3" aria-hidden="true"><span class="prompt">&gt;</span> <span id="digita"></span><i class="cursor"></i></div>
+        <div class="compra revela" style="--i:4">
+          <div class="preco"><small>Investimento</small><b><span>R$</span><span id="preco" style="font-size:inherit;color:inherit;margin:0;letter-spacing:inherit">12,90</span></b></div>
           <button class="botao" type="button" data-comprar>Quero o ebook agora →</button>
         </div>
-        <div class="selos revela" style="--i:4"><span>Pix, cartão ou boleto</span><span>Pagamento pelo Mercado Pago</span><span>Download na hora</span></div>
+        <div class="selos revela" style="--i:5"><span>Pix, cartão ou boleto</span><span>Pagamento pelo Mercado Pago</span><span>Download na hora</span></div>
       </div>
       <div class="palco-livro" aria-hidden="true">
         <div class="anel"></div><div class="anel dois"></div>
         <div class="livro">
           <div class="costas"></div><div class="lombada"></div><div class="miolo-papel"></div>
-          <div class="capa"><div class="grade"></div><small>Ebook · 2026</small><h3 data-trocar>Título do <em>ebook</em></h3><span class="autora"><i>L.</i>Lorena Bragança</span></div>
+          <div class="capa"><div class="grade"></div><small>Ebook · 2026</small><h3><span class="capa-muse">MUSE</span><em>da Meta na prática</em></h3><span class="autora"><i>L.</i>Lorena Bragança</span></div>
         </div>
         <div class="chao-livro"></div>
-        <div class="dado" style="top:12%;left:0"><b data-trocar>00</b>capítulos</div>
-        <div class="dado" style="bottom:18%;right:0;animation-delay:-2.5s"><b>PDF</b>no seu aparelho</div>
+        <svg class="robo-heroi" id="robo-heroi" viewBox="0 0 100 124" aria-hidden="true">
+          <ellipse cx="50" cy="118" rx="22" ry="4.5" fill="#C8F26B" opacity=".4"><animate attributeName="rx" values="22;15;22" dur="2.6s" repeatCount="indefinite"/></ellipse>
+          <line x1="50" y1="15" x2="50" y2="5" stroke="#C8F26B" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="50" cy="5" r="4.5" fill="#C8F26B"><animate attributeName="opacity" values="1;.25;1" dur="1.4s" repeatCount="indefinite"/></circle>
+          <circle cx="14" cy="42" r="6" fill="#232835" stroke="#C8F26B" stroke-opacity=".5" stroke-width="1.5"/><circle cx="86" cy="42" r="6" fill="#232835" stroke="#C8F26B" stroke-opacity=".5" stroke-width="1.5"/>
+          <rect x="14" y="15" width="72" height="54" rx="20" fill="#161A22" stroke="#C8F26B" stroke-width="2"/>
+          <rect x="22" y="26" width="56" height="30" rx="15" fill="#05060A"/>
+          <g id="olhos"><rect x="31" y="33" width="11" height="14" rx="5.5" fill="#C8F26B"/><rect x="58" y="33" width="11" height="14" rx="5.5" fill="#C8F26B"/></g>
+          <path d="M44 51q6 3.5 12 0" fill="none" stroke="#7CF3E5" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+          <rect x="16" y="76" width="10" height="22" rx="5" fill="#232835" stroke="#C8F26B" stroke-opacity=".5" stroke-width="1.5" transform="rotate(12 21 78)"/>
+          <g><rect x="74" y="60" width="10" height="22" rx="5" fill="#232835" stroke="#C8F26B" stroke-opacity=".5" stroke-width="1.5"/><animateTransform attributeName="transform" type="rotate" values="-10 79 80;-50 79 80;-10 79 80" dur="1.1s" repeatCount="indefinite"/></g>
+          <rect x="28" y="72" width="44" height="34" rx="15" fill="#161A22" stroke="#C8F26B" stroke-opacity=".7" stroke-width="2"/>
+          <circle cx="50" cy="88" r="6" fill="#C8F26B"><animate attributeName="r" values="5;7;5" dur="1.8s" repeatCount="indefinite"/></circle>
+        </svg>
+        <div class="balao-robo">Oi! Eu sou o Bit. Vou te mostrar o Muse.</div>
+        <div class="dado" style="top:40%;right:0;animation-delay:-1s"><b>06</b>capítulos</div>
+        <div class="dado" style="top:10%;right:0;animation-delay:-2.5s"><b>PDF</b>no seu aparelho</div>
       </div>
     </div>
   </section>
@@ -217,13 +351,14 @@ section { min-height: calc(100svh - 64px); display: grid; align-content: center;
   <section id="dentro">
     <div class="miolo">
       <div class="cab revela"><span class="chip">Dentro do ebook</span><h2>O que você vai <em>aprender.</em></h2></div>
+      <svg class="robo-solto espia-dir" aria-hidden="true"><use href="#robo"/></svg>
       <ul class="capitulos">
-        <li class="revela" style="--i:0"><b data-trocar>Capítulo um</b><p data-trocar>O que este capítulo ensina, em uma frase.</p></li>
-        <li class="revela" style="--i:1"><b data-trocar>Capítulo dois</b><p data-trocar>O que este capítulo ensina, em uma frase.</p></li>
-        <li class="revela" style="--i:2"><b data-trocar>Capítulo três</b><p data-trocar>O que este capítulo ensina, em uma frase.</p></li>
-        <li class="revela" style="--i:3"><b data-trocar>Capítulo quatro</b><p data-trocar>O que este capítulo ensina, em uma frase.</p></li>
-        <li class="revela" style="--i:4"><b data-trocar>Capítulo cinco</b><p data-trocar>O que este capítulo ensina, em uma frase.</p></li>
-        <li class="revela" style="--i:5"><b data-trocar>Capítulo seis</b><p data-trocar>O que este capítulo ensina, em uma frase.</p></li>
+        <li class="revela tilt" style="--i:0"><b>O que é o Muse</b><p>E o que ele não faz: o agente de IA da Meta explicado sem jargão.</p></li>
+        <li class="revela tilt" style="--i:1"><b>Primeiros passos</b><p>Do zero ao primeiro pedido: conta, ajustes e o jeito certo de pedir.</p></li>
+        <li class="revela tilt" style="--i:2"><b>Seus apps conectados</b><p>E-mail, agenda e WhatsApp trabalhando juntos, com você no controle.</p></li>
+        <li class="revela tilt" style="--i:3"><b>Muse no seu negócio</b><p>Atendimento, organização e rotina: onde ele economiza horas.</p></li>
+        <li class="revela tilt" style="--i:4"><b>Privacidade e permissões</b><p>O que ele pode fazer sozinho, o que pede a sua confirmação, e como ajustar.</p></li>
+        <li class="revela tilt" style="--i:5"><svg class="robo-sentado" aria-hidden="true"><use href="#robo-acena"/></svg><b>Comandos prontos</b><p>Uma lista para copiar e colar e já começar a usar hoje.</p></li>
       </ul>
     </div>
   </section>
@@ -233,15 +368,16 @@ section { min-height: calc(100svh - 64px); display: grid; align-content: center;
       <div>
         <div class="cab revela"><span class="chip">Para quem é</span><h2>Feito para <em>você que…</em></h2></div>
         <ul class="para">
-          <li class="revela" style="--i:0" data-trocar>Primeiro tipo de pessoa para quem o ebook foi feito.</li>
-          <li class="revela" style="--i:1" data-trocar>Segundo tipo de pessoa para quem o ebook foi feito.</li>
-          <li class="revela" style="--i:2" data-trocar>Terceiro tipo de pessoa para quem o ebook foi feito.</li>
+          <li class="revela" style="--i:0">quer usar inteligência artificial sem precisar entender de tecnologia.</li>
+          <li class="revela" style="--i:1">tem um pequeno negócio e quer ganhar horas toda semana.</li>
+          <li class="revela" style="--i:2">ouviu falar do Muse e quer começar do jeito certo, com segurança.</li>
         </ul>
       </div>
       <div class="autora-card revela" style="--i:2">
+        <svg class="robo-solto no-cartao" aria-hidden="true"><use href="#robo-acena"/></svg>
         <img src="/foto.jpg" width="402" height="467" alt="Lorena Bragança" loading="lazy">
         <b>Oi, eu sou a Lorena.</b>
-        <p>Eu construo ferramentas, sites e sistemas de gestão para pequenos negócios. Neste ebook eu reuni o que aprendi na prática.</p>
+        <p>Eu construo ferramentas, sites e sistemas de gestão para pequenos negócios, e uso inteligência artificial todo dia nesse trabalho. Neste ebook eu mostro, passo a passo, como fazer o Muse trabalhar por você.</p>
         <a href="https://instagram.com/lo_braganca" target="_blank" rel="noopener">@lo_braganca ↗</a>
       </div>
     </div>
@@ -250,6 +386,7 @@ section { min-height: calc(100svh - 64px); display: grid; align-content: center;
   <section>
     <div class="miolo">
       <div class="cab revela"><span class="chip">Dúvidas</span><h2>Antes de <em>comprar.</em></h2></div>
+      <svg class="robo-solto espia-esq" aria-hidden="true"><use href="#robo"/></svg>
       <div class="duvidas">
         <details class="revela" style="--i:0"><summary>Como eu recebo o ebook?</summary><p>Assim que o pagamento é aprovado, esta página mostra o botão para baixar o PDF. Pelo Pix isso leva poucos segundos.</p></details>
         <details class="revela" style="--i:1"><summary>O pagamento é seguro?</summary><p>Sim. Você paga no ambiente do Mercado Pago, e os dados do seu cartão não passam por este site.</p></details>
@@ -261,22 +398,24 @@ section { min-height: calc(100svh - 64px); display: grid; align-content: center;
 
   <section class="fim">
     <div class="miolo">
+      <div class="trio" aria-hidden="true"><svg><use href="#robo"/></svg><svg><use href="#robo-acena"/></svg><svg><use href="#robo"/></svg></div>
       <span class="chip revela">Acesso imediato</span>
-      <h2 class="revela" style="--i:1">Comece <em>hoje.</em></h2>
+      <h2 class="revela" style="--i:1">Seu agente de IA começa <em>hoje.</em></h2>
       <div class="compra revela" style="--i:2">
-        <div class="preco"><small>Investimento</small><b><span>R$</span><span class="preco-2" style="font-size:inherit;color:inherit;margin:0;letter-spacing:inherit">47</span></b></div>
+        <div class="preco"><small>Investimento</small><b><span>R$</span><span class="preco-2" style="font-size:inherit;color:inherit;margin:0;letter-spacing:inherit">12,90</span></b></div>
         <button class="botao" type="button" data-comprar>Quero o ebook agora →</button>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="rodape"><div class="miolo"><span>© 2026 Lorena Bragança</span><nav><a href="/">Início</a><a href="/privacidade/">Privacidade</a><a href="https://wa.me/5531971473162" target="_blank" rel="noopener">WhatsApp</a></nav></div></footer>
+<footer class="rodape"><div class="miolo"><svg class="robo-rodape" aria-hidden="true"><use href="#robo"/></svg><span>© 2026 Lorena Bragança · Material independente, sem ligação com a Meta. Muse e Meta são marcas da Meta Platforms.</span><nav><a href="/">Início</a><a href="/privacidade/">Privacidade</a><a href="https://wa.me/5531971473162" target="_blank" rel="noopener">WhatsApp</a></nav></div></footer>
 
 <!-- janela: compra -->
 <div class="janela" id="j-compra" role="dialog" aria-modal="true" aria-labelledby="j-compra-t">
   <form class="cx" id="f-compra" novalidate>
     <button class="fechar" type="button" data-fechar aria-label="Fechar">✕</button>
+    <svg class="robo-janela" aria-hidden="true"><use href="#robo-acena"/></svg>
     <h3 id="j-compra-t">Quase lá.</h3>
     <p>Para onde eu mando o ebook se você precisar baixar de novo?</p>
     <label>Seu nome<input name="nome" autocomplete="name" required maxlength="80"></label>
@@ -303,7 +442,7 @@ section { min-height: calc(100svh - 64px); display: grid; align-content: center;
 
   // o título "carrega" da esquerda para a direita
   const t = $("#titulo");
-  if (t && !calmo) { let c = 0; const passo = () => { c = Math.min(100, c + 2.2); t.style.setProperty("--c", c + "%"); if (c < 100) requestAnimationFrame(passo); }; t.style.setProperty("--c", "0%"); setTimeout(passo, 500); }
+  if (false && t && !calmo) { let c = 0; const passo = () => { c = Math.min(100, c + 2.2); t.style.setProperty("--c", c + "%"); if (c < 100) requestAnimationFrame(passo); }; t.style.setProperty("--c", "0%"); setTimeout(passo, 500); }
 
   // partículas
   const cv = $("#particulas");
@@ -313,6 +452,39 @@ section { min-height: calc(100svh - 64px); display: grid; align-content: center;
     tamanho(); addEventListener("resize", tamanho);
     const quadro = () => { if (!document.hidden) { ctx.clearRect(0, 0, w, h); for (const p of ps) { p.y -= p.v; if (p.y < -5) { p.y = h + 5; p.x = Math.random() * w; } ctx.globalAlpha = p.a; ctx.fillStyle = "#C8F26B"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); } } requestAnimationFrame(quadro); };
     quadro();
+  }
+
+
+  // ===== 13/12: terminal que digita, olhos do robô que seguem o mouse, luz e inclinação =====
+  const frases = ["Muse, organize a minha semana", "responda os e-mails que estão parados", "monte a lista de compras desta receita", "lembre meus clientes da consulta de amanhã", "planeje o post de sexta no Instagram"];
+  const alvo = document.getElementById("digita");
+  if (alvo) {
+    if (calmo) alvo.textContent = frases[0];
+    else (async () => {
+      const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+      for (let k = 0; ; k = (k + 1) % frases.length) {
+        const f = frases[k];
+        for (let i = 1; i <= f.length; i++) { alvo.textContent = f.slice(0, i); await espera(38 + Math.random() * 40); }
+        await espera(1700);
+        for (let i = f.length; i >= 0; i--) { alvo.textContent = f.slice(0, i); await espera(16); }
+        await espera(300);
+      }
+    })();
+  }
+  const olhos = document.getElementById("olhos"), robo = document.getElementById("robo-heroi"), luz = document.getElementById("luz");
+  if (!calmo && matchMedia("(hover: hover)").matches) {
+    addEventListener("pointermove", (e) => {
+      if (luz) { luz.style.opacity = 1; luz.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`; }
+      if (olhos && robo) {
+        const r = robo.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .33;
+        const dx = Math.max(-1, Math.min(1, (e.clientX - cx) / 300)), dy = Math.max(-1, Math.min(1, (e.clientY - cy) / 300));
+        olhos.setAttribute("transform", `translate(${(dx * 4).toFixed(1)} ${(dy * 3).toFixed(1)})`);
+      }
+    }, { passive: true });
+    document.querySelectorAll(".tilt").forEach((c) => {
+      c.addEventListener("pointermove", (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 14 + "deg"); c.style.setProperty("--rx", -((e.clientY - r.top) / r.height - .5) * 14 + "deg"); });
+      c.addEventListener("pointerleave", () => { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); });
+    });
   }
 
   // preço e título vêm da função (um lugar só)
@@ -362,7 +534,7 @@ section { min-height: calc(100svh - 64px); display: grid; align-content: center;
       const r = await fetch(`/api/ebook?acao=situacao&pedido=${encodeURIComponent(pedido)}`, { cache: "no-store" });
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.pago) {
-        tela(`${fecharVolta}<div class="ok-grande">✓</div><h3>Pagamento confirmado${d.nome ? ", " + d.nome.replace(/[<>&"]/g, "") : ""}!</h3><p>O seu ebook está pronto. Guarde esta página: o botão funciona de novo se precisar.</p><a class="botao" href="${baixar}">Baixar o ebook ↓</a>`);
+        tela(`${fecharVolta}<svg class="robo-festa" aria-hidden="true"><use href="#robo-acena"/></svg><div class="ok-grande">✓</div><h3>Pagamento confirmado${d.nome ? ", " + d.nome.replace(/[<>&"]/g, "") : ""}!</h3><p>O seu ebook está pronto. Guarde esta página: o botão funciona de novo se precisar.</p><a class="botao" href="${baixar}">Baixar o ebook ↓</a>`);
         return;
       }
       if (r.status === 404) { tela(`${fecharVolta}<h3>Não achei esse pedido.</h3><p>Se você pagou, me chama no WhatsApp que eu resolvo.</p><a class="botao" href="https://wa.me/5531971473162" target="_blank" rel="noopener">Falar no WhatsApp</a>`); return; }

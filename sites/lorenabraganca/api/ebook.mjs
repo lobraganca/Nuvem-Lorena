@@ -23,10 +23,10 @@ import { faltando, responder, lerCorpo, redis, avisar } from "./_lib.mjs";
 
 // ---- o que se vende: trocar aqui quando ela mandar nome e preço ----
 const EBOOK = {
-  titulo: "Ebook — título a definir",
-  preco: 47.0,            // em reais
+  titulo: "Ebook — Muse da Meta na prática",
+  preco: 12.9,            // em reais (13/12: R$ 12,90)
   arquivo: "ebook.pdf",   // dentro de api/_ebook/
-  nomeDoArquivo: "ebook-lorena-braganca.pdf", // o nome com que baixa no aparelho da pessoa
+  nomeDoArquivo: "muse-da-meta-na-pratica.pdf", // o nome com que baixa no aparelho da pessoa
 };
 const LIMITE_DE_DOWNLOADS = 20;
 const SITE = (process.env.SITE_URL || "https://www.lorenabraganca.com.br").replace(/\/+$/, "");
