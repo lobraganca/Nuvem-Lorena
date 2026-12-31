@@ -1,5 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/desafio2027", "destination": "https://laranjal.vercel.app/", "permanent": false },
+    { "source": "/desafio2027/", "destination": "https://laranjal.vercel.app/", "permanent": false }
+  ],
   "functions": {
     "api/ebook.mjs": { "includeFiles": "api/_ebook/**" }
   }

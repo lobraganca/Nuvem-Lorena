@@ -332,6 +332,13 @@ O DNS do domínio está na **GoDaddy** (nameservers `ns37`/`ns38.domaincontrol.c
 não no registro.br. São dois registros: o A de `@` e o CNAME de `www`, com
 os valores do cartão do domínio na Vercel.
 
+### `/desafio2027` leva ao app do desafio (31/12)
+
+A dona pediu o app do desafio nesse endereço. É um redirecionamento no `vercel.json`, e não
+uma cópia: o app tem projeto e login próprios, e quem já entrou continua entrando. É provisório
+(307) de propósito, para poder trocar o destino depois. O código do convite vem depois do `#` e
+o navegador o leva junto. A página inicial continua sem citar o app.
+
 ### A prévia do link aponta para o domínio com www
 
 `og:image`, `og:url` e o `canonical` usam `https://www.lorenabraganca.com.br/`.
