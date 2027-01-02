@@ -1296,6 +1296,87 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
   .pilar .cabeca > p { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .pilares li::after, .pl-desenho *, .pl-desenho { animation: none !important; } .trilha::after { transform: none; } }
+/* --- 02/01/2027: sites que vendem (inspiração: joabenascimento.uniowork.com.br) --- */
+.heroi-selos { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.heroi .disponivel { display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(200, 242, 107, .35); background: rgba(200, 242, 107, .08); font: 600 13px/1 var(--f-titulo); color: var(--limao); }
+.heroi .disponivel::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--limao); animation: pulsa 2s infinite; box-shadow: 0 0 0 0 rgba(200, 242, 107, .6); }
+.sites .miolo { gap: 34px; }
+.st-cabeca { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; }
+.st-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.st-acoes .link-seta { font: 600 15px/1 var(--f-titulo); color: var(--texto); text-decoration: none; }
+.st-acoes .link-seta:hover { text-decoration: underline; text-underline-offset: 4px; }
+.st-vitrine { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 20px; align-items: stretch; }
+.st-lista { display: grid; gap: 10px; align-content: start; }
+.st-lista button { position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; text-align: left; padding: 18px; border-radius: 18px; background: #fff; border: 1px solid var(--borda); color: var(--texto); font: inherit; cursor: pointer; transition: border-color .2s, transform .2s, background-color .2s; }
+.st-lista button:hover { transform: translateX(3px); }
+.st-lista button[aria-selected="true"] { background: var(--tinta); color: #F3F4F0; border-color: var(--tinta); }
+.st-n { font: 400 13px/1.4 var(--f-mono); color: var(--apagado); }
+.st-lista button[aria-selected="true"] .st-n { color: var(--limao); }
+.st-txt { display: grid; gap: 5px; }
+.st-txt b { font: 600 19px/1.15 var(--f-titulo); letter-spacing: -.02em; }
+.st-txt small { font-size: 14px; color: var(--suave); }
+.st-lista button[aria-selected="true"] small { color: #A3A7B1; }
+.st-selo { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; background: rgba(74, 106, 11, .1); color: var(--verde); font: 700 10.5px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; }
+.st-selo::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pisca 1.6s ease-in-out infinite; }
+.st-lista button[aria-selected="true"] .st-selo { background: rgba(200, 242, 107, .14); color: var(--limao); }
+.st-tempo { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--limao); transform: scaleX(0); transform-origin: left; }
+.st-lista button[aria-selected="true"] .st-tempo { animation: enche var(--st-tempo, 8s) linear forwards; }
+.st-vitrine.parado .st-tempo { animation: none !important; transform: scaleX(0); }
+.st-palco { position: relative; display: grid; gap: 18px; padding: 26px; border-radius: 26px; background: var(--tinta); color: #F3F4F0; overflow: hidden; }
+.st-palco::before { content: ""; position: absolute; width: 520px; height: 520px; right: -200px; top: -240px; border-radius: 50%; background: radial-gradient(circle, rgba(200, 242, 107, .16), transparent 65%); pointer-events: none; }
+.st-telas { position: relative; padding-right: 96px; transition: opacity .35s, transform .35s; }
+.st-palco.troca .st-telas, .st-palco.troca .st-trilha { opacity: 0; transform: translateY(10px); }
+.st-pc { border-radius: 12px; overflow: hidden; background: #F3F4F0; box-shadow: 0 0 0 1px rgba(243,244,240,.12), 0 40px 80px -40px rgba(0,0,0,.95); }
+.st-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #E2E4DC; }
+.st-bar i { width: 9px; height: 9px; border-radius: 50%; background: #FF5F57; } .st-bar i:nth-child(2) { background: #FEBC2E; } .st-bar i:nth-child(3) { background: #28C840; }
+.st-bar b { flex: 1; max-width: 300px; margin-inline: auto; text-align: center; background: #fff; border-radius: 6px; padding: 5px 10px; font: 400 11.5px/1 var(--f-mono); color: #4E535C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-janela { height: 330px; overflow: hidden; }
+.st-janela img { --janela: 330px; }
+.st-cel { position: absolute; right: 0; bottom: -14px; width: 150px; aspect-ratio: 9 / 19.2; border-radius: 28px; padding: 6px; background: linear-gradient(150deg, #30353E, #15181D 60%); box-shadow: 0 0 0 1px #3B414C, 0 30px 60px -24px rgba(0,0,0,.9); animation: boia 5s ease-in-out infinite alternate; }
+.st-tela { width: 100%; height: 100%; border-radius: 22px; overflow: hidden; background: #fff; position: relative; }
+.st-tela::before { content: ""; position: absolute; z-index: 2; top: 6px; left: 50%; translate: -50% 0; width: 46px; height: 14px; border-radius: 10px; background: #000; }
+.st-tela img { --janela: 296px; }
+.st-rola { display: block; width: 100%; height: auto; animation: st-desce var(--dur, 30s) ease-in-out infinite alternate; animation-delay: var(--atraso, 0s); }
+@keyframes st-desce { 0%, 8% { transform: translateY(0); } 92%, 100% { transform: translateY(calc(-100% + var(--janela, 330px))); } }
+.st-trilha { position: relative; transition: opacity .35s .1s, transform .35s .1s; }
+.st-trilha::before { background: rgba(243, 244, 240, .14); }
+.st-trilha::after { background: var(--limao); }
+.st-trilha li { color: #A3A7B1; font-size: 14.5px; }
+.st-trilha li::before { background: var(--tinta); border-color: rgba(243, 244, 240, .2); }
+.st-trilha li.fim { color: #F3F4F0; }
+.st-trilha small { color: #7C818A; }
+.st-vitrine.visivel .st-trilha::after { transform: scaleY(1); }
+.st-vitrine.visivel .st-trilha li::before { border-color: var(--limao); }
+.st-vitrine.visivel .st-trilha li.fim::before { background: var(--limao); border-color: var(--limao); box-shadow: 0 0 0 5px rgba(200, 242, 107, .2); }
+.st-ver { position: relative; justify-self: start; font: 600 15px/1 var(--f-titulo); color: var(--limao); text-decoration: none; padding-block: 4px; }
+.st-ver:hover { text-decoration: underline; text-underline-offset: 4px; }
+.st-inclui { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.st-inclui li { display: grid; gap: 4px; align-content: start; padding: 16px 16px 16px 44px; position: relative; border-radius: 16px; border: 1px solid var(--borda); background: #fff; font-size: 13.5px; line-height: 1.4; color: var(--suave); }
+.st-inclui li::before { content: ""; position: absolute; left: 16px; top: 17px; width: 18px; height: 18px; border-radius: 50%; background: var(--limao) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8' fill='none' stroke='%230F1115' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.st-inclui b { font: 600 15px/1.25 var(--f-titulo); color: var(--texto); letter-spacing: -.01em; }
+.st-faixa { overflow: hidden; background: var(--limao); color: var(--tinta); padding-block: 15px; margin-inline: calc(-1 * max(clamp(20px, 4vw, 64px), env(safe-area-inset-left, 0px))); }
+.st-rolo { display: flex; width: max-content; animation: rola 36s linear infinite; }
+.st-rolo span { display: flex; align-items: center; gap: 22px; padding-right: 22px; font: 700 clamp(16px, 1.8vw, 21px)/1 var(--f-titulo); letter-spacing: -.01em; white-space: nowrap; }
+.st-rolo span::after { content: "✦"; font-size: .8em; }
+@media (min-width: 861px) and (min-height: 600px) { .sites.secao { align-content: stretch; grid-template-rows: 1fr auto; } .sites .miolo { align-self: center; } }
+@media (max-width: 1100px) { .st-inclui { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .st-vitrine { grid-template-columns: 1fr; gap: 12px; }
+  .st-lista { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+  .st-lista button { grid-template-columns: 1fr; gap: 6px; padding: 12px; border-radius: 14px; }
+  .st-lista button:hover { transform: none; }
+  .st-n, .st-txt small { display: none; }
+  .st-txt b { font-size: 14px; }
+  .st-selo { font-size: 9px; padding: 3px 7px; }
+  .st-palco { padding: 16px; border-radius: 20px; gap: 14px; }
+  .st-telas { padding-right: 64px; }
+  .st-janela { height: 230px; } .st-janela img { --janela: 230px; }
+  .st-cel { width: 100px; border-radius: 20px; padding: 4px; bottom: -10px; } .st-tela { border-radius: 16px; } .st-tela::before { width: 30px; height: 9px; top: 4px; } .st-tela img { --janela: 204px; }
+  .st-inclui { display: flex; flex-wrap: wrap; gap: 8px; }
+  .st-inclui li { padding: 9px 13px 9px 36px; border-radius: 999px; } .st-inclui li::before { left: 11px; top: 50%; translate: 0 -50%; width: 16px; height: 16px; background-size: 10px; }
+  .st-inclui li { font-size: 0; } .st-inclui b { font-size: 13.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .st-rola, .st-cel, .st-rolo, .st-selo::before, .heroi .disponivel::before { animation: none !important; } .st-tempo { display: none; } }
 </style>
 <!-- 02/12: dados para o Google entender quem é e o que oferece. Não aparecem na página. -->
 <script type="application/ld+json">
@@ -1323,6 +1404,7 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
   <div class="miolo">
     <a class="marca" href="#" aria-label="Lorena Bragança, início"><svg aria-hidden="true"><use href="#logo-l"/></svg><b>Lorena Bragança<span>.</span></b></a>
     <nav class="nav-topo" aria-label="Seções">
+      <a class="link-topo" href="#sites">Sites</a>
       <a class="link-topo" href="#servicos">Serviços</a>
       <a class="link-topo" href="#construo">Site + gestão</a>
       <a class="link-topo" href="#metodo">Como trabalho</a>
@@ -1338,12 +1420,12 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
   <section class="faixa heroi escuro" id="inicio">
     <div class="miolo">
       <div class="heroi-texto">
-        <span class="olho" style="--i:0">Ferramentas e sites sob medida</span>
-        <h1 style="--i:1" aria-label="Seu negócio roda no improviso. Eu construo a ferramenta que falta.">Seu negócio roda no improviso. <span>Eu construo <span class="troca-palavra" aria-hidden="true"><b class="ativa">a ferramenta</b><b>o painel</b><b>o site</b><b>o app</b><b>a automação</b></span> que falta.</span></h1>
-        <p class="sub" style="--i:2">Apps de gestão, painéis e sites integrados à gestão, desenhados a partir de como o seu negócio funciona de verdade.<span class="so-grande"> Primeiro eu entendo a rotina, depois escrevo a primeira linha de código.</span></p>
+        <div class="heroi-selos" style="--i:0"><span class="disponivel">Disponível para novos projetos</span><span class="olho">Sites e ferramentas sob medida</span></div>
+        <h1 style="--i:1" aria-label="Seu negócio roda no improviso. Eu construo o site, o app ou a ferramenta que falta.">Seu negócio roda no improviso. <span>Eu construo <span class="troca-palavra" aria-hidden="true"><b class="ativa">o site</b><b>a ferramenta</b><b>o painel</b><b>o app</b><b>a automação</b></span> que falta.</span></h1>
+        <p class="sub" style="--i:2">Sites que vendem, apps de gestão e painéis, desenhados a partir de como o seu negócio funciona de verdade.<span class="so-grande"> Primeiro eu entendo a rotina, depois escrevo a primeira linha de código.</span></p>
         <div class="acoes" style="--i:3">
           <a class="botao brilha" href="#orcamento">Solicitar proposta <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
-          <a class="botao vazado" href="https://wa.me/5531971473162" target="_blank" rel="noopener">Falar no WhatsApp <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+          <a class="botao vazado" href="https://wa.me/5531971473162?text=Ol%C3%A1%2C%20Lorena!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar no WhatsApp <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
         </div>
         <ul class="difs" style="--i:4" aria-label="Diferenciais">
           <li><b>Você fala comigo</b>, não com uma agência</li>
@@ -1376,8 +1458,6 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
     <div class="rola-aviso faixa" aria-hidden="true">Role pra ver o que eu faço</div>
   </section>
 
-  <!-- 08/12: "mais elementos gráficos, mais dinâmico, e que a pessoa entenda o que é meu
-       serviço". Logo depois do topo, o serviço em 10 segundos: a bagunça de hoje (planilha
        com erro, caderno, WhatsApp, post-it) entra na Lorena e sai organizada num app. -->
   <section class="faixa secao transforma claro" id="o-que-faco">
     <div class="miolo">
@@ -1461,28 +1541,71 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
     </div>
   </section>
 
-  <section class="faixa secao vaza claro" id="vaza">
-    <div class="miolo duas">
-      <div class="cabeca revela">
-        <span class="olho alerta">Onde vaza</span>
-        <h2>Seu negócio pode estar perdendo tempo e dinheiro sem perceber.</h2>
-        <p>Quase nunca é a equipe. É o processo. Quando o dia a dia depende de caderno, de mensagem solta e da memória de uma pessoa, o dinheiro não some de uma vez: ele vaza em silêncio, todo dia.</p>
-        <p class="tampa">Eu construo a ferramenta que tampa esse vazamento.</p>
+  <!-- 02/01/2027: "tire inspirações do joabenascimento.uniowork.com.br, dê ênfase aos sites".
+       De lá vieram: "não é só vitrine, é canal de venda", os projetos numerados com o selo
+       "No ar", a faixa de capacidades com ✦ e o WhatsApp com a mensagem já escrita.
+       As telas são as dos sites de verdade (as mesmas do /portifolio), rolando sozinhas.
+       Esta seção absorveu a antiga "Casos reais": o desafio → solução → o que mudou
+       aparece embaixo da tela de cada site. -->
+  <section class="faixa secao sites claro" id="sites">
+    <div class="miolo">
+      <div class="st-cabeca revela">
+        <div class="cabeca">
+          <span class="olho">Sites que vendem</span>
+          <h2>Não é só vitrine. <em>É canal de venda.</em></h2>
+          <p>Site rápido no celular, pronto para o Google e ligado ao seu WhatsApp e à sua gestão. Quem entra entende, confia e pede.</p>
+        </div>
+        <div class="st-acoes">
+          <a class="botao" href="https://wa.me/5531971473162?text=Ol%C3%A1%2C%20Lorena!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener">Quero um site assim <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+          <a class="link-seta" href="/portifolio/">Ver o portfólio →</a>
+        </div>
       </div>
-      <div class="extrato revela" id="extrato">
-        <div class="extrato-topo"><span>Extrato do negócio no improviso</span><b>Toque no que não acontece aí</b></div>
-        <ul>
-          <li style="--i:0"><button type="button" class="vaz" data-min="20" aria-pressed="true">Pedidos anotados no caderno e no WhatsApp.</button></li>
-          <li style="--i:1"><button type="button" class="vaz" data-min="10" aria-pressed="true">Planilha que ninguém confia mais.</button></li>
-          <li style="--i:2"><button type="button" class="vaz" data-min="15" aria-pressed="true">Cliente esperando resposta porque a mensagem se perdeu.</button></li>
-          <li style="--i:3"><button type="button" class="vaz" data-min="10" aria-pressed="true">Agenda marcada em três lugares diferentes.</button></li>
-          <li style="--i:4"><button type="button" class="vaz" data-min="12" aria-pressed="true">Fechamento do mês montado na mão, toda vez.</button></li>
-          <li style="--i:5"><button type="button" class="vaz" data-min="5" aria-pressed="true">Você sem saber quanto vendeu na semana.</button></li>
-          <li style="--i:6"><button type="button" class="vaz" data-min="20" aria-pressed="true">Equipe que só anda se você estiver junto.</button></li>
-          <li style="--i:7"><button type="button" class="vaz" data-min="10" aria-pressed="true">Site bonito que não conversa com nada.</button></li>
-        </ul>
-        <div class="extrato-fim"><span>Total vazando<small>estimativa, dias úteis</small></span><b><span id="vaz-horas">0</span> h/mês</b></div>
-        <div class="vaz-barra" aria-hidden="true"><i id="vaz-barra"></i></div>
+
+      <div class="st-vitrine revela" id="st-vitrine">
+        <div class="st-lista" role="tablist" aria-label="Sites no ar">
+          <button type="button" role="tab" aria-selected="true" aria-controls="st-palco" data-i="0">
+            <span class="st-n">01</span>
+            <span class="st-txt"><span class="st-selo">No ar</span><b>Pousada Ingá</b><small>Site + gestão · pousada na Bahia</small></span>
+            <i class="st-tempo" aria-hidden="true"></i>
+          </button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="st-palco" data-i="1" tabindex="-1">
+            <span class="st-n">02</span>
+            <span class="st-txt"><span class="st-selo">No ar</span><b>Leopardos das Montanhas</b><small>Site + área do guia · ecoturismo</small></span>
+            <i class="st-tempo" aria-hidden="true"></i>
+          </button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="st-palco" data-i="2" tabindex="-1">
+            <span class="st-n">03</span>
+            <span class="st-txt"><span class="st-selo">No ar</span><b>Lorena Bragança</b><small>Lead page + funil · este site</small></span>
+            <i class="st-tempo" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="st-palco" id="st-palco" role="tabpanel" aria-live="polite">
+          <div class="st-telas">
+            <div class="st-pc"><div class="st-bar" aria-hidden="true"><i></i><i></i><i></i><b id="st-url">pousadaingacumuru.com.br</b></div><div class="st-janela"><img id="st-img-pc" class="st-rola" src="/portifolio/tela-inga-pc.jpg" width="1000" height="2500" loading="lazy" alt="O site da Pousada Ingá no computador"></div></div>
+            <div class="st-cel"><div class="st-tela"><img id="st-img-cel" class="st-rola" style="--dur:24s;--atraso:-6s" src="/portifolio/tela-inga-cel.jpg" width="520" height="3466" loading="lazy" alt="O site da Pousada Ingá no celular"></div></div>
+          </div>
+          <ol class="trilha st-trilha" id="st-trilha">
+            <li><small>Desafio</small><span>Receber hóspedes do Brasil e de fora e organizar as reservas num lugar só.</span></li>
+            <li><small>Solução</small><span>Site em português, inglês e espanhol que monta a reserva e leva ao WhatsApp, com painel de gestão e ficha de hospedagem online.</span></li>
+            <li class="fim"><small>O que mudou</small><span>A reserva chega pronta, com datas e hóspedes, e a ficha é preenchida antes da chegada.</span></li>
+          </ol>
+          <a class="st-ver" id="st-ver" href="https://www.pousadaingacumuru.com.br/" target="_blank" rel="noopener">Ver no ar ↗</a>
+        </div>
+      </div>
+
+      <ul class="st-inclui revela" aria-label="O que entra no seu site">
+        <li><b>Rápido no celular</b>onde o seu cliente está</li>
+        <li><b>Pronto para o Google</b>mapa do site e dados certos</li>
+        <li><b>WhatsApp com a mensagem pronta</b>o cliente só toca e envia</li>
+        <li><b>Contato que não se perde</b>o nome fica gravado pra você retornar</li>
+        <li><b>Ligado à sua gestão</b>reserva, pedido ou horário cai no painel</li>
+      </ul>
+    </div>
+    <div class="st-faixa" aria-label="Sites que vendem, landing pages, pronto para o Google, reservas online, agendamento, pedidos pelo WhatsApp, site em vários idiomas, painel de gestão e lead pages">
+      <div class="st-rolo" aria-hidden="true">
+        <span>Sites que vendem</span><span>Landing pages</span><span>Pronto para o Google</span><span>Reservas online</span><span>Agendamento</span><span>Pedidos pelo WhatsApp</span><span>Site em vários idiomas</span><span>Painel de gestão</span><span>Lead pages</span>
+        <span>Sites que vendem</span><span>Landing pages</span><span>Pronto para o Google</span><span>Reservas online</span><span>Agendamento</span><span>Pedidos pelo WhatsApp</span><span>Site em vários idiomas</span><span>Painel de gestão</span><span>Lead pages</span>
       </div>
     </div>
   </section>
@@ -1609,37 +1732,29 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
     </div>
   </section>
 
-  <!-- 08/12: a seção "Ferramentas que já estão no ar" saiu a pedido dela. -->
-
-  <!-- 13/12: casos no formato desafio → solução → o que mudou (a ideia boa do bauhaustech).
-       Só o que é verdade sobre os projetos no ar; números entram quando ela tiver os dela. -->
-  <section class="faixa secao casos claro" id="casos">
-    <div class="miolo">
+  <section class="faixa secao vaza claro" id="vaza">
+    <div class="miolo duas">
       <div class="cabeca revela">
-        <span class="olho">Casos reais</span>
-        <h2>Desafios de verdade. <em>Soluções sob medida.</em></h2>
+        <span class="olho alerta">Onde vaza</span>
+        <h2>Seu negócio pode estar perdendo tempo e dinheiro sem perceber.</h2>
+        <p>Quase nunca é a equipe. É o processo. Quando o dia a dia depende de caderno, de mensagem solta e da memória de uma pessoa, o dinheiro não some de uma vez: ele vaza em silêncio, todo dia.</p>
+        <p class="tampa">Eu construo a ferramenta que tampa esse vazamento.</p>
       </div>
-      <div class="casos-grade">
-        <article class="caso revela" style="--i:0">
-          <header><span class="tag">Pousada · Cumuruxatiba, BA</span><h3>Pousada Ingá</h3></header>
-          <ol class="trilha">
-            <li><small>Desafio</small>Receber hóspedes do Brasil e de fora e organizar as reservas num lugar só.</li>
-            <li><small>Solução</small>Site em português, inglês e espanhol que monta a reserva e leva ao WhatsApp, com painel de gestão e ficha de hospedagem online.</li>
-            <li class="fim"><small>O que mudou</small>A reserva chega pronta, com datas e hóspedes, e a ficha é preenchida antes da chegada.</li>
-          </ol>
-          <a href="https://pousadaingacumuru.com.br" target="_blank" rel="noopener">Ver no ar ↗</a>
-        </article>
-        <article class="caso revela" style="--i:1">
-          <header><span class="tag">Ecoturismo · trilhas e cachoeiras</span><h3>Leopardos das Montanhas</h3></header>
-          <ol class="trilha">
-            <li><small>Desafio</small>Organizar grupos, datas e vagas de várias trilhas, sem perder ninguém na conversa.</li>
-            <li><small>Solução</small>Mapa da serra interativo, vagas por data e trilha, fila de espera e uma área do guia que funciona como app.</li>
-            <li class="fim"><small>O que mudou</small>O visitante escolhe a trilha e pede a vaga sozinho; o guia acompanha tudo pelo celular.</li>
-          </ol>
-          <a href="https://leopardosdasmontanhas.com.br" target="_blank" rel="noopener">Ver no ar ↗</a>
-        </article>
+      <div class="extrato revela" id="extrato">
+        <div class="extrato-topo"><span>Extrato do negócio no improviso</span><b>Toque no que não acontece aí</b></div>
+        <ul>
+          <li style="--i:0"><button type="button" class="vaz" data-min="20" aria-pressed="true">Pedidos anotados no caderno e no WhatsApp.</button></li>
+          <li style="--i:1"><button type="button" class="vaz" data-min="10" aria-pressed="true">Planilha que ninguém confia mais.</button></li>
+          <li style="--i:2"><button type="button" class="vaz" data-min="15" aria-pressed="true">Cliente esperando resposta porque a mensagem se perdeu.</button></li>
+          <li style="--i:3"><button type="button" class="vaz" data-min="10" aria-pressed="true">Agenda marcada em três lugares diferentes.</button></li>
+          <li style="--i:4"><button type="button" class="vaz" data-min="12" aria-pressed="true">Fechamento do mês montado na mão, toda vez.</button></li>
+          <li style="--i:5"><button type="button" class="vaz" data-min="5" aria-pressed="true">Você sem saber quanto vendeu na semana.</button></li>
+          <li style="--i:6"><button type="button" class="vaz" data-min="20" aria-pressed="true">Equipe que só anda se você estiver junto.</button></li>
+          <li style="--i:7"><button type="button" class="vaz" data-min="10" aria-pressed="true">Site bonito que não conversa com nada.</button></li>
+        </ul>
+        <div class="extrato-fim"><span>Total vazando<small>estimativa, dias úteis</small></span><b><span id="vaz-horas">0</span> h/mês</b></div>
+        <div class="vaz-barra" aria-hidden="true"><i id="vaz-barra"></i></div>
       </div>
-      <a class="link-seta revela" href="/portifolio/">Ver todos os trabalhos →</a>
     </div>
   </section>
 
@@ -1724,7 +1839,7 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; }
 </footer>
 
 <div class="cta-fixo" id="cta-fixo" aria-hidden="true">
-  <a class="botao zap" href="https://wa.me/5531971473162" target="_blank" rel="noopener" tabindex="-1"><svg aria-hidden="true"><use href="#i-zap"/></svg>WhatsApp</a>
+  <a class="botao zap" href="https://wa.me/5531971473162?text=Ol%C3%A1%2C%20Lorena!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" tabindex="-1"><svg aria-hidden="true"><use href="#i-zap"/></svg>WhatsApp</a>
   <a class="botao" href="#orcamento" tabindex="-1">Solicitar proposta <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
 </div>
 
@@ -2191,6 +2306,66 @@ mostrarContato(false);
     if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); }
   }), { rootMargin: "0px 0px -8% 0px" });
   itens.forEach((x) => io.observe(x));
+})();
+
+// 02/01/2027: a vitrine dos sites — troca sozinha a cada 8s, para quando a pessoa escolhe
+(() => {
+  const vit = document.getElementById("st-vitrine");
+  if (!vit) return;
+  const SITES = [
+    { url: "pousadaingacumuru.com.br", link: "https://www.pousadaingacumuru.com.br/", img: "inga", nome: "da Pousada Ingá",
+      t: ["Receber hóspedes do Brasil e de fora e organizar as reservas num lugar só.",
+          "Site em português, inglês e espanhol que monta a reserva e leva ao WhatsApp, com painel de gestão e ficha de hospedagem online.",
+          "A reserva chega pronta, com datas e hóspedes, e a ficha é preenchida antes da chegada."] },
+    { url: "leopardosdasmontanhas.com.br", link: "https://www.leopardosdasmontanhas.com.br/", img: "leopardos", nome: "dos Leopardos das Montanhas",
+      t: ["Organizar grupos, datas e vagas de várias trilhas, sem perder ninguém na conversa.",
+          "Mapa da serra interativo, vagas por data e trilha, fila de espera e uma área do guia que funciona como app.",
+          "O visitante escolhe a trilha e pede a vaga sozinho; o guia acompanha tudo pelo celular."] },
+    { url: "lorenabraganca.com.br", link: "/#diagnostico", img: "lorena", nome: "da Lorena Bragança",
+      t: ["Transformar visita em conversa, sem perder quem começou a preencher e desistiu.",
+          "Diagnóstico que qualifica o contato, pedido de proposta e, por trás, um funil de vendas com aviso no celular.",
+          "O contato chega já com o que precisa, e o nome fica gravado mesmo sem enviar."] },
+  ];
+  const abas = [...vit.querySelectorAll('[role="tab"]')];
+  const palco = document.getElementById("st-palco");
+  const pc = document.getElementById("st-img-pc"), cel = document.getElementById("st-img-cel");
+  const trilha = [...document.querySelectorAll("#st-trilha li span")];
+  let atual = 0, relogio = null;
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function mostrar(i, foco) {
+    if (i === atual && !foco) return;
+    atual = i; const s = SITES[i];
+    abas.forEach((a, k) => { a.setAttribute("aria-selected", k === i); a.tabIndex = k === i ? 0 : -1; });
+    if (foco) abas[i].focus();
+    palco.classList.add("troca");
+    setTimeout(() => {
+      document.getElementById("st-url").textContent = s.url;
+      pc.src = "/portifolio/tela-" + s.img + "-pc.jpg"; pc.alt = "O site " + s.nome + " no computador";
+      cel.src = "/portifolio/tela-" + s.img + "-cel.jpg"; cel.alt = "O site " + s.nome + " no celular";
+      trilha.forEach((el, k) => (el.textContent = s.t[k]));
+      const ver = document.getElementById("st-ver");
+      ver.href = s.link;
+      const interno = s.link.startsWith("/");
+      ver.textContent = interno ? "Fazer o diagnóstico →" : "Ver no ar ↗";
+      if (interno) { ver.removeAttribute("target"); ver.removeAttribute("rel"); } else { ver.target = "_blank"; ver.rel = "noopener"; }
+      palco.classList.remove("troca");
+    }, 320);
+  }
+  function andar() { clearTimeout(relogio); if (calmo || vit.classList.contains("parado")) return; relogio = setTimeout(() => { if (!document.hidden) mostrar((atual + 1) % SITES.length); andar(); }, 8000); }
+
+  abas.forEach((a, i) => {
+    a.addEventListener("click", () => { vit.classList.add("parado"); clearTimeout(relogio); mostrar(i); });
+    a.addEventListener("keydown", (e) => {
+      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); vit.classList.add("parado"); clearTimeout(relogio); mostrar((atual + d + SITES.length) % SITES.length, true); }
+    });
+  });
+  // só começa a trocar quando a vitrine aparece na tela
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); andar(); } }, { threshold: .35 });
+    io.observe(vit);
+  } else andar();
 })();
 </script>
 <script>
